@@ -225,6 +225,18 @@ body.rot .logoT{font-size:clamp(56px,13vh,110px)}body.rot .logo.small .logoT{fon
 .lbBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #lbVoice.on{border-color:#5be39b;color:#9af3c6}#lbVoice.mute{border-color:#ff6b5e;color:#ffaaa7}
 .seat .vc{float:right;font-size:13px}
+#stack{top:64px;left:8px;transform:none;width:min(300px,40%);align-items:flex-start;gap:4px}
+body.rot #stack{top:58px}
+.toast{font-size:12px;padding:4px 9px;border-radius:7px;line-height:1.35;animation:fade 3.4s forwards;background:rgba(10,14,26,.8)}
+#loc{padding:4px 10px;align-items:flex-start;text-align:left;border-radius:9px}
+#loc.show{animation:fade 2.6s forwards}
+#loc b{font-size:13px}#loc span{font-size:11px}
+#radio{padding:4px 5px 4px 10px;gap:8px;border-width:1.5px}
+#radio .rt b{font-size:13px}#radio .rt span{font-size:11px}
+#radio button{min-height:38px;padding:0 12px;font-size:14px}
+#tkBox{font-size:11px;padding:2px 8px}
+#stack #tip{position:static;transform:none;max-width:100%;font-size:11.5px;padding:4px 9px;border-radius:7px;text-align:left;font-weight:600;background:rgba(242,178,51,.88)}
+body.filling #stack #tip{visibility:hidden}
 </style>
 </head>
 <body>
@@ -303,10 +315,9 @@ body.rot .logoT{font-size:clamp(56px,13vh,110px)}body.rot .logo.small .logoT{fon
 <div id="sideBtns"><button id="chatBtn" aria-label="Chat">💬<i id="chatDot"></i></button><button id="musBtn" aria-label="Musik">🔊</button><button id="voiceBtn" aria-label="Ngobrol langsung" hidden>🎙️</button></div>
 <div id="chat"><div id="chatLog"></div><div id="chatQuick"></div><form id="chatForm"><input id="chatIn" maxlength="80" placeholder="Ketik pesan…" autocomplete="off"><button>Kirim</button></form></div>
 <div id="chatPeek"></div>
-<div id="tip"></div>
 <div id="dialBox"><div id="dialCap"></div><canvas id="dial" width="420" height="420"></canvas><div id="dialHint">Tap layar saat jarum di zona hijau</div></div>
 <div id="flash"></div>
-<div id="stack"><div id="radio"></div><div id="tkBox"></div><div id="loc"><b id="locT"></b><span id="locS"></span></div><div id="toasts"></div></div>
+<div id="stack"><div id="radio"></div><div id="tkBox"></div><div id="tip"></div><div id="loc"><b id="locT"></b><span id="locS"></span></div><div id="toasts"></div></div>
 <div id="disp"><span class="dl">📡 Dispatcher</span><button id="dPrev" aria-label="Driver sebelumnya">◀</button><b id="dName">-</b><button id="dNext" aria-label="Driver berikutnya">▶</button><button id="dMap">🗺️ Peta</button></div>
 <div class="ov" id="ovBD"><div class="card bdc"><div class="hz"></div><div class="bdIn"><div class="kicker" style="color:#ff8f8b">Laporan breakdown</div><h1 id="bdT">FT breakdown</h1><p>Truk mendadak mati di tengah operasi dan sudah ditarik ke workshop. Penyebabnya belum diketahui.</p><p>Mulai sekarang kamu jadi <b>Dispatcher</b> sampai shift selesai: pantau peta, ikuti driver lain, bantu lewat chat, dan tetap ikut voting di P5M.</p><button class="big" id="btnBD">Masuk control room</button></div></div></div>
 <button id="p5mBtn">🦺 Ayo P5M dulu! (2)</button>
@@ -326,15 +337,15 @@ if(typeof THREE==='undefined'){$('#loadMsg').textContent='Mesin 3D gagal dimuat.
 else{
 const CFG={shift:300,ftCap:3000,fsStock:36000,deadLimit:6,sabCd:18,p5mCd:30,fsRate:900,unitRate:320,leakRate:70,kranRate:380,dirtyWarn:10,dirtyBreak:24,witnessR:190,interactR:95,speed:138,botSpeed:118};
 const W=1800,H=2600;
-const FSP={x:420,y:1300};
+let FSP={x:420,y:1300};
 const TYPES={DT:{c:'#e3b12f',sr:72,col:[[-16,23],[16,23]]},EX:{c:'#eaa51c',sr:70,col:[[0,33]]},DZ:{c:'#e3b12f',sr:78,col:[[-6,22],[20,26]]},GR:{c:'#e3b12f',sr:76,col:[[-26,16],[0,14],[30,14]]},TL:{c:'#d8d8d2',sr:46,col:[[0,15]]},GS:{c:'#e9e4d0',sr:50,col:[[-9,12],[9,12]]}};
-const SUMPS=[[770,360,34,18],[1210,390,34,18],[1180,1220,34,18]];
+let SUMPS=[[770,360,34,18],[1210,390,34,18],[1180,1220,34,18]];
 const TR=14;const TCIR=[[15,12.5],[-15,12.5]];
 let OBST=[];
-const WS={x:230,y:1060};
-const POND={x:230,y:2360,rx:125,ry:78};
+let WS={x:230,y:1060};
+let POND={x:230,y:2360,rx:125,ry:78};
 // [kode, model, skala, x, y, kapasitas, laju konsumsi min, max]
-const UNITS=[
+let UNITS=[
  ['E2010','EX',1.35,650,400,1500,15,17],['HD78501','DT',1,560,480,1000,9,11],['HD78502','DT',1,755,505,1000,9,11],['D8510','DZ',1,555,315,700,5.5,6.5],
  ['E410','EX',1,1320,455,1000,10,12],['HD78503','DT',1,1205,545,1000,9,11],['HD78504','DT',1,1425,565,1000,9,11],
  ['E411','EX',1,1270,1290,1000,10,12],['HD78505','DT',1,1150,1365,1000,9,11],['HD78506','DT',1,1385,1385,1000,9,11],
@@ -343,15 +354,61 @@ const UNITS=[
  ['E211','EX',.8,1385,2185,600,5.5,6.5],['GD8511','GR',1,1235,2075,450,3.5,4.5],
  ['TL510','TL',1,880,330,150,.9,1.1],['TL511','TL',1,1510,390,150,.9,1.1],['TL512','TL',1,1460,1200,150,.9,1.1],['TL513','TL',1,600,1300,150,.9,1.1],['TL514','TL',1,470,2060,150,.9,1.1],['TL515','TL',1,1470,2060,150,.9,1.1],
  ['GS1001','GS',1,560,1180,300,1.8,2.2],['GS1002','GS',1,345,960,300,1.8,2.2]];
-const AREAS=[{n:'Pit A',x:650,y:420},{n:'Pit B',x:1300,y:470},{n:'Pit C',x:1250,y:1300},{n:'ROM',x:740,y:1430},{n:'Disposal',x:650,y:2150},{n:'HRM',x:1310,y:2150},{n:'FS',x:420,y:1300},{n:'jalan hauling',x:900,y:1250},{n:'Workshop',x:230,y:1060},{n:'Kolam pengendapan',x:230,y:2360}];
+let AREAS=[{n:'Pit A',x:650,y:420},{n:'Pit B',x:1300,y:470},{n:'Pit C',x:1250,y:1300},{n:'ROM',x:740,y:1430},{n:'Disposal',x:650,y:2150},{n:'HRM',x:1310,y:2150},{n:'FS',x:420,y:1300},{n:'jalan hauling',x:900,y:1250},{n:'Workshop',x:230,y:1060},{n:'Kolam pengendapan',x:230,y:2360}];
 const CLUSTER=y=>y<850?'cluster utara':y<1800?'cluster tengah':'cluster selatan';
 const NAMES=[['Kamu','#4fc3f7'],['Andi','#ffb74d'],['Budi','#81c784'],['Rian','#f48fb1'],['Sigit','#b39ddb']];
-const LIGHTS=[[FSP.x+125,FSP.y-112],[WS.x+95,WS.y-75]];
-const ROADS=[[[420,1300],[700,1280],[900,1250]],[[900,1250],[900,850],[760,620],[650,450]],[[900,850],[1150,700],[1300,500]],[[900,1250],[1080,1290],[1250,1300]],[[900,1250],[810,1370]],[[900,1250],[900,1750],[720,2000],[650,2120]],[[900,1750],[1150,1950],[1300,2120]],[[420,1300],[310,1160],[270,1125]]];
-const PITS=[{x:650,y:420,rx:300,ry:215,s:1.2,n:6,step:-10},{x:1300,y:470,rx:290,ry:220,s:2.7,n:6,step:-10},{x:1250,y:1300,rx:310,ry:225,s:3.9,n:6,step:-10}];
-const DUMP={x:650,y:2150,rx:280,ry:190,s:4.1,n:5,step:6};
-const ROMP={x:740,y:1430,rx:210,ry:130};const STOCK={x:690,y:1490,rx:95,ry:62,s:2.2,n:3,step:7};
-const HRMP={x:1310,y:2150,rx:220,ry:140};
+let LIGHTS=[[FSP.x+125,FSP.y-112],[WS.x+95,WS.y-75]];
+let ROADS=[[[420,1300],[700,1280],[900,1250]],[[900,1250],[900,850],[760,620],[650,450]],[[900,850],[1150,700],[1300,500]],[[900,1250],[1080,1290],[1250,1300]],[[900,1250],[810,1370]],[[900,1250],[900,1750],[720,2000],[650,2120]],[[900,1750],[1150,1950],[1300,2120]],[[420,1300],[310,1160],[270,1125]]];
+let PITS=[{x:650,y:420,rx:300,ry:215,s:1.2,n:6,step:-10},{x:1300,y:470,rx:290,ry:220,s:2.7,n:6,step:-10},{x:1250,y:1300,rx:310,ry:225,s:3.9,n:6,step:-10}];
+let DUMP={x:650,y:2150,rx:280,ry:190,s:4.1,n:5,step:6};
+let ROMP={x:740,y:1430,rx:210,ry:130};let STOCK={x:690,y:1490,rx:95,ry:62,s:2.2,n:3,step:7};
+let HRMP={x:1310,y:2150,rx:220,ry:140};
+/* ---------- tata letak & tema (diacak tiap main) ---------- */
+const UDEF=[['E2010','EX',1.35,1500,15,17,'A',0,-20],['HD78501','DT',1,1000,9,11,'A',-90,60],['HD78502','DT',1,1000,9,11,'A',105,85],['D8510','DZ',1,700,5.5,6.5,'A',-95,-105],
+ ['E410','EX',1,1000,10,12,'B',20,-15],['HD78503','DT',1,1000,9,11,'B',-95,75],['HD78504','DT',1,1000,9,11,'B',125,95],
+ ['E411','EX',1,1000,10,12,'C',20,-10],['HD78505','DT',1,1000,9,11,'C',-100,65],['HD78506','DT',1,1000,9,11,'C',135,85],
+ ['E210','EX',.8,600,5.5,6.5,'R',60,-35],['D8511','DZ',1,700,5.5,6.5,'R',-100,-15],
+ ['D8512','DZ',1,700,5.5,6.5,'D',-60,-45],['GD8510','GR',1,450,3.5,4.5,'D',95,85],
+ ['E211','EX',.8,600,5.5,6.5,'H',75,35],['GD8511','GR',1,450,3.5,4.5,'H',-75,-75],
+ ['TL510','TL',1,150,.9,1.1,'A',230,-90],['TL511','TL',1,150,.9,1.1,'B',210,-80],['TL512','TL',1,150,.9,1.1,'C',210,-100],['TL513','TL',1,150,.9,1.1,'R',-140,-130],['TL514','TL',1,150,.9,1.1,'D',-180,-90],['TL515','TL',1,150,.9,1.1,'H',160,-90],
+ ['GS1001','GS',1,300,1.8,2.2,'F',140,-120],['GS1002','GS',1,300,1.8,2.2,'W',115,-100]];
+const LAYOUTS=[
+ {name:'Lembah Lurus',F:[420,1300],W:[230,1060],P:[230,2360],A:[650,420,300,215,1.2],B:[1300,470,290,220,2.7],C:[1250,1300,310,225,3.9],R:[740,1430],D:[650,2150,280,190,4.1],H:[1310,2150],
+  roads:[[[420,1300],[700,1280],[900,1250]],[[900,1250],[900,850],[760,620],[650,450]],[[900,850],[1150,700],[1300,500]],[[900,1250],[1080,1290],[1250,1300]],[[900,1250],[810,1370]],[[900,1250],[900,1750],[720,2000],[650,2120]],[[900,1750],[1150,1950],[1300,2120]],[[420,1300],[310,1160],[270,1125]]]},
+ {name:'Simpang Tengah',F:[900,1180],W:[1160,990],P:[1600,1800],A:[1250,430,300,210,2.1],B:[520,470,280,215,.7],C:[430,1350,290,220,3.3],R:[1370,1390],D:[1250,2170,280,180,1.9],H:[480,2170],
+  roads:[[[900,1180],[900,800],[700,580],[520,480]],[[900,800],[1080,620],[1250,440]],[[900,1180],[650,1270],[430,1340]],[[900,1180],[1150,1300],[1340,1360]],[[900,1180],[900,1700],[700,1950],[490,2150]],[[900,1700],[1080,1950],[1240,2150]],[[900,1180],[1050,1080],[1100,1050]]]},
+ {name:'Jalur Zigzag',F:[1380,1250],W:[1590,1010],P:[1620,2420],A:[500,430,290,210,.4],B:[1250,390,300,200,3.1],C:[600,1300,300,220,2.2],R:[1060,1470],D:[520,2160,280,185,3.6],H:[1260,2200],
+  roads:[[[1380,1250],[1150,1200],[1000,1150]],[[1000,1150],[950,800],[700,600],[510,450]],[[950,800],[1150,560],[1250,400]],[[1000,1150],[820,1250],[620,1300]],[[1000,1150],[1050,1440]],[[1380,1250],[1350,1700],[1260,2000],[1260,2180]],[[1260,2000],[850,2050],[540,2150]],[[1380,1250],[1500,1100],[1545,1060]]]}
+];
+const THEMES=[
+ {name:'Malam cerah',icon:'🌙',desc:'Langit bersih, jarak pandang normal.',bg:'#05070d',fog:.0021,amb:['#3a4a6a',.55],hemi:['#41506e','#1a140e',.35],moon:['#9fb2e0',.38],soil:[.075,.3,0],stars:1,rain:0,slow:0,dust:1,dustC:'#a89478'},
+ {name:'Hujan deras',icon:'🌧️',desc:'Jalan licin: batas kecepatan turun 10 km/j dan jarak pandang pendek.',bg:'#06080c',fog:.0032,amb:['#2c3a52',.5],hemi:['#34405a','#120f0c',.3],moon:['#7f90b8',.2],soil:[.07,.22,-.04],stars:0,rain:1,slow:10,dust:.15,dustC:'#7a7064'},
+ {name:'Kabut tebal',icon:'🌫️',desc:'Kabut turun di pit, jarak pandang sangat terbatas. Batas kecepatan turun 5 km/j.',bg:'#141a24',fog:.0045,amb:['#5a6a86',.7],hemi:['#6a7896','#1e1a16',.4],moon:['#a8b6d4',.25],soil:[.075,.22,.01],stars:0,rain:0,slow:5,dust:.6,dustC:'#9a9488'},
+ {name:'Bulan purnama',icon:'🌕',desc:'Terang bulan, jarak pandang luas.',bg:'#0b1224',fog:.0013,amb:['#4a5c82',.7],hemi:['#5a6c96','#1c1712',.45],moon:['#d6e0ff',.95],soil:[.075,.28,.01],stars:1,rain:0,slow:0,dust:1,dustC:'#a89478',bigMoon:1},
+ {name:'Kemarau berdebu',icon:'🟠',desc:'Tanah kering dan debu tebal. Jaga jarak dan pakai masker.',bg:'#160e08',fog:.0028,amb:['#6a4c34',.55],hemi:['#6e5038','#1a120c',.35],moon:['#e0b890',.3],soil:[.055,.45,.02],stars:0,rain:0,slow:0,dust:2.2,dustC:'#c49a6a'}];
+let TH=THEMES[0],LAY=LAYOUTS[0],MIRROR=false,SIGNS=[];
+function applyLayout(id,mir){LAY=LAYOUTS[id%LAYOUTS.length];MIRROR=!!mir;const X=x=>mir?W-x:x,DX=d=>mir?-d:d;
+  const pt=a=>({x:X(a[0]),y:a[1]});
+  FSP=pt(LAY.F);WS=pt(LAY.W);POND={x:X(LAY.P[0]),y:LAY.P[1],rx:125,ry:78};
+  PITS=['A','B','C'].map(k=>{const a=LAY[k];return{x:X(a[0]),y:a[1],rx:a[2],ry:a[3],s:a[4],n:6,step:-10};});
+  const d=LAY.D;DUMP={x:X(d[0]),y:d[1],rx:d[2],ry:d[3],s:d[4],n:5,step:6};
+  ROMP={x:X(LAY.R[0]),y:LAY.R[1],rx:210,ry:130};STOCK={x:ROMP.x+DX(-50),y:ROMP.y+60,rx:95,ry:62,s:2.2,n:3,step:7};
+  HRMP={x:X(LAY.H[0]),y:LAY.H[1],rx:220,ry:140};
+  ROADS=LAY.roads.map(r=>r.map(([x,y])=>[X(x),y]));
+  SUMPS=[[120,-60],[-90,-80],[-70,-80]].map(([dx,dy],i)=>[PITS[i].x+DX(dx),PITS[i].y+dy,34,18]);
+  LIGHTS=[[FSP.x+DX(125),FSP.y-112],[WS.x+DX(95),WS.y-75]];
+  AREAS=[{n:'Pit A',x:PITS[0].x,y:PITS[0].y},{n:'Pit B',x:PITS[1].x,y:PITS[1].y},{n:'Pit C',x:PITS[2].x,y:PITS[2].y},{n:'ROM',x:ROMP.x,y:ROMP.y},{n:'Disposal',x:DUMP.x,y:DUMP.y},{n:'HRM',x:HRMP.x,y:HRMP.y},{n:'FS',x:FSP.x,y:FSP.y},{n:'Workshop',x:WS.x,y:WS.y},{n:'Kolam pengendapan',x:POND.x,y:POND.y}];
+  const AN={A:PITS[0],B:PITS[1],C:PITS[2],R:ROMP,D:DUMP,H:HRMP,F:FSP,W:WS};
+  const placed=[];
+  const ok=(x,y,code)=>x>60&&x<W-60&&y>60&&y<H-60&&roadD(x,y)>=48&&placed.every(q=>Math.hypot(q[0]-x,q[1]-y)>=78)&&SUMPS.every(sm=>Math.hypot(sm[0]-x,sm[1]-y)>=75)&&(code.startsWith('GS')||Math.hypot(x-FSP.x,y-FSP.y)>=170)&&(code==='GS1002'||Math.hypot(x-WS.x,y-WS.y)>=130)&&pondD(x,y)>1.5;
+  UNITS=UDEF.map(([code,tp,sc,cap,d0,d1,ak,dx,dy])=>{const a=AN[ak];let x=a.x+DX(dx),y=a.y+dy;
+    if(!ok(x,y,code)){let found=false;for(let r=16;r<=180&&!found;r+=16)for(let k=0;k<16;k++){const an=k/16*Math.PI*2;const nx=x+Math.cos(an)*r,ny=y+Math.sin(an)*r;if(ok(nx,ny,code)){x=nx;y=ny;found=true;break;}}}
+    placed.push([x,y]);return[code,tp,sc,Math.round(x),Math.round(y),cap,d0,d1];});
+}
+let rainObj=null,bigMoonObj=null;
+function applyTheme(id){TH=THEMES[id%THEMES.length];scene.background.set(TH.bg);scene.fog.color.set(TH.bg);scene.fog.density=TH.fog;
+  amb.color.set(TH.amb[0]);amb.intensity=TH.amb[1];hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2];moon.color.set(TH.moon[0]);moon.intensity=TH.moon[1];}
+function randWorld(){return[Math.floor(Math.random()*LAYOUTS.length),Math.random()<.5?1:0,Math.floor(Math.random()*THEMES.length)];}
 
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -391,8 +448,8 @@ function PT(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.
 function tryLandscape(){try{const el=document.documentElement;const go=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};if(el.requestFullscreen&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){el.requestFullscreen().then(go).catch(()=>{});}else go();}catch(e){}}
 addEventListener('orientationchange',()=>setTimeout(resize,200));
 addEventListener('resize',resize);resize();
-scene.add(new THREE.AmbientLight('#3a4a6a',.55));
-scene.add(new THREE.HemisphereLight('#41506e','#1a140e',.35));
+const amb=new THREE.AmbientLight('#3a4a6a',.55);scene.add(amb);
+const hemi=new THREE.HemisphereLight('#41506e','#1a140e',.35);scene.add(hemi);
 const moon=new THREE.DirectionalLight('#9fb2e0',.38);moon.position.set(-400,600,-300);scene.add(moon);
 
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
@@ -417,7 +474,7 @@ function buildWorld(){
     const n1=Math.sin(x*12.9898+z*78.233)*43758.5453;const nz=n1-Math.floor(n1);const lf=Math.sin(x*.011)*Math.cos(z*.013)*.5+Math.sin(x*.031+z*.027)*.3;
     pos.setY(i,h+(rd>34?(nz-.5)*1.8:0));
     const l=.2+lf*.035+nz*.03;
-    c.setHSL(.075+lf*.01,.3,l);
+    c.setHSL(TH.soil[0]+lf*.01,TH.soil[1],l+TH.soil[2]);
     const veg=vegAt(x,z);if(veg>0){gc.setHSL(.25+lf*.03,.38,.1+nz*.05);c.lerp(gc,veg);}
     if(inPit<1){const f=(1-inPit)*6*1.1,fr=f-Math.floor(f);c.setHSL(.07,.2,clamp(l+depth*.0015,.06,.3));if(fr>.7&&rd>30)c.offsetHSL(0,-.06,.08);if(inPit<.22){const k=.05+nz*.035;c.setRGB(k,k,k*1.12);}}
     const rp=inEll(ROMP,x,z);if(rp<1.08){const k=.13+nz*.04;gc.setRGB(k,k*.95,k*.9);c.lerp(gc,clamp((1.08-rp)/.12,0,1));}
@@ -429,14 +486,14 @@ function buildWorld(){
     col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
   }
   geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();
-  scene.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true})));
+  WG.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true})));
   const og=mat('#1b2414');
-  for(const [x,z,w,d] of [[-1500,H/2,3000,H+6000],[W+1500,H/2,3000,H+6000],[W/2,-1500,W,3000],[W/2,H+1500,W,3000]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),og);m.rotation.x=-Math.PI/2;m.position.set(x,-.3,z);scene.add(m);}
-  for(const [w,d,x,z] of [[W,14,W/2,4],[W,14,W/2,H-4],[14,H,4,H/2],[14,H,W-4,H/2]])box(w,10,d,mat('#5c4c3a'),x,5,z,scene);
+  for(const [x,z,w,d] of [[-1500,H/2,3000,H+6000],[W+1500,H/2,3000,H+6000],[W/2,-1500,W,3000],[W/2,H+1500,W,3000]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),og);m.rotation.x=-Math.PI/2;m.position.set(x,-.3,z);WG.add(m);}
+  for(const [w,d,x,z] of [[W,14,W/2,4],[W,14,W/2,H-4],[14,H,4,H/2],[14,H,W-4,H/2]])box(w,10,d,mat('#5c4c3a'),x,5,z,WG);
   const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<600;i++){const a=rnd(0,6.28),e=rnd(.15,1.4),r=2600;sp.push(W/2+Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,H/2+Math.sin(a)*Math.cos(e)*r);}sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
-  scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#cfd8ff',size:2,sizeAttenuation:false,fog:false})));
+  {const st=new THREE.Points(sg,new THREE.PointsMaterial({color:'#cfd8ff',size:2,sizeAttenuation:false,fog:false}));st.visible=!!TH.stars;WG.add(st);}
   // pond water
-  const pw=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshPhongMaterial({color:'#1a2a30',shininess:110,specular:'#6c8a99'}));pw.rotation.x=-Math.PI/2;pw.scale.set(POND.rx*.86,POND.ry*.86,1);pw.position.set(POND.x,-4,POND.y);scene.add(pw);
+  const pw=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshPhongMaterial({color:'#1a2a30',shininess:110,specular:'#6c8a99'}));pw.rotation.x=-Math.PI/2;pw.scale.set(POND.rx*.86,POND.ry*.86,1);pw.position.set(POND.x,-4,POND.y);WG.add(pw);
   // trees
   const tl=[];
   for(let i=0;i<1100;i++){const x=rnd(-650,W+650),y=rnd(-650,H+650);if(x>-15&&x<W+15&&y>-15&&y<H+15)continue;tl.push([x,y,0]);}
@@ -446,36 +503,36 @@ function buildWorld(){
   const cr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:'#ffffff'}),tl.length);
   const tc=new THREE.Color();
   tl.forEach(([x,y,h],i)=>{const s=rnd(.8,1.4);dm0.position.set(x,h+9*s,y);dm0.rotation.set(0,rnd(0,6),0);dm0.scale.set(3*s,18*s,3*s);dm0.updateMatrix();tk.setMatrixAt(i,dm0.matrix);dm0.position.set(x,h+23*s,y);dm0.scale.set(rnd(10,15)*s,rnd(9,14)*s,rnd(10,15)*s);dm0.updateMatrix();cr.setMatrixAt(i,dm0.matrix);cr.setColorAt(i,tc.setHSL(rnd(.24,.33),rnd(.35,.5),rnd(.11,.2)));});
-  scene.add(tk);scene.add(cr);
+  WG.add(tk);WG.add(cr);
   // workshop
-  const wx=WS.x,wy=WS.y,wg=new THREE.Group();scene.add(wg);
+  const wx=WS.x,wy=WS.y,wg=new THREE.Group();WG.add(wg);
   box(170,2,130,mat('#7d7a74'),wx,1,wy,wg);
   for(const [x,z] of [[-62,-42],[32,-42],[-62,42],[32,42]])cyl(1.6,30,mat('#8a8a8a'),wx+x,16,wy+z,null,wg,6);
   box(104,3,94,mat('#b9bcc0'),wx-15,32,wy,wg);
   box(52,16,30,mat('#c98f1e'),wx-20,12,wy,wg);box(20,8,22,mat('#e3b12f'),wx+14,9,wy,wg);
   box(54,22,24,mat('#e9eaec'),wx+58,12,wy-48,wg);box(54,22,24,mat('#3d6fb0'),wx+58,12,wy+48,wg);
   box(14,8,24,mat('#f4f4f4'),wx+60,5,wy,wg);
-  const wl=new THREE.PointLight('#fff0dc',.9,240,1.4);wl.position.set(wx,60,wy);scene.add(wl);
+  const wl=new THREE.PointLight('#fff0dc',.9,240,1.4);wl.position.set(wx,60,wy);WG.add(wl);
   // rocks + windrows
   const dm=new THREE.Object3D();
   const rockGeo=new THREE.DodecahedronGeometry(1,0);
   const rocks=new THREE.InstancedMesh(rockGeo,mat('#7d6d5a'),700);
   for(let i=0;i<700;i++){const x=rnd(20,W-20),y=rnd(20,H-20);if(roadD(x,y)<40){i--;continue;}const s=rnd(1.5,4.5);dm.position.set(x,terrainH(x,y)+s*.4,y);dm.rotation.set(rnd(0,3),rnd(0,3),0);dm.scale.set(s,s*.7,s);dm.updateMatrix();rocks.setMatrixAt(i,dm.matrix);}
-  scene.add(rocks);
+  WG.add(rocks);
   const wr=[];for(const r of ROADS)for(let i=0;i<r.length-1;i++){const [x1,y1]=r[i],[x2,y2]=r[i+1];const L=Math.hypot(x2-x1,y2-y1);const nx=-(y2-y1)/L,ny=(x2-x1)/L;for(let s=0;s<L;s+=11)for(const o of [-38,38]){const x=x1+(x2-x1)*s/L+nx*o,y=y1+(y2-y1)*s/L+ny*o;if(roadD(x,y)<33)continue;if(Math.hypot(x-FSP.x,y-FSP.y)<150)continue;wr.push([x,y]);}}
   const wind=new THREE.InstancedMesh(rockGeo,mat('#6b5a46'),wr.length);
   wr.forEach(([x,y],i)=>{dm.position.set(x,terrainH(x,y)+2,y);dm.rotation.set(rnd(0,3),rnd(0,3),0);dm.scale.set(rnd(6,8),rnd(3.5,5),rnd(6,8));dm.updateMatrix();wind.setMatrixAt(i,dm.matrix);});
-  scene.add(wind);
+  WG.add(wind);
   const gp=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,8),mat('#8d8a84'),10);
   for(let i=0;i<10;i++){const x=HRMP.x+rnd(-170,40),y=HRMP.y+rnd(-30,100);const s=rnd(12,20);dm.position.set(x,terrainH(x,y)+s*.35,y);dm.rotation.set(0,rnd(0,3),0);dm.scale.set(s,s*.7,s);dm.updateMatrix();gp.setMatrixAt(i,dm.matrix);}
-  scene.add(gp);
+  WG.add(gp);
   const piles=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,5,0,Math.PI*2,0,Math.PI/2),mat('#9c8a70'),46);
   for(let i=0;i<46;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random());const x=DUMP.x+Math.cos(a)*190*r,y=DUMP.y+Math.sin(a)*120*r;const s=rnd(9,15);dm.position.set(x,terrainH(x,y)-1,y);dm.rotation.set(0,0,0);dm.scale.set(s,s*.55,s);dm.updateMatrix();piles.setMatrixAt(i,dm.matrix);}
-  scene.add(piles);
-  for(const [x,y,rx,ry] of SUMPS){const w=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshPhongMaterial({color:'#3b3226',shininess:100,specular:'#556677'}));w.rotation.x=-Math.PI/2;w.scale.set(rx,ry,1);w.position.set(x,terrainH(x,y)+1.2,y);scene.add(w);
-    for(let i=0;i<14;i++){const a=i/14*6.28;const bx=x+Math.cos(a)*(rx+5),by=y+Math.sin(a)*(ry+5);box(8,4,8,mat('#5a4a38'),bx,terrainH(bx,by)+2,by,scene);}}
+  WG.add(piles);
+  for(const [x,y,rx,ry] of SUMPS){const w=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshPhongMaterial({color:'#3b3226',shininess:100,specular:'#556677'}));w.rotation.x=-Math.PI/2;w.scale.set(rx,ry,1);w.position.set(x,terrainH(x,y)+1.2,y);WG.add(w);
+    for(let i=0;i<14;i++){const a=i/14*6.28;const bx=x+Math.cos(a)*(rx+5),by=y+Math.sin(a)*(ry+5);box(8,4,8,mat('#5a4a38'),bx,terrainH(bx,by)+2,by,WG);}}
   // fuel station
-  const fx=FSP.x,fy=FSP.y,fs=new THREE.Group();scene.add(fs);
+  const fx=FSP.x,fy=FSP.y,fs=new THREE.Group();WG.add(fs);
   box(248,2,208,mat('#8f8c86'),fx,1,fy,fs);
   for(const [w,d,x,z] of [[100,4,fx-66,fy-96],[100,4,fx-66,fy+64],[4,160,fx-116,fy-16],[4,160,fx-16,fy-16]])box(w,6,d,mat('#6f6c66'),x,4,z,fs);
   const tankM=new THREE.MeshPhongMaterial({color:'#dfe6ee',shininess:60,specular:'#777777'});
@@ -487,22 +544,34 @@ function buildWorld(){
   box(14,18,10,mat('#c8372f'),fx+36,12,fy+18,fs);box(14,18,10,mat('#e3b12f'),fx+66,12,fy+18,fs);
   for(const [x,z] of [[-124,-104],[124,-104],[-124,104],[124,104]])cyl(1.5,10,mat('#e3c21f'),fx+x,5,fy+z,null,fs,6);
   // light towers
-  for(const [x,y] of LIGHTS){const h=terrainH(x,y);const g=new THREE.Group();g.position.set(x,h,y);scene.add(g);
+  for(const [x,y] of LIGHTS){const h=terrainH(x,y);const g=new THREE.Group();g.position.set(x,h,y);WG.add(g);
     box(14,6,26,mat('#d8d8d2'),0,5,0,g);cyl(1.4,60,mat('#9a9a9a'),0,36,0,null,g,8);const head=box(16,8,4,new THREE.MeshBasicMaterial({color:'#fffbe6'}),0,66,0,g);head.rotation.x=-.3;
     const gl=glow('#fff1d6',70,.9);gl.position.set(0,66,2);g.add(gl);
     const pl=new THREE.PointLight('#ffe8c8',1.35,340,1.4);pl.position.set(0,64,0);g.add(pl);}
-  const fsl=new THREE.PointLight('#fff0dc',.9,260,1.4);fsl.position.set(fx,70,fy);scene.add(fsl);
+  const fsl=new THREE.PointLight('#fff0dc',.9,260,1.4);fsl.position.set(fx,70,fy);WG.add(fsl);
 }
+let WG=new THREE.Group();scene.add(WG);
+applyLayout(0,false);applyTheme(0);
 buildWorld();
 function sign(t,sub,x,y){const c=document.createElement('canvas');c.width=512;c.height=150;const x2=c.getContext('2d');
   x2.fillStyle='rgba(10,14,22,.88)';x2.beginPath();x2.roundRect(6,6,500,138,22);x2.fill();x2.lineWidth=7;x2.strokeStyle='#f2b233';x2.stroke();
   x2.textAlign='center';x2.fillStyle='#ffffff';x2.font='900 64px Saira, Impact, system-ui, sans-serif';x2.fillText(t,256,82);x2.fillStyle='#f2b233';x2.font='600 30px Saira, system-ui, sans-serif';x2.fillText(sub,256,124);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));sp.scale.set(120,35,1);sp.position.set(x,Math.max(0,terrainH(x,y))+92,y);scene.add(sp);}
-for(const [t,sb,x,y] of [['PIT A','Cluster utara',650,300],['PIT B','Cluster utara',1300,340],['PIT C','Cluster tengah',1250,1170],['ROM','Cluster tengah',740,1330],['DISPOSAL','Cluster selatan',650,2030],['HRM','Cluster selatan',1310,2040],['FUEL STATION','Cluster tengah',420,1180],['WORKSHOP','Cluster tengah',230,960]])sign(t,sb,x,y);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));sp.scale.set(120,35,1);sp.position.set(x,Math.max(0,terrainH(x,y))+92,y);WG.add(sp);}
+function buildSigns(){for(const [t,sb,o,dy] of [['PIT A','Cluster utara',PITS[0],-130],['PIT B','Cluster utara',PITS[1],-130],['PIT C','Cluster tengah',PITS[2],-130],['ROM','Cluster tengah',ROMP,-100],['DISPOSAL','Cluster selatan',DUMP,-120],['HRM','Cluster selatan',HRMP,-110],['FUEL STATION','Cluster tengah',FSP,-120],['WORKSHOP','Cluster tengah',WS,-100]])sign(t,sb,o.x,o.y+dy);}
+buildSigns();
 const dyn=new THREE.Group();scene.add(dyn);
 const spill=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshPhongMaterial({color:'#3a2a10',shininess:100,transparent:true,opacity:.9}));spill.rotation.x=-Math.PI/2;spill.position.set(FSP.x-30,2.3,FSP.y+40);spill.visible=false;scene.add(spill);
 const dust=[];for(let i=0;i<50;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:'#a89478',transparent:true,depthWrite:false,opacity:0}));s.visible=false;scene.add(s);dust.push({s,life:0,vx:0,vz:0});}
 let dustI=0;
+{const RN=1400;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(RN*6),3));rainObj=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#9fb4d0',transparent:true,opacity:.32}));rainObj.frustumCulled=false;rainObj.visible=false;scene.add(rainObj);}
+bigMoonObj=glow('#eef2ff',420,.95);bigMoonObj.position.set(-900,1100,-1400);bigMoonObj.visible=false;scene.add(bigMoonObj);
+function applyThemeFx(){rainObj.visible=!!TH.rain;bigMoonObj.visible=!!TH.bigMoon;for(const d of dust)d.s.material.color.set(TH.dustC);}
+applyThemeFx();
+function updRain(dt,tg){if(!rainObj.visible)return;const a=rainObj.geometry.attributes.position.array;for(let i=0;i<a.length;i+=6){let x=a[i],y=a[i+1],z=a[i+2];y-=dt*560;x+=dt*40;
+  if(y<-20||Math.abs(x-tg.x)>460||Math.abs(z-tg.y)>460||(x===0&&z===0)){x=tg.x+rnd(-450,450);z=tg.y+rnd(-450,450);y=rnd(60,340);}
+  a[i]=x;a[i+1]=y;a[i+2]=z;a[i+3]=x-3;a[i+4]=y+16;a[i+5]=z;}rainObj.geometry.attributes.position.needsUpdate=true;}
+function rebuildWorld(w){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose();});}WG=new THREE.Group();scene.add(WG);
+  applyLayout(w[0],!!w[1]);applyTheme(w[2]);applyThemeFx();TREES=[];buildWorld();buildSigns();buildMiniBg();spill.position.set(FSP.x-30,2.3,FSP.y+40);}
 
 /* ---------- models ---------- */
 function makeFT(p){
@@ -587,7 +656,8 @@ const cam={yaw:Math.PI/2,pitch:.7,dist:270};
 
 let playerName='Kamu';
 let playerSeat=0;
-function newGame(role,init){
+function newGame(role,init,keepWorld){
+  if(!keepWorld)rebuildWorld(init&&init.w?init.w:randWorld());
   hideDial();hideRadio();document.body.classList.remove('dispm');while(dyn.children.length)dyn.remove(dyn.children[0]);labelBox.innerHTML='';$('#chatLog').innerHTML='';$('#chatPeek').innerHTML='';
   const mySeat=NET.on?NET.seat:0;
   const sabIdx=init?init.sab:role==='rusak'?0:role==='jaga'?1+Math.floor(Math.random()*4):Math.floor(Math.random()*5);
@@ -596,6 +666,7 @@ function newGame(role,init){
   G={t:0,tickets:{},tkT:4,upSum:0,loss:{flush:0,spill:0,boom:0},follow:null,overview:false,locT:0,loc:'Fuel Station',locCand:'Fuel Station',locSince:0,tipT:10,chatT:rnd(15,25),viol:0,players,units,fs:{x:FSP.x,y:FSP.y,stock:CFG.fsStock,open:false,openT:0,openNear:[],alerted:false},events:[],evIdx:0,state:'play',p5mCd:20,histT:0,net:!!init,me:players[mySeat],hudT:0,actKey:''};
   for(const u of units){makeUnit(u);u.lb=mkLabel();u.lbKey='';}
   buildObst(units);
+  {let k=0;for(const p of players){for(let t=0;t<200;t++){const an=(k*0.9)+t*.37,r=150+((t*23)%140);const x=FSP.x+Math.cos(an)*r,y=FSP.y+Math.sin(an)*r;if(freeAt(x,y)&&!PITS.some(pt=>ellD(pt,x,y)<1)){p.x=x;p.y=y;k++;break;}}p.ang=Math.atan2(FSP.y-p.y,FSP.x-p.x)+Math.PI;}}
   for(const p of players){makeFT(p);p.lb=mkLabel();p.lb.style.color=p.color;p.lbKey='';}
   cam.yaw=Math.PI/2;cam.pitch=.7;cam.dist=270;
 }
@@ -619,7 +690,7 @@ function collide(p){
   p.x=clamp(p.x,30,W-30);p.y=clamp(p.y,30,H-30);
   return hit;
 }
-function toast(msg,cls){const box=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=msg;box.prepend(d);while(box.children.length>3)box.lastChild.remove();setTimeout(()=>d.remove(),4600);}
+function toast(msg,cls){const box=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=msg;box.prepend(d);while(box.children.length>2)box.lastChild.remove();setTimeout(()=>d.remove(),3400);}
 function addEvent(text,ids){G.events.push({t:clock(),text,near:(ids||[]).map(i=>P(i).name)});}
 function nearList(pos,r,secs,excl){const out=[];for(const p of G.players){if(!p.alive||p.bd||p===excl)continue;let hit=dist(p,pos)<r;if(!hit)for(const h of p.hist){if(h.t>=G.t-secs&&Math.hypot(h.x-pos.x,h.y-pos.y)<r){hit=true;break;}}if(hit)out.push(p.id);}return out;}
 function addSusp(b,id,amt,reason){if(id===b.id)return;b.susp[id]=(b.susp[id]||0)+amt;if((b.rw[id]||0)<=amt){b.rw[id]=amt;b.reason[id]=reason;}}
@@ -810,7 +881,8 @@ $('#cBack').addEventListener('click',()=>{if(G)cam.yaw=G.me.ang+Math.PI;cam.pitc
 $('#cIn').addEventListener('click',()=>{cam.dist=clamp(cam.dist*.8,110,560);});
 $('#cOut').addEventListener('click',()=>{cam.dist=clamp(cam.dist*1.25,110,560);});
 function inputVec(){let x=joy.x,y=joy.y;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}return{x,y,l:Math.min(1,l)};}
-function limitAt(x,y){if(Math.hypot(x-FSP.x,y-FSP.y)<240||inEll(ROMP,x,y)<1||inEll(HRMP,x,y)<1)return 20;for(const p of PITS)if(ellD(p,x,y)<1)return 30;return 40;}
+function limitAt(x,y){return Math.max(10,baseLimit(x,y)-TH.slow);}
+function baseLimit(x,y){if(Math.hypot(x-FSP.x,y-FSP.y)<240||inEll(ROMP,x,y)<1||inEll(HRMP,x,y)<1)return 20;for(const p of PITS)if(ellD(p,x,y)<1)return 30;return 40;}
 const spillMat=new THREE.MeshPhongMaterial({color:'#2c2310',shininess:110,transparent:true,opacity:.9});
 function spillFuel(p){G.viol++;p.ft=Math.max(0,p.ft-40);toast('💦 Tumpahan solar! Lepas selang dulu sebelum jalan.','bad');if(NET.guest)sendEv({t:'spill'});else{G.loss.spill+=40;addEvent(`Tumpahan solar di ${areaName(p)}`,[p.id]);}const m=new THREE.Mesh(new THREE.CircleGeometry(1,16),spillMat);m.rotation.x=-Math.PI/2;m.scale.set(10,7,1);m.position.set(p.x+rnd(-8,8),terrainH(p.x,p.y)+.9,p.y+rnd(-8,8));dyn.add(m);}
 function humanUpdate(p,dt){
@@ -923,7 +995,7 @@ function renderVoteRes(r){
 function resumeP5M(){$('#ovP5M').style.display='none';if(G.state==='p5m')G.state='play';G.p5mCd=CFG.p5mCd;if(!NET.guest)checkEnd();}
 
 /* ---------- breakdown ---------- */
-const PARK=[[WS.x-70,WS.y+100],[WS.x-25,WS.y+100],[WS.x+20,WS.y+100],[WS.x+65,WS.y+100],[WS.x+110,WS.y+100]];
+const PARK=[[-70,100],[-25,100],[20,100],[65,100],[110,100]];
 function doBD(v,by){
   if(!v.alive||v.bd)return;const area=areaName(v);
   if(v.task){const T=v.task;v.task=null;if(T.type==='fillUnit'&&T.L>30){v.fills++;v.litres+=T.L;}if(v.human)hideDial();}
@@ -932,7 +1004,7 @@ function doBD(v,by){
   by.bdLeft--;by.bdUsed++;by.bdCd=45;by.sabCd=Math.max(by.sabCd,6);
   const near=nearList(v,180,10,v);addEvent(`${v.code} (${v.name}) breakdown di ${area}`,near);
   for(const b of G.players){if(isH(b)||!b.alive||b===v)continue;for(const id of near)addSusp(b,id,15,`dekat ${v.code} sebelum breakdown`);}
-  const n=G.players.filter(q=>q.bd).length-1;const pk=PARK[n%PARK.length];v.x=pk[0];v.y=pk[1];v.ang=-Math.PI/2;
+  const n=G.players.filter(q=>q.bd).length-1;const pk=PARK[n%PARK.length];v.x=WS.x+pk[0];v.y=WS.y+pk[1];v.ang=-Math.PI/2;
   gtoast(`🚨 ${v.code} (${v.name}) breakdown di ${area}. Ditarik ke workshop.`,'bad');
   if(v.human){$('#bdT').textContent=`${v.code} breakdown!`;$('#ovBD').style.display='flex';G.state='bdcard';}
   else if(!v.remote)botSay(v,pick(['FT gue tiba-tiba BD! Siapa tadi yang deket?','Mesin mati mendadak… gue ke workshop dulu.','Aneh, FT gue BD padahal tadi sehat.']),.8);
@@ -1019,7 +1091,7 @@ function trackLoc(dt){const me=G.me;if(!me.alive||me.bd)return;G.locT-=dt;if(G.l
 function update(dt){
   if(NET.guest){guestUpdate(dt);return;}
   G.t+=dt;G.p5mCd-=dt;trackLoc(dt);ticketTick(dt);G.upSum+=G.units.filter(u=>!u.dead).length*dt;
-  G.tipT-=dt;if(G.tipT<=0){G.tipT=rnd(38,55);showTip(pick(TIPS));}
+  G.tipT-=dt;if(G.tipT<=0){G.tipT=rnd(60,80);showTip(pick(TIPS));}
   G.chatT-=dt;if(G.chatT<=0){G.chatT=rnd(25,45);const b=pick(act().filter(x=>!isH(x)));if(b)botSay(b,idleLine(b));}
   G.histT-=dt;if(G.histT<=0){G.histT=.5;for(const p of act()){p.hist.push({t:G.t,x:p.x,y:p.y});if(p.hist.length>60)p.hist.shift();}}
   for(const u of G.units){if(u.dead)continue;u.fuel-=u.drain*dt;
@@ -1045,14 +1117,15 @@ function update(dt){
 /* ---------- render ---------- */
 const mm=$('#minimap'),mctx=mm.getContext('2d');
 const mmBg=document.createElement('canvas');mmBg.width=mm.width;mmBg.height=mm.height;
-(function(){const c=mmBg.getContext('2d'),sx=mm.width/W,sy=mm.height/H;c.fillStyle='#14190f';c.fillRect(0,0,mm.width,mm.height);
+function buildMiniBg(){const c=mmBg.getContext('2d'),sx=mm.width/W,sy=mm.height/H;c.clearRect(0,0,mm.width,mm.height);c.fillStyle='#14190f';c.fillRect(0,0,mm.width,mm.height);
   c.fillStyle='#2a2219';c.fillRect(12*sx,12*sy,(W-24)*sx,(H-24)*sy);
   const el=(o,f,st)=>{c.beginPath();c.ellipse(o.x*sx,o.y*sy,o.rx*sx,o.ry*sy,0,0,7);c.fillStyle=f;c.fill();if(st){c.strokeStyle=st;c.lineWidth=1.5;c.stroke();}};
   for(const pt of PITS)el(pt,'#3d3024','#7a6649');el(DUMP,'#51463a','#8a7a62');el(ROMP,'#18191c','#555');el(HRMP,'#47443f','#777');el(POND,'#1d3a4a');
   c.strokeStyle='#9c8a6c';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';for(const r of ROADS){c.beginPath();c.moveTo(r[0][0]*sx,r[0][1]*sy);for(const q of r.slice(1))c.lineTo(q[0]*sx,q[1]*sy);c.stroke();}
   c.fillStyle='#3d6fb0';c.fillRect(FSP.x*sx-8,FSP.y*sy-8,16,16);c.fillStyle='#777';c.fillRect(WS.x*sx-7,WS.y*sy-7,14,14);
   c.font='bold 13px system-ui,sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.8)';c.fillStyle='#f3e6c0';
-  for(const [n,x,y] of [['A',650,420],['B',1300,470],['C',1250,1300],['ROM',740,1430],['DSP',650,2150],['HRM',1310,2150],['FS',420,1220],['WS',230,990]]){c.strokeText(n,x*sx,y*sy-12);c.fillText(n,x*sx,y*sy-12);}})();
+  for(const [n,o,dy] of [['A',PITS[0],-12],['B',PITS[1],-12],['C',PITS[2],-12],['ROM',ROMP,-12],['DSP',DUMP,-12],['HRM',HRMP,-12],['FS',FSP,-80],['WS',WS,-70]]){c.strokeText(n,o.x*sx,(o.y+dy)*sy);c.fillText(n,o.x*sx,(o.y+dy)*sy);}}
+buildMiniBg();
 function render(dt){
   const me=G.me,t=G.t;const tg=camTarget();
   for(const u of G.units){
@@ -1066,9 +1139,9 @@ function render(dt){
     p.leakM.visible=p.leak;if(p.leak){const s=Math.min(16,4+p.leakT*1.2);p.leakM.scale.set(s,s,1);}
     const on=!p.bd&&((t*1.6+p.id*.37)%1)<.5;p.bc.m.color.set(on?'#ffb300':'#3a2800');p.bc.g.visible=on;
     const mv=Math.hypot(p.x-(p.lx??p.x),p.y-(p.ly??p.y));p.lx=p.x;p.ly=p.y;
-    if(mv>.6&&Math.random()<.45){const d=dust[dustI++%dust.length];d.life=1.4;const bx=p.x-Math.cos(p.ang)*30,by=p.y-Math.sin(p.ang)*30;d.s.position.set(bx+rnd(-5,5),ps.h+5,by+rnd(-5,5));d.vx=rnd(-8,8);d.vz=rnd(-8,8);d.s.visible=true;}
+    if(mv>.6&&Math.random()<.45*TH.dust){const d=dust[dustI++%dust.length];d.life=1.4;const bx=p.x-Math.cos(p.ang)*30,by=p.y-Math.sin(p.ang)*30;d.s.position.set(bx+rnd(-5,5),ps.h+5,by+rnd(-5,5));d.vx=rnd(-8,8);d.vz=rnd(-8,8);d.s.visible=true;}
   }
-  for(const d of dust){if(d.life<=0)continue;d.life-=dt;d.s.position.x+=d.vx*dt;d.s.position.z+=d.vz*dt;d.s.position.y+=6*dt;const k=1.4-d.life;d.s.scale.set(10+k*22,10+k*22,1);d.s.material.opacity=Math.max(0,d.life/1.4)*.35;if(d.life<=0)d.s.visible=false;}
+  for(const d of dust){if(d.life<=0)continue;d.life-=dt;d.s.position.x+=d.vx*dt;d.s.position.z+=d.vz*dt;d.s.position.y+=6*dt;const k=1.4-d.life;d.s.scale.set(10+k*22,10+k*22,1);d.s.material.opacity=Math.max(0,d.life/1.4)*(TH.dust>1.5?.5:.35);if(d.life<=0)d.s.visible=false;}
   const fs=G.fs;spill.visible=fs.open;if(fs.open){const r=Math.min(70,20+fs.openT*4);spill.scale.set(r,r*.6,1);}
   // camera
   const ov=G.overview&&tg.x===W/2;const cd0=ov?1500:cam.dist,cpit=ov?1.2:cam.pitch;
@@ -1079,6 +1152,7 @@ function render(dt){
   if(shakeT>0){shakeT-=dt;camera.position.x+=rnd(-4,4)*shakeT*4;camera.position.y+=rnd(-3,3)*shakeT*4;}
   for(let i=booms.length-1;i>=0;i--){const b=booms[i];b.t+=dt;const k=b.t/.7;b.sp.scale.setScalar(10+b.max*k);b.sp.material.opacity=Math.max(0,1-k);if(k>=1){scene.remove(b.sp);booms.splice(i,1);}}
   if(me.task&&me.task.type==='fillUnit'&&G.state==='play'&&!me.bd)drawDial(me.task);
+  updRain(dt,tg);
   renderer.render(scene,camera);
   // labels
   for(const u of G.units){
@@ -1128,16 +1202,17 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(G){if(G.state==='play')update(dt);if(G.state==='menu')cam.yaw+=dt*.07;render(dt);G.hudT-=dt;if(G.hudT<=0){G.hudT=.1;hud();}}requestAnimationFrame(loop);}
 
 function begin(role){newGame(role);showRoleCard();}
+function shiftNote(){return `<p class="note">${TH.icon} Kondisi shift: <b>${TH.name}</b>. ${TH.desc}<br>🗺️ Tata letak site: <b>${LAY.name}${MIRROR?' (sisi seberang)':''}</b>.</p>`;}
 function showRoleCard(){
   G.state='role';const me=G.me;const others=G.players.filter(p=>!p.human).map(p=>p.name);
-  $('#roleCard').innerHTML=me.sab?`<h1 class="role-s">${me.name==='Kamu'?'Kamu':esc(me.name)+', kamu'} PERUSAK 🔴</h1><p>Tidak ada yang tahu. Gagalkan shift malam ini tanpa ketahuan.</p><ul><li><b>Kotori solar</b> unit: alarm CL muncul, unit rusak kalau tidak di-flushing, dan flushing bikin selisih stok naik.</li><li><b>Bikin FT breakdown</b> tanpa ketahuan: menempel 4 detik di dekat FT driver lain saat dia turun mengisi. Maksimal 2x, baru bisa setelah menit pertama, jeda 45 detik.</li><li>Tujuanmu: di closing, uptime di bawah 85% atau selisih stok di atas 3%.</li><li>Tetap kerjakan tiket sesekali supaya flowmeter dan poinmu tidak mencurigakan.</li></ul><button class="big" id="btnGo">Gas!</button>`
-  :`<h1 class="role-f">${me.name==='Kamu'?'Kamu':esc(me.name)+', kamu'} PENJAGA 🟢</h1><p>Salah satu dari ${others.slice(0,-1).map(esc).join(', ')}, atau ${esc(others[others.length-1])} adalah perusak.</p><ul><li>Target closing jam 06:00: <b>uptime unit ≥ 85%</b> dan <b>selisih stok ≤ 3%</b>.</li><li>Dengarkan radio dispatcher: unit yang minta isi ditugaskan ke driver tertentu. Tekan <b>Copy!</b>, isi cepat untuk poin. Kalau tiketmu diambil orang lain, poinmu berkurang.</li><li>Flushing unit yang alarm CL-nya bunyi. Hati-hati, jangan biarkan FT lain menempel lama saat kamu sedang mengisi.</li><li>Kalau curiga, panggil <b>Ayo P5M dulu!</b> dan voting. Salah tuduh itu mahal.</li></ul><button class="big" id="btnGo">Gas!</button>`;
+  $('#roleCard').innerHTML=me.sab?`<h1 class="role-s">${me.name==='Kamu'?'Kamu':esc(me.name)+', kamu'} PERUSAK 🔴</h1><p>Tidak ada yang tahu. Gagalkan shift malam ini tanpa ketahuan.</p><ul><li><b>Kotori solar</b> unit: alarm CL muncul, unit rusak kalau tidak di-flushing, dan flushing bikin selisih stok naik.</li><li><b>Bikin FT breakdown</b> tanpa ketahuan: menempel 4 detik di dekat FT driver lain saat dia turun mengisi. Maksimal 2x, baru bisa setelah menit pertama, jeda 45 detik.</li><li>Tujuanmu: di closing, uptime di bawah 85% atau selisih stok di atas 3%.</li><li>Tetap kerjakan tiket sesekali supaya flowmeter dan poinmu tidak mencurigakan.</li></ul>${shiftNote()}<button class="big" id="btnGo">Gas!</button>`
+  :`<h1 class="role-f">${me.name==='Kamu'?'Kamu':esc(me.name)+', kamu'} PENJAGA 🟢</h1><p>Salah satu dari ${others.slice(0,-1).map(esc).join(', ')}, atau ${esc(others[others.length-1])} adalah perusak.</p><ul><li>Target closing jam 06:00: <b>uptime unit ≥ 85%</b> dan <b>selisih stok ≤ 3%</b>.</li><li>Dengarkan radio dispatcher: unit yang minta isi ditugaskan ke driver tertentu. Tekan <b>Copy!</b>, isi cepat untuk poin. Kalau tiketmu diambil orang lain, poinmu berkurang.</li><li>Flushing unit yang alarm CL-nya bunyi. Hati-hati, jangan biarkan FT lain menempel lama saat kamu sedang mengisi.</li><li>Kalau curiga, panggil <b>Ayo P5M dulu!</b> dan voting. Salah tuduh itu mahal.</li></ul>${shiftNote()}<button class="big" id="btnGo">Gas!</button>`;
   $('#ovRole').style.display='flex';
-  $('#btnGo').addEventListener('click',()=>{$('#ovRole').style.display='none';G.state='play';last=performance.now();toast('Shift malam dimulai. Utamakan keselamatan!','good');setTimeout(()=>{$('#hint').style.display='none';},12000);setTimeout(()=>showTip('Cek P2H, pakai APD lengkap, dan bunyikan klakson sebelum bergerak.'),2500);});
+  $('#btnGo').addEventListener('click',()=>{$('#ovRole').style.display='none';G.state='play';last=performance.now();toast(`Shift malam dimulai · ${TH.icon} ${TH.name}. Utamakan keselamatan!`,'good');setTimeout(()=>{$('#hint').style.display='none';},12000);setTimeout(()=>showTip('Cek P2H, pakai APD lengkap, dan bunyikan klakson sebelum bergerak.'),2500);});
 }
 /* ---------- tips ---------- */
 const TIPS=['Jaga jarak aman dengan unit lain, minimal 50 meter.','Patuhi batas kecepatan: 20 km/j di FS, 30 km/j di pit, 40 km/j di jalan hauling.','Debu malam ini tebal, pakai masker.','Input laporan flowmeter dengan teliti, jangan sampai selisih.','Pastikan tidak ada tumpahan saat pengisian. Lepas selang dulu sebelum jalan.','APD lengkap: helm, rompi, sepatu safety, kacamata.','Bunyikan klakson sebelum bergerak.','Pastikan APAR di fuel truck siap pakai.','Pasang ganjal roda sebelum turun dari truk.','Ngantuk? Lapor GL dan istirahat. Fatigue itu berbahaya.','Jalan licin habis hujan, kurangi kecepatan di tikungan.','Cek cleanliness (CL) solar setiap pengisian.'];
-function showTip(t){const el=$('#tip');el.textContent='🦺 Tips K3: '+t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',7000);}
+function showTip(t){const el=$('#tip');el.textContent='🦺 Tips K3: '+t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',5000);}
 /* ---------- chat ---------- */
 let chatOpen=false;
 const QUICK=['Aman, lanjut','Butuh bantuan!','Pada di mana?','Kran FS aman?','Hati-hati, ada yang aneh'];
@@ -1249,7 +1324,7 @@ function netLost(msg){const wasGame=G&&G.net;leaveRoom();$('#ovP5M').style.displ
 function makeInit(){const seats=NET.seats||{};const names=[],hum=[];const used=new Set(Object.values(seats).map(x=>String(x&&x.name||'').toLowerCase()));const spare=['Dedi','Eko','Fajar','Gilang'];
   NAMES.forEach(([n],i)=>{if(seats[i]){names.push(String(seats[i].name||('Driver '+(i+1))));hum.push(1);}else{let nm=n;if(used.has(nm.toLowerCase()))nm=spare.find(x=>!used.has(x.toLowerCase()))||nm;used.add(nm.toLowerCase());names.push(nm);hum.push(0);}});
   const u=UNITS.map(([,,,,,cap,d0,d1])=>[+rnd(0,6.28).toFixed(3),+(cap*rnd(.45,.95)).toFixed(1),+(rnd(d0,d1)*.55).toFixed(3),+rnd(0,6.28).toFixed(2)]);
-  return{sab:Math.floor(Math.random()*5),names,hum,u};}
+  return{sab:Math.floor(Math.random()*5),names,hum,u,w:randWorld()};}
 async function hostStart(){const init=makeInit();
   await Promise.all(['p5m','end','snap','feed','ev','pose'].map(k=>RR(k).remove()));
   await RR('init').set(init);const t2=Date.now();await RR('meta').update({status:'play',t2});
@@ -1322,7 +1397,12 @@ function onEndData(v){if(G.endId===v.id||!G.netStart)return;G.endId=v.id;G.playe
 /* ---------- ngobrol langsung (WebRTC) ---------- */
 const TURN_URL='';
 const VOICE={on:false,muted:false,stream:null,pcs:{},audios:{},pend:{},ice:null};
-async function iceServers(){if(VOICE.ice)return VOICE.ice;let sv=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+const TURN_SERVERS=[{urls:'stun:stun.relay.metered.ca:80'},
+  {urls:'turn:global.relay.metered.ca:80',username:'c876054c97c709ba0cc6fe3e',credential:'kNVcl7OLV799CLQQ'},
+  {urls:'turn:global.relay.metered.ca:80?transport=tcp',username:'c876054c97c709ba0cc6fe3e',credential:'kNVcl7OLV799CLQQ'},
+  {urls:'turn:global.relay.metered.ca:443',username:'c876054c97c709ba0cc6fe3e',credential:'kNVcl7OLV799CLQQ'},
+  {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'c876054c97c709ba0cc6fe3e',credential:'kNVcl7OLV799CLQQ'}];
+async function iceServers(){if(VOICE.ice)return VOICE.ice;let sv=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}].concat(TURN_SERVERS);
   if(TURN_URL){try{const r=await fetch(TURN_URL);const j=await r.json();if(Array.isArray(j))sv=sv.concat(j);}catch(e){}}VOICE.ice=sv;return sv;}
 function updVoiceBtn(){const b=$('#voiceBtn'),l=$('#lbVoice');b.classList.toggle('on',VOICE.on&&!VOICE.muted);b.classList.toggle('mute',VOICE.on&&VOICE.muted);b.textContent=VOICE.on&&VOICE.muted?'🔇':'🎙️';
   l.classList.toggle('on',VOICE.on&&!VOICE.muted);l.classList.toggle('mute',VOICE.on&&VOICE.muted);l.textContent=!VOICE.on?'🎙️ Gabung obrolan suara':VOICE.muted?'🔇 Mic mati (tap untuk nyalakan)':'🎙️ Suara aktif (tap untuk mute)';}
@@ -1384,7 +1464,7 @@ $('#btnStory').addEventListener('click',()=>{if(typing){clearInterval(typing);ty
 $('#btnSkip').addEventListener('click',()=>{clearInterval(typing);typing=null;showSc('scMode');});
 $('#mSolo').addEventListener('click',()=>{$('#ovStart').style.display='none';begin('acak');});
 $('#mOnline').addEventListener('click',()=>{if(!fbReady()){$('#onlineNote').hidden=false;return;}$('#onMsg').hidden=true;showSc('scOnline');});
-newGame('acak');G.state='menu';cam.dist=430;cam.pitch=.45;
+newGame('acak',null,true);G.state='menu';cam.dist=430;cam.pitch=.45;
 $('#loadMsg').textContent='';$('#btnLogin').disabled=false;
 requestAnimationFrame(loop);
 }
