@@ -143,6 +143,7 @@ table.fl td,table.fl th{padding:4px 6px;border-bottom:1px solid #222b3a;text-ali
 #chatPeek div{background:rgba(8,12,22,.78);padding:3px 7px;border-radius:6px;animation:fade 6s forwards}
 #tip{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);display:none;background:rgba(242,178,51,.96);color:#1b1406;font-weight:700;padding:7px 12px;border-radius:10px;font-size:13px;max-width:min(560px,70vw);text-align:center;z-index:3;pointer-events:none}
 #spdchip.over{border-color:#e0524f;color:#ffaaa7}
+#spdchip.flash{animation:k3f .6s 2}@keyframes k3f{50%{background:#5a1715;border-color:#ff5a4e}}
 #ovStart{position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,rgba(3,5,10,.05),rgba(3,5,10,.55) 55%,rgba(3,5,10,.92));overflow-y:auto;touch-action:pan-y}
 .sc{width:min(780px,94vw);text-align:center;padding:14px 8px;margin:auto}
 .kicker{font:600 12px Saira,system-ui,sans-serif;letter-spacing:.2em;color:#a9b3c2;text-transform:uppercase}
@@ -268,7 +269,7 @@ body.rot #cd b{font-size:20px}
 .vhead{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:700 14px Saira,system-ui,sans-serif;color:#ffd36b}
 #vtimer{font:800 22px Saira,system-ui,sans-serif;color:#eef2f7;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.vcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:2px solid #2e3a4f;background:#1a2230;color:#eef2f7;text-align:left;min-height:56px}
+.vcard{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:2px solid #2e3a4f;border-left-width:6px;background:#1a2230;color:#eef2f7;text-align:left;min-height:52px}
 .vcard .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 18px Saira,system-ui,sans-serif;color:#10131a;flex:none}
 .vcard b{display:block;font-size:15px}
 .vcard small{color:#8d99ad;font-size:12px}
@@ -293,6 +294,33 @@ body.rot #cd b{font-size:20px}
 .fch.ok b{color:#7dffb0}
 .fnote{text-align:center;margin:10px 0 0}
 #ovEnd .rap{max-width:560px}
+.crows{display:flex;flex-direction:column;gap:5px;margin:10px 0 8px}
+.crow{display:grid;grid-template-columns:12px 1fr auto 38px;grid-template-rows:auto 4px;column-gap:8px;align-items:center;font-size:13px}
+.crow i{width:11px;height:11px;border-radius:50%;border:1px solid #8d99ad}.crow span{color:#c2cad6}.crow b{color:#eef2f7;font-weight:700}.crow em{font-style:normal;color:#9aa6b8;text-align:right}
+.crow s{grid-column:2/5;height:4px;background:#222b3a;border-radius:3px;overflow:hidden;text-decoration:none}.crow s u{display:block;height:100%}
+.k3t{font-size:12.5px;color:#c2cad6;margin:2px 0 8px}
+#ovInfo{z-index:12}#ovMap{z-index:12}
+#minimap{cursor:pointer}
+.mapCard{max-width:none;width:auto;padding:10px 12px;display:flex;flex-direction:row;align-items:flex-start;gap:12px;overflow:hidden;background:linear-gradient(160deg,#0d1420,#0a0f17);border:1px solid #2a3a52;box-shadow:0 0 0 1px rgba(79,195,247,.08),0 20px 60px rgba(0,0,0,.6);animation:mapOn .35s ease-out}
+@keyframes mapOn{0%{opacity:0;transform:scale(.96);filter:brightness(2.2) saturate(0)}60%{opacity:1;filter:brightness(1.3)}100%{transform:none;filter:none}}
+.mapView{position:relative;border-radius:10px;overflow:hidden;border:1px solid #33465f;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.mapScan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.mapStat{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#c2cad6}.mapStat .ms{display:flex;justify-content:space-between;gap:8px}.mapStat b{color:#eef2f7}
+.mapStat .cbar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#1b2433}.mapStat .cbar i{display:block;height:100%}
+.mapZoom{display:flex;gap:6px}.mapZoom button{min-height:36px;min-width:40px;padding:0 10px;font-size:15px}
+.mapHint{margin:4px 0 0;font-size:11.5px}
+.mapSide{display:flex;flex-direction:column;gap:8px;min-width:150px;max-width:190px}
+.mapHead{display:flex;justify-content:space-between;align-items:center;width:100%}.mapHead b{font:700 16px Saira,system-ui,sans-serif;color:#ffd36b}
+.mapHead button{min-height:38px;min-width:44px;padding:0 10px}
+#bigMap{display:block;background:#0b0f0a;touch-action:none;cursor:grab}
+.mapLeg{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#c2cad6}
+.mapLeg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;background:var(--c);border:1px solid var(--b,transparent)}
+.mapLeg span.sh::before{display:none}
+.lb.blk s{background:#0b0c0f!important}.lb.blk i{background:#59606e}
+#btnAgain,#btnResume{position:sticky;bottom:0;box-shadow:0 -10px 18px #111722}
+@media (max-height:460px){.glWrap,.glav{width:60px;height:60px}.bal{font-size:13.5px;padding:9px 12px;min-height:56px}.vgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.vcard{min-height:46px}.ring{width:96px;height:96px}.ring b{font-size:24px}.card{padding:12px}}
+body.rot .glWrap,body.rot .glav{width:60px;height:60px}body.rot .bal{font-size:13.5px;padding:9px 12px;min-height:56px}body.rot .vgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}body.rot .vcard{min-height:46px}body.rot .ring{width:96px;height:96px}body.rot .ring b{font-size:24px}body.rot .card{padding:12px}
+body.rot .card,body.rot #ovStart,body.rot #chatLog{touch-action:none}
 .rapIn{padding:16px 18px 18px}
 #stack{width:min(300px,42%)}
 
@@ -340,9 +368,10 @@ body.rot #cd b{font-size:20px}
     <details><summary>Cara main &amp; kontrol</summary>
     <ul><li><b>Geser sisi kiri</b> layar untuk menyetir, <b>geser sisi kanan</b> untuk memutar kamera, <b>cubit</b> untuk zoom. Tombol 🎥 mengembalikan kamera ke belakang truk.</li>
     <li>Laptop: WASD/panah menyetir, drag mouse memutar kamera, scroll zoom, E/R/F aksi, B = bantu teman, T = chat.</li>
-    <li>Urutan wajib: <b>genset</b> dulu, lalu <b>TL</b>, baru <b>unit kerja</b>. Unit yang terkunci belum bisa diisi.</li>
+    <li>Urutan wajib: <b>genset</b> dulu, lalu <b>TL</b>, baru <b>unit kerja</b>. TL terbuka kalau genset terdekatnya menyala, unit kerja terbuka kalau TL terdekatnya menyala.</li>
     <li>Tekan <b>Copy!</b> saat dispatcher memberi request, lalu isi unitnya. Unit yang belum pernah hidup didahulukan.</li>
-    <li>Tiga fase @ 3 menit. P5M bersama GL setelah fase 1 dan 2, FT yang dipilih kena SP1 dan standby di shelter.</li>
+    <li>Tiga fase: 5, 4, lalu 3 menit. P5M bersama GL setelah fase 1 dan 2. <b>Kena SP1: tetap bisa jalan dan memberi info, tapi tidak bisa mengisi.</b> Dekati unit yang butuh solar, tekan <b>Info Teman</b>, pilih teman.</li>
+    <li>Tap <b>peta kecil</b> (atau tombol M) untuk membuka peta besar: hijau aman, kuning mulai habis, merah hampir habis, hitam mati. Detail solar unit baru terlihat saat FT dekat.</li>
     <li>Fase 3: longsor. FT terjebak menekan <b>Minta Bantuan</b>, teman yang dekat menekan <b>+ Bantu</b> lalu main minigame putar 10 detik.</li>
     <li>Tim gagal kalau di akhir masih ada unit yang belum pernah hidup. Patuhi batas kecepatan (20 km/j di FS, 30 di pit, 40 di hauling) dan jangan jalan sebelum selang dilepas.</li></ul>
   </details>
@@ -393,6 +422,11 @@ body.rot #cd b{font-size:20px}
 <div class="ov" id="ovRole"><div class="card" id="roleCard"></div></div>
 <div class="ov" id="ovP5M"><div class="card" id="p5mCard"></div></div>
 <div class="ov" id="ovEnd"><div class="card rap" id="endCard"></div></div>
+<div class="ov" id="ovInfo"><div class="card setCard" id="infoCard"></div></div>
+<div class="ov" id="ovMap"><div class="card mapCard"><div class="mapView"><canvas id="bigMap" width="460" height="660"></canvas><div class="mapScan"></div></div><div class="mapSide"><div class="mapHead"><b>🛰️ Peta satelit</b><button class="ghost" id="mapX" aria-label="Tutup peta">✕</button></div>
+<div class="mapStat" id="mapStat"></div>
+<div class="mapZoom"><button class="ghost" id="mzIn" aria-label="Perbesar">＋</button><button class="ghost" id="mzOut" aria-label="Perkecil">－</button><button class="ghost" id="mzMe">◎ Saya</button></div>
+<div class="mapLeg"><span style="--c:#4ccf7f">aman</span><span style="--c:#f2b233">mulai habis</span><span style="--c:#e0524f">hampir habis</span><span style="--c:#15171c;--b:#9aa4b5">mati</span><span class="sh">■ genset · ▲ TL · ● unit</span></div><p class="muted mapHint">Geser & cubit untuk zoom</p></div></div></div>
 
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -403,8 +437,12 @@ body.rot #cd b{font-size:20px}
 const $=s=>document.querySelector(s);
 if(typeof THREE==='undefined'){$('#loadMsg').textContent='Mesin 3D gagal dimuat. Cek koneksi internet lalu muat ulang halaman.';}
 else{
-const CFG={phase:180,ftCap:3000,fsStock:140000,litAt:.7,drainK:.45,fsRate:900,botSpeed:100,speed:138,interactR:95,fsR:235,p5mTime:25};
-const W=1800,H=2600;
+const PHASES=[300,240,180];
+/* tingkat kesulitan diacak diam-diam tiap permainan (tidak ditampilkan ke pemain): drain = borosnya solar unit, bot = kecepatan kerja bot */
+const DIFFS=[{n:'Mudah',icon:'🟢',drain:.45,bot:1},{n:'Sedang',icon:'🟡',drain:.6,bot:.9},{n:'Sulit',icon:'🔴',drain:.78,bot:.8}];
+const DF=()=>DIFFS[(G&&G.diff)||0];const phDur=ph=>PHASES[Math.max(0,Math.min(2,(ph||1)-1))];
+const CFG={phase:300,ftCap:3000,fsStock:240000,litAt:.7,drainK:.45,fsRate:900,botSpeed:100,speed:138,interactR:95,fsR:235,p5mTime:25};
+const MK=1.3;const W=Math.round(1800*MK),H=Math.round(2600*MK);
 let FSP={x:420,y:1300};
 const TYPES={DT:{c:'#e3b12f',sr:72,col:[[-16,23],[16,23]]},EX:{c:'#eaa51c',sr:70,col:[[0,33]]},DZ:{c:'#e3b12f',sr:78,col:[[-6,22],[20,26]]},GR:{c:'#e3b12f',sr:76,col:[[-26,16],[0,14],[30,14]]},TL:{c:'#d8d8d2',sr:46,col:[[0,15]]},GS:{c:'#e9e4d0',sr:50,col:[[-9,12],[9,12]]}};
 let SUMPS=[[770,360,34,18],[1210,390,34,18],[1180,1220,34,18]];
@@ -433,44 +471,65 @@ let ROMP={x:740,y:1430,rx:210,ry:130};let STOCK={x:690,y:1490,rx:95,ry:62,s:2.2,
 let HRMP={x:1310,y:2150,rx:220,ry:140};
 /* ---------- tata letak & tema (diacak tiap main) ---------- */
 /* urutan: genset dulu (3), lalu TL (6), lalu unit kerja (16). Format: kode, model, skala, kapasitas, konsumsi min/max, area, dx, dy */
-const UDEF=[['GS-A','GS',1,300,1.8,2.2,'F',235,-125],['GS-B','GS',1,300,1.8,2.2,'F',255,35],['GS-C','GS',1,300,1.8,2.2,'F',230,170],
- ['E2010','EX',1.35,1500,15,17,'A',0,-20],['HD78501','DT',1,1000,9,11,'A',-90,60],['HD78502','DT',1,1000,9,11,'A',105,85],['D8510','DZ',1,700,5.5,6.5,'A',-95,-105],
- ['E410','EX',1,1000,10,12,'B',20,-15],['HD78503','DT',1,1000,9,11,'B',-95,75],['HD78504','DT',1,1000,9,11,'B',125,95],
+const UDEF=[['GS-A','GS',1,300,1.8,2.2,'F',-215,-40],['GS-B','GS',1,300,1.8,2.2,'F',40,-250],['GS-C','GS',1,300,1.8,2.2,'F',40,315],
+ ['GS-D','GS',1,300,1.8,2.2,'A',-250,60],['GS-E','GS',1,300,1.8,2.2,'B',250,60],['GS-F','GS',1,300,1.8,2.2,'C',-250,80],['GS-G','GS',1,300,1.8,2.2,'C',250,-160],
+ ['GS-H','GS',1,300,1.8,2.2,'R',170,60],['GS-I','GS',1,300,1.8,2.2,'D',240,-40],['GS-J','GS',1,300,1.8,2.2,'H',-180,60],
+ ['E2010','EX',1.35,1500,15,17,'A',0,-20],['HD78501','DT',1,1000,9,11,'A',-90,60],['HD78502','DT',1,1000,9,11,'A',105,85],['D8510','DZ',1,700,5.5,6.5,'A',-95,-105],['HD78507','DT',1,1000,9,11,'A',20,150],
+ ['E410','EX',1,1000,10,12,'B',20,-15],['HD78503','DT',1,1000,9,11,'B',-95,75],['HD78504','DT',1,1000,9,11,'B',125,95],['D8513','DZ',1,700,5.5,6.5,'B',40,-140],
  ['E411','EX',1,1000,10,12,'C',20,-10],['HD78505','DT',1,1000,9,11,'C',-100,65],['HD78506','DT',1,1000,9,11,'C',135,85],
  ['E210','EX',.8,600,5.5,6.5,'R',60,-35],['D8511','DZ',1,700,5.5,6.5,'R',-100,-15],
- ['D8512','DZ',1,700,5.5,6.5,'D',-60,-45],['GD8510','GR',1,450,3.5,4.5,'D',95,85],
- ['E211','EX',.8,600,5.5,6.5,'H',75,35],['GD8511','GR',1,450,3.5,4.5,'H',-75,-75],
- ['TL510','TL',1,150,.9,1.1,'A',230,-90],['TL511','TL',1,150,.9,1.1,'B',210,-80],['TL512','TL',1,150,.9,1.1,'C',210,-100],['TL513','TL',1,150,.9,1.1,'R',-140,-130],['TL514','TL',1,150,.9,1.1,'D',-180,-90],['TL515','TL',1,150,.9,1.1,'H',160,-90]];
+ ['D8512','DZ',1,700,5.5,6.5,'D',-60,-45],['GD8510','GR',1,450,3.5,4.5,'D',95,85],['HD78508','DT',1,1000,9,11,'D',40,110],
+ ['E211','EX',.8,600,5.5,6.5,'H',75,35],['GD8511','GR',1,450,3.5,4.5,'H',-75,-75],['HD78509','DT',1,1000,9,11,'H',-20,110],
+ ['TL510','TL',1,150,.9,1.1,'A',230,-90],['TL516','TL',1,150,.9,1.1,'A',-210,130],['TL517','TL',1,150,.9,1.1,'A',90,-170],
+ ['TL511','TL',1,150,.9,1.1,'B',210,-80],['TL518','TL',1,150,.9,1.1,'B',-210,-100],['TL519','TL',1,150,.9,1.1,'B',-20,170],
+ ['TL512','TL',1,150,.9,1.1,'C',210,-100],['TL520','TL',1,150,.9,1.1,'C',-210,120],['TL521','TL',1,150,.9,1.1,'C',40,180],
+ ['TL513','TL',1,150,.9,1.1,'R',-140,-130],['TL522','TL',1,150,.9,1.1,'R',160,-90],
+ ['TL514','TL',1,150,.9,1.1,'D',-180,-90],['TL523','TL',1,150,.9,1.1,'D',170,-130],
+ ['TL515','TL',1,150,.9,1.1,'H',160,-90],['TL524','TL',1,150,.9,1.1,'H',-150,110]];
+/* Hub tiap layout: Shelter (W) di ujung jalan akses, keluar lewat SATU jalan (trunk) sampai simpang J, baru bercabang ke cluster.
+   FS (F) berada di samping trunk dengan jalan masuk sendiri dan pelataran luas. Jalan cluster semuanya mulai dari J. */
 const LAYOUTS=[
- {name:'Lembah Lurus',F:[420,1300],W:[230,1060],P:[230,2360],A:[650,420,300,215,1.2],B:[1300,470,290,220,2.7],C:[1250,1300,310,225,3.9],R:[740,1430],D:[650,2150,280,190,4.1],H:[1310,2150],
-  roads:[[[420,1300],[700,1280],[900,1250]],[[900,1250],[900,850],[760,620],[650,450]],[[900,850],[1150,700],[1300,500]],[[900,1250],[1080,1290],[1250,1300]],[[900,1250],[810,1370]],[[900,1250],[900,1750],[720,2000],[650,2120]],[[900,1750],[1150,1950],[1300,2120]],[[420,1300],[310,1160],[270,1125]]]},
- {name:'Simpang Tengah',F:[900,1180],W:[1160,990],P:[1600,1800],A:[1250,430,300,210,2.1],B:[520,470,280,215,.7],C:[430,1350,290,220,3.3],R:[1370,1390],D:[1250,2170,280,180,1.9],H:[480,2170],
-  roads:[[[900,1180],[900,800],[700,580],[520,480]],[[900,800],[1080,620],[1250,440]],[[900,1180],[650,1270],[430,1340]],[[900,1180],[1150,1300],[1340,1360]],[[900,1180],[900,1700],[700,1950],[490,2150]],[[900,1700],[1080,1950],[1240,2150]],[[900,1180],[1050,1080],[1100,1050]]]},
- {name:'Jalur Zigzag',F:[1380,1250],W:[1590,1010],P:[1620,2420],A:[500,430,290,210,.4],B:[1250,390,300,200,3.1],C:[600,1300,300,220,2.2],R:[1060,1470],D:[520,2160,280,185,3.6],H:[1260,2200],
-  roads:[[[1380,1250],[1150,1200],[1000,1150]],[[1000,1150],[950,800],[700,600],[510,450]],[[950,800],[1150,560],[1250,400]],[[1000,1150],[820,1250],[620,1300]],[[1000,1150],[1050,1440]],[[1380,1250],[1350,1700],[1260,2000],[1260,2180]],[[1260,2000],[850,2050],[540,2150]],[[1380,1250],[1500,1100],[1545,1060]]]}
+ {name:'Lembah Lurus',F:[500,1010],W:[170,1300],J:[900,1250],P:[230,2360],A:[650,420,300,215,1.2],B:[1300,470,290,220,2.7],C:[1250,1300,310,225,3.9],R:[740,1430],D:[650,2150,280,190,4.1],H:[1310,2150],
+  roads:[[[900,1250],[900,850],[760,620],[650,450]],[[900,850],[1150,700],[1300,500]],[[900,1250],[1080,1290],[1250,1300]],[[900,1250],[810,1370]],[[900,1250],[900,1750],[720,2000],[650,2120]],[[900,1750],[1150,1950],[1300,2120]]]},
+ {name:'Simpang Tengah',F:[1250,820],W:[1620,1010],J:[900,1180],P:[1600,1800],A:[1250,430,300,210,2.1],B:[520,470,280,215,.7],C:[430,1350,290,220,3.3],R:[1370,1390],D:[1250,2170,280,180,1.9],H:[480,2170],
+  roads:[[[900,1180],[900,800],[700,580],[520,480]],[[900,800],[1080,620],[1250,440]],[[900,1180],[650,1270],[430,1340]],[[900,1180],[1150,1300],[1340,1360]],[[900,1180],[900,1700],[700,1950],[490,2150]],[[900,1700],[1080,1950],[1240,2150]]]},
+ {name:'Jalur Zigzag',F:[1330,880],W:[1640,1150],J:[1000,1150],P:[1620,2420],A:[500,430,290,210,.4],B:[1250,390,300,200,3.1],C:[600,1300,300,220,2.2],R:[1060,1470],D:[520,2160,280,185,3.6],H:[1260,2200],
+  roads:[[[1000,1150],[950,800],[700,600],[510,450]],[[950,800],[1150,560],[1250,400]],[[1000,1150],[820,1250],[620,1300]],[[1000,1150],[1050,1440]],[[1000,1150],[1200,1350],[1330,1700],[1260,2000],[1260,2180]],[[1260,2000],[850,2050],[540,2150]]]}
 ];
 const THEMES=[
- {name:'Malam cerah',icon:'🌙',desc:'Langit bersih, jarak pandang normal.',bg:'#05070d',fog:.0021,amb:['#3a4a6a',.55],hemi:['#41506e','#1a140e',.35],moon:['#9fb2e0',.38],soil:[.075,.3,0],stars:1,rain:0,slow:0,dust:1,dustC:'#a89478'},
- {name:'Hujan deras',icon:'🌧️',desc:'Jalan licin: batas kecepatan turun 10 km/j dan jarak pandang pendek.',bg:'#06080c',fog:.0032,amb:['#2c3a52',.5],hemi:['#34405a','#120f0c',.3],moon:['#7f90b8',.2],soil:[.07,.22,-.04],stars:0,rain:1,slow:10,dust:.15,dustC:'#7a7064'},
- {name:'Kabut tebal',icon:'🌫️',desc:'Kabut turun di pit, jarak pandang sangat terbatas. Batas kecepatan turun 5 km/j.',bg:'#141a24',fog:.0045,amb:['#5a6a86',.7],hemi:['#6a7896','#1e1a16',.4],moon:['#a8b6d4',.25],soil:[.075,.22,.01],stars:0,rain:0,slow:5,dust:.6,dustC:'#9a9488'},
+ {name:'Malam cerah',icon:'🌙',desc:'Langit bersih, jarak pandang normal.',bg:'#05070d',fog:.0019,amb:['#3a4a6a',.55],hemi:['#41506e','#1a140e',.35],moon:['#9fb2e0',.38],soil:[.075,.3,0],stars:1,rain:0,slow:0,dust:1,dustC:'#a89478'},
+ {name:'Hujan ringan',icon:'🌦️',desc:'Gerimis, jalan agak licin: batas kecepatan turun 5 km/j.',bg:'#06080c',fog:.0025,amb:['#2c3a52',.55],hemi:['#34405a','#120f0c',.32],moon:['#7f90b8',.22],soil:[.07,.22,-.04],stars:0,rain:.5,slow:5,dust:.2,dustC:'#7a7064'},
+ {name:'Kabut tipis',icon:'🌫️',desc:'Kabut tipis di pit, jarak pandang sedikit berkurang.',bg:'#121821',fog:.0029,amb:['#5a6a86',.66],hemi:['#6a7896','#1e1a16',.4],moon:['#a8b6d4',.25],soil:[.075,.22,.01],stars:0,rain:0,slow:0,dust:.6,dustC:'#9a9488'},
+ {name:'Angin kencang',icon:'💨',desc:'Angin membawa debu dari disposal. Pakai masker, jaga jarak.',bg:'#0c0a08',fog:.0024,amb:['#5a4a3a',.55],hemi:['#5e5040','#1a120c',.34],moon:['#c8b090',.3],soil:[.065,.38,.01],stars:1,rain:0,slow:0,dust:1.6,dustC:'#b89a72',wind:1},
+ {name:'Malam gelap',icon:'🌑',desc:'Tanpa bulan. Area yang TL-nya belum menyala benar-benar gelap.',bg:'#030407',fog:.002,amb:['#2c3854',.52],hemi:['#323c58','#0e0b08',.3],moon:['#7f8fb8',.18],soil:[.075,.28,-.02],stars:1,rain:0,slow:0,dust:1,dustC:'#8a7a64'},
  {name:'Bulan purnama',icon:'🌕',desc:'Terang bulan, jarak pandang luas.',bg:'#0b1224',fog:.0013,amb:['#4a5c82',.7],hemi:['#5a6c96','#1c1712',.45],moon:['#d6e0ff',.95],soil:[.075,.28,.01],stars:1,rain:0,slow:0,dust:1,dustC:'#a89478',bigMoon:1},
- {name:'Kemarau berdebu',icon:'🟠',desc:'Tanah kering dan debu tebal. Jaga jarak dan pakai masker.',bg:'#160e08',fog:.0028,amb:['#6a4c34',.55],hemi:['#6e5038','#1a120c',.35],moon:['#e0b890',.3],soil:[.055,.45,.02],stars:0,rain:0,slow:0,dust:2.2,dustC:'#c49a6a'}];
-let TH=THEMES[0],LAY=LAYOUTS[0],MIRROR=false,SIGNS=[];
-function applyLayout(id,mir){LAY=LAYOUTS[id%LAYOUTS.length];MIRROR=!!mir;const X=x=>mir?W-x:x,DX=d=>mir?-d:d;
-  const pt=a=>({x:X(a[0]),y:a[1]});
-  FSP=pt(LAY.F);WS=pt(LAY.W);POND={x:X(LAY.P[0]),y:LAY.P[1],rx:125,ry:78};
-  PITS=['A','B','C'].map(k=>{const a=LAY[k];return{x:X(a[0]),y:a[1],rx:a[2],ry:a[3],s:a[4],n:6,step:-10};});
-  const d=LAY.D;DUMP={x:X(d[0]),y:d[1],rx:d[2],ry:d[3],s:d[4],n:5,step:6};
-  ROMP={x:X(LAY.R[0]),y:LAY.R[1],rx:210,ry:130};STOCK={x:ROMP.x+DX(-50),y:ROMP.y+60,rx:95,ry:62,s:2.2,n:3,step:7};
-  HRMP={x:X(LAY.H[0]),y:LAY.H[1],rx:220,ry:140};
-  ROADS=LAY.roads.map(r=>r.map(([x,y])=>[X(x),y]));
-  SUMPS=[[120,-60],[-90,-80],[-70,-80]].map(([dx,dy],i)=>[PITS[i].x+DX(dx),PITS[i].y+dy,34,18]);
-  LIGHTS=[[FSP.x+DX(125),FSP.y-112],[WS.x+DX(95),WS.y-75]];
+ {name:'Kemarau berdebu',icon:'🟠',desc:'Tanah kering dan debu tebal. Jaga jarak dan pakai masker.',bg:'#160e08',fog:.0026,amb:['#6a4c34',.55],hemi:['#6e5038','#1a120c',.35],moon:['#e0b890',.3],soil:[.055,.45,.02],stars:0,rain:0,slow:0,dust:2.2,dustC:'#c49a6a'}];
+let TH=THEMES[0],LAY=LAYOUTS[0],MIRROR=false,SIGNS=[],FSA=0,SHA=0,JN={x:900,y:1250};
+/* titik lokal (u maju, v samping) -> dunia */
+const loc=(o,a,u,v)=>({x:o.x+u*Math.cos(a)-v*Math.sin(a),y:o.y+u*Math.sin(a)+v*Math.cos(a)});
+const projSeg=(px,py,a,b)=>{const vx=b.x-a.x,vy=b.y-a.y;const t=clamp(((px-a.x)*vx+(py-a.y)*vy)/(vx*vx+vy*vy),0,1);return{x:a.x+vx*t,y:a.y+vy*t};};
+const FS_PAD={u0:-124,u1:220,v0:-104,v1:172};
+function applyLayout(id,mir){LAY=LAYOUTS[id%LAYOUTS.length];MIRROR=!!mir;const X=x=>mir?W-x*MK:x*MK,Y=y=>y*MK,DX=d=>(mir?-d:d)*1.12,RK=1.12;
+  const pt=a=>({x:X(a[0]),y:Y(a[1])});
+  FSP=pt(LAY.F);WS=pt(LAY.W);POND={x:X(LAY.P[0]),y:Y(LAY.P[1]),rx:125,ry:78};
+  PITS=['A','B','C'].map(k=>{const a=LAY[k];return{x:X(a[0]),y:Y(a[1]),rx:a[2]*RK,ry:a[3]*RK,s:a[4],n:6,step:-10};});
+  const d=LAY.D;DUMP={x:X(d[0]),y:Y(d[1]),rx:d[2]*RK,ry:d[3]*RK,s:d[4],n:5,step:6};
+  ROMP={x:X(LAY.R[0]),y:Y(LAY.R[1]),rx:230,ry:145};STOCK={x:ROMP.x+DX(-50),y:ROMP.y+60,rx:95,ry:62,s:2.2,n:3,step:7};
+  HRMP={x:X(LAY.H[0]),y:Y(LAY.H[1]),rx:240,ry:155};
+  JN=pt(LAY.J);
+  SHA=Math.atan2(JN.y-WS.y,JN.x-WS.x);const ws0=loc(WS,SHA,40,0);
+  {const p0=projSeg(FSP.x,FSP.y,ws0,JN);FSA=Math.atan2(p0.y-FSP.y,p0.x-FSP.x);}
+  const gate=loc(FSP,FSA,150,34);const pj=projSeg(gate.x,gate.y,ws0,JN);
+  const R2=a=>[Math.round(a.x),Math.round(a.y)];
+  ROADS=[[R2(ws0),R2(pj),R2(JN)],[R2(gate),R2(pj)]].concat(LAY.roads.map(r=>r.map(([x,y])=>[X(x),Y(y)])));
+  SUMPS=[[120,-60],[-90,-80],[-70,-80]].map(([dx,dy],i)=>[PITS[i].x+DX(dx),PITS[i].y+dy*RK,34,18]);
+  LIGHTS=[loc(FSP,FSA,125,-122),loc(WS,SHA,95,-95)].map(q=>[q.x,q.y]);
   AREAS=[{n:'Pit A',x:PITS[0].x,y:PITS[0].y},{n:'Pit B',x:PITS[1].x,y:PITS[1].y},{n:'Pit C',x:PITS[2].x,y:PITS[2].y},{n:'ROM',x:ROMP.x,y:ROMP.y},{n:'Disposal',x:DUMP.x,y:DUMP.y},{n:'HRM',x:HRMP.x,y:HRMP.y},{n:'FS',x:FSP.x,y:FSP.y},{n:'Shelter',x:WS.x,y:WS.y},{n:'Kolam pengendapan',x:POND.x,y:POND.y}];
   const AN={A:PITS[0],B:PITS[1],C:PITS[2],R:ROMP,D:DUMP,H:HRMP,F:FSP,W:WS};
   const placed=[];
-  const ok=(x,y,code)=>x>60&&x<W-60&&y>60&&y<H-60&&roadD(x,y)>=48&&placed.every(q=>Math.hypot(q[0]-x,q[1]-y)>=96)&&SUMPS.every(sm=>Math.hypot(sm[0]-x,sm[1]-y)>=75)&&(code.startsWith('GS')?Math.hypot(x-FSP.x,y-FSP.y)>=225:Math.hypot(x-FSP.x,y-FSP.y)>=270)&&Math.hypot(x-WS.x,y-WS.y)>=190&&pondD(x,y)>1.5;
-  UNITS=UDEF.map(([code,tp,sc,cap,d0,d1,ak,dx,dy])=>{const a=AN[ak];let x=a.x+DX(dx),y=a.y+dy;
+  const fsc=loc(FSP,FSA,48,34);
+  const ok=(x,y,code)=>x>60&&x<W-60&&y>60&&y<H-60&&roadD(x,y)>=52&&placed.every(q=>Math.hypot(q[0]-x,q[1]-y)>=96)&&SUMPS.every(sm=>Math.hypot(sm[0]-x,sm[1]-y)>=75)&&Math.hypot(x-fsc.x,y-fsc.y)>=(code.startsWith('GS')?265:300)&&Math.hypot(x-WS.x,y-WS.y)>=240&&pondD(x,y)>1.5;
+  UNITS=UDEF.map(([code,tp,sc,cap,d0,d1,ak,dx,dy])=>{const a=AN[ak];let x=a.x+DX(dx),y=a.y+dy*RK;if(ak==='F'){const q=loc(FSP,FSA,dx,dy);x=q.x;y=q.y;}
     if(!ok(x,y,code)){let found=false;for(let r=16;r<=360&&!found;r+=16)for(let k=0;k<16;k++){const an=k/16*Math.PI*2;const nx=x+Math.cos(an)*r,ny=y+Math.sin(an)*r;if(ok(nx,ny,code)){x=nx;y=ny;found=true;break;}}}
     placed.push([x,y]);return[code,tp,sc,Math.round(x),Math.round(y),cap,d0,d1];});
 }
@@ -493,7 +552,7 @@ function segD(px,py,a,b){const vx=b[0]-a[0],vy=b[1]-a[1];const t=clamp(((px-a[0]
 function roadD(x,y){let m=1e9;for(const r of ROADS)for(let i=0;i<r.length-1;i++)m=Math.min(m,segD(x,y,r[i],r[i+1]));return m;}
 function shapeH(o,x,y,rd){const d=ellD(o,x,y);if(d>=1)return 0;const f=(1-d)*o.n;const ter=Math.min(o.n,Math.floor(f*1.1))*o.step;const sm=f*o.step;const t=clamp((rd-26)/16,0,1);return sm+(ter-sm)*t;}
 function terrainH(x,y){const rd=roadD(x,y);const pd=pondD(x,y);let h=shapeH(DUMP,x,y,rd)+shapeH(STOCK,x,y,99)+(pd<1?-9*(1-pd*pd):0);for(const p of PITS)h+=shapeH(p,x,y,rd);return h;}
-function vegAt(x,y){let ip=9;for(const p of PITS)ip=Math.min(ip,ellD(p,x,y));const rd=roadD(x,y);const zd=(o,r)=>clamp((Math.hypot(x-o.x,y-o.y)-r)/80,0,1);return clamp((rd-150)/90,0,1)*clamp((ip-1.2)/.35,0,1)*clamp((ellD(DUMP,x,y)-1.2)/.4,0,1)*zd(FSP,240)*zd(WS,170)*zd(ROMP,280)*zd(HRMP,280)*clamp((pondD(x,y)-1.3)/.3,0,1);}
+function vegAt(x,y){let ip=9;for(const p of PITS)ip=Math.min(ip,ellD(p,x,y));const rd=roadD(x,y);const zd=(o,r)=>clamp((Math.hypot(x-o.x,y-o.y)-r)/80,0,1);return clamp((rd-150)/90,0,1)*clamp((ip-1.2)/.35,0,1)*clamp((ellD(DUMP,x,y)-1.2)/.4,0,1)*zd(FSP,300)*zd(WS,210)*zd(ROMP,280)*zd(HRMP,280)*clamp((pondD(x,y)-1.3)/.3,0,1);}
 function inEll(o,x,y){return Math.hypot((x-o.x)/o.rx,(y-o.y)/o.ry);}
 let TREES=[];
 function poseOn(x,y,ang,L){const c=Math.cos(ang),s=Math.sin(ang);const hf=terrainH(x+c*L,y+s*L),hb=terrainH(x-c*L,y-s*L),hc=terrainH(x,y);return{h:Math.max(hc,(hf+hb)/2),pitch:clamp(Math.atan2(hf-hb,2*L),-.4,.4)};}
@@ -504,7 +563,7 @@ renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
 renderer.domElement.id='game';$('#app').prepend(renderer.domElement);
 const cv=renderer.domElement;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#05070d');scene.fog=new THREE.FogExp2('#05070d',.0021);
-const camera=new THREE.PerspectiveCamera(55,1,2,3000);
+const camera=new THREE.PerspectiveCamera(55,1,2,4200);
 let vw=innerWidth,vh=innerHeight;
 let ROT=false;const appEl=$('#app');
 function resize(){
@@ -516,6 +575,12 @@ function resize(){
 function PT(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};}
 function tryLandscape(){try{const el=document.documentElement;const go=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};if(el.requestFullscreen&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){el.requestFullscreen().then(go).catch(()=>{});}else go();}catch(e){}}
 addEventListener('orientationchange',()=>setTimeout(resize,200));
+/* scroll manual saat layar diputar (HP portrait dipaksa landscape) */
+{let sc=null,sy=0,moved=false;
+ addEventListener('pointerdown',e=>{moved=false;if(!ROT||e.pointerType==='mouse')return;const el=e.target.closest&&e.target.closest('.card,#ovStart,#chatLog');if(!el)return;sc=el;sy=PT(e).y;moved=false;},true);
+ addEventListener('pointermove',e=>{if(!sc)return;const y=PT(e).y,d=y-sy;if(!moved&&Math.abs(d)<6)return;moved=true;sc.scrollTop-=d;sy=y;},true);
+ const end=()=>{sc=null;};addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+ addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault();}},true);}
 addEventListener('resize',resize);resize();
 const amb=new THREE.AmbientLight('#3a4a6a',.55);scene.add(amb);
 const hemi=new THREE.HemisphereLight('#41506e','#1a140e',.35);scene.add(hemi);
@@ -534,7 +599,7 @@ function glow(col,size,opacity){const s=new THREE.Sprite(new THREE.SpriteMateria
 function beacon(par,x,y,z){const m=new THREE.MeshBasicMaterial({color:'#ffb300'});const b=new THREE.Mesh(new THREE.SphereGeometry(1.9,8,6),m);b.position.set(x,y,z);par.add(b);const g=glow('#ffa000',30);g.position.set(x,y+1,z);par.add(g);return{m,g};}
 
 function buildWorld(){
-  const SX=180,SY=260;
+  const SX=Math.round(W/12),SY=Math.round(H/12);
   const geo=new THREE.PlaneGeometry(W,H,SX,SY);geo.rotateX(-Math.PI/2);geo.translate(W/2,0,H/2);
   const pos=geo.attributes.position;const col=new Float32Array(pos.count*3);const c=new THREE.Color(),gc=new THREE.Color();
   for(let i=0;i<pos.count;i++){
@@ -566,29 +631,31 @@ function buildWorld(){
   // trees
   const tl=[];
   for(let i=0;i<1100;i++){const x=rnd(-650,W+650),y=rnd(-650,H+650);if(x>-15&&x<W+15&&y>-15&&y<H+15)continue;tl.push([x,y,0]);}
-  for(let i=0;i<3000&&TREES.length<160;i++){const x=rnd(50,W-50),y=rnd(50,H-50);if(vegAt(x,y)>.9&&TREES.every(t=>Math.hypot(t[0]-x,t[1]-y)>26)){TREES.push([x,y]);tl.push([x,y,terrainH(x,y)]);}}
+  for(let i=0;i<4500&&TREES.length<230;i++){const x=rnd(50,W-50),y=rnd(50,H-50);if(vegAt(x,y)>.9&&TREES.every(t=>Math.hypot(t[0]-x,t[1]-y)>26)){TREES.push([x,y]);tl.push([x,y,terrainH(x,y)]);}}
   const dm0=new THREE.Object3D();
   const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,1,1,5),mat('#3b2a1c'),tl.length);
   const cr=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:'#ffffff'}),tl.length);
   const tc=new THREE.Color();
   tl.forEach(([x,y,h],i)=>{const s=rnd(.8,1.4);dm0.position.set(x,h+9*s,y);dm0.rotation.set(0,rnd(0,6),0);dm0.scale.set(3*s,18*s,3*s);dm0.updateMatrix();tk.setMatrixAt(i,dm0.matrix);dm0.position.set(x,h+23*s,y);dm0.scale.set(rnd(10,15)*s,rnd(9,14)*s,rnd(10,15)*s);dm0.updateMatrix();cr.setMatrixAt(i,dm0.matrix);cr.setColorAt(i,tc.setHSL(rnd(.24,.33),rnd(.35,.5),rnd(.11,.2)));});
   WG.add(tk);WG.add(cr);
-  // workshop
-  const wx=WS.x,wy=WS.y,wg=new THREE.Group();WG.add(wg);
-  box(170,2,130,mat('#7d7a74'),wx,1,wy,wg);
-  for(const [x,z] of [[-62,-42],[32,-42],[-62,42],[32,42]])cyl(1.6,30,mat('#8a8a8a'),wx+x,16,wy+z,null,wg,6);
-  box(104,3,94,mat('#b9bcc0'),wx-15,32,wy,wg);
-  box(52,16,30,mat('#c98f1e'),wx-20,12,wy,wg);box(20,8,22,mat('#e3b12f'),wx+14,9,wy,wg);
-  box(54,22,24,mat('#e9eaec'),wx+58,12,wy-48,wg);box(54,22,24,mat('#3d6fb0'),wx+58,12,wy+48,wg);
-  box(14,8,24,mat('#f4f4f4'),wx+60,5,wy,wg);
-  const wl=new THREE.PointLight('#fff0dc',.9,240,1.4);wl.position.set(wx,60,wy);WG.add(wl);
+  // shelter (standby FT) — menghadap jalan akses, jalur masuk di tengah tetap kosong
+  const wg=new THREE.Group();wg.position.set(WS.x,0,WS.y);wg.rotation.y=-SHA;WG.add(wg);
+  box(250,2,230,mat('#7d7a74'),0,1,0,wg);
+  const lineM=mat('#e9e4c8');for(const z of [-105,-65,-25,25,65,105])box(56,.6,1.8,lineM,10,2.3,z,wg);
+  for(const z of [-24,24])box(110,.6,1.8,mat('#f2b233'),70,2.3,z,wg);
+  for(const [x,z] of [[-112,-74],[-28,-74],[-112,74],[-28,74]])cyl(1.6,30,mat('#8a8a8a'),x,16,z,null,wg,6);
+  box(100,3,160,mat('#b9bcc0'),-70,32,0,wg);
+  box(34,7,70,mat('#c98f1e'),-78,4.5,0,wg);box(10,9,70,mat('#8a6a18'),-100,5.5,0,wg);
+  box(54,22,24,mat('#e9eaec'),-78,12,-100,wg);box(1,7,14,glassM,-50.6,14,-100,wg);
+  box(30,20,22,mat('#3d6fb0'),-95,11,98,wg);
+  const wl=new THREE.PointLight('#fff0dc',.9,260,1.4);const wlp=loc(WS,SHA,-20,0);wl.position.set(wlp.x,60,wlp.y);WG.add(wl);
   // rocks + windrows
   const dm=new THREE.Object3D();
   const rockGeo=new THREE.DodecahedronGeometry(1,0);
-  const rocks=new THREE.InstancedMesh(rockGeo,mat('#7d6d5a'),700);
-  for(let i=0;i<700;i++){const x=rnd(20,W-20),y=rnd(20,H-20);if(roadD(x,y)<40){i--;continue;}const s=rnd(1.5,4.5);dm.position.set(x,terrainH(x,y)+s*.4,y);dm.rotation.set(rnd(0,3),rnd(0,3),0);dm.scale.set(s,s*.7,s);dm.updateMatrix();rocks.setMatrixAt(i,dm.matrix);}
+  const rocks=new THREE.InstancedMesh(rockGeo,mat('#7d6d5a'),900);
+  for(let i=0;i<900;i++){const x=rnd(20,W-20),y=rnd(20,H-20);if(roadD(x,y)<40||Math.hypot(x-FSP.x,y-FSP.y)<300||Math.hypot(x-WS.x,y-WS.y)<210){i--;continue;}const s=rnd(1.5,4.5);dm.position.set(x,terrainH(x,y)+s*.4,y);dm.rotation.set(rnd(0,3),rnd(0,3),0);dm.scale.set(s,s*.7,s);dm.updateMatrix();rocks.setMatrixAt(i,dm.matrix);}
   WG.add(rocks);
-  const wr=[];for(const r of ROADS)for(let i=0;i<r.length-1;i++){const [x1,y1]=r[i],[x2,y2]=r[i+1];const L=Math.hypot(x2-x1,y2-y1);const nx=-(y2-y1)/L,ny=(x2-x1)/L;for(let s=0;s<L;s+=11)for(const o of [-38,38]){const x=x1+(x2-x1)*s/L+nx*o,y=y1+(y2-y1)*s/L+ny*o;if(roadD(x,y)<33)continue;if(Math.hypot(x-FSP.x,y-FSP.y)<150)continue;wr.push([x,y]);}}
+  const wr=[];for(const r of ROADS)for(let i=0;i<r.length-1;i++){const [x1,y1]=r[i],[x2,y2]=r[i+1];const L=Math.hypot(x2-x1,y2-y1);const nx=-(y2-y1)/L,ny=(x2-x1)/L;for(let s=0;s<L;s+=11)for(const o of [-38,38]){const x=x1+(x2-x1)*s/L+nx*o,y=y1+(y2-y1)*s/L+ny*o;if(roadD(x,y)<33)continue;if(Math.hypot(x-FSP.x,y-FSP.y)<270||Math.hypot(x-WS.x,y-WS.y)<190)continue;wr.push([x,y]);}}
   const wind=new THREE.InstancedMesh(rockGeo,mat('#6b5a46'),wr.length);
   wr.forEach(([x,y],i)=>{dm.position.set(x,terrainH(x,y)+2,y);dm.rotation.set(rnd(0,3),rnd(0,3),0);dm.scale.set(rnd(6,8),rnd(3.5,5),rnd(6,8));dm.updateMatrix();wind.setMatrixAt(i,dm.matrix);});
   WG.add(wind);
@@ -601,7 +668,8 @@ function buildWorld(){
   for(const [x,y,rx,ry] of SUMPS){const w=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshPhongMaterial({color:'#3b3226',shininess:100,specular:'#556677'}));w.rotation.x=-Math.PI/2;w.scale.set(rx,ry,1);w.position.set(x,terrainH(x,y)+1.2,y);WG.add(w);
     for(let i=0;i<14;i++){const a=i/14*6.28;const bx=x+Math.cos(a)*(rx+5),by=y+Math.sin(a)*(ry+5);box(8,4,8,mat('#5a4a38'),bx,terrainH(bx,by)+2,by,WG);}}
   // fuel station
-  const fx=FSP.x,fy=FSP.y,fs=new THREE.Group();WG.add(fs);
+  const fx=0,fy=0,fs=new THREE.Group();fs.position.set(FSP.x,0,FSP.y);fs.rotation.y=-FSA;WG.add(fs);
+  for(const [x,z,w,d] of [[170,34,2,120],[110,-10,90,1.8],[110,78,90,1.8],[110,143,90,1.8]])box(w,.6,d,mat('#f2b233'),fx+x,2.3,fy+z,fs);
   box(344,2,276,mat('#8f8c86'),fx+48,1,fy+34,fs);
   for(const [w,d,x,z] of [[100,4,fx-66,fy-96],[100,4,fx-66,fy+64],[4,160,fx-116,fy-16],[4,160,fx-16,fy-16]])box(w,6,d,mat('#6f6c66'),x,4,z,fs);
   const tankM=new THREE.MeshPhongMaterial({color:'#dfe6ee',shininess:60,specular:'#777777'});
@@ -617,7 +685,7 @@ function buildWorld(){
     box(14,6,26,mat('#d8d8d2'),0,5,0,g);cyl(1.4,60,mat('#9a9a9a'),0,36,0,null,g,8);const head=box(16,8,4,new THREE.MeshBasicMaterial({color:'#fffbe6'}),0,66,0,g);head.rotation.x=-.3;
     const gl=glow('#fff1d6',70,.9);gl.position.set(0,66,2);g.add(gl);
     const pl=new THREE.PointLight('#ffe8c8',1.35,340,1.4);pl.position.set(0,64,0);g.add(pl);}
-  const fsl=new THREE.PointLight('#fff0dc',.9,260,1.4);fsl.position.set(fx,70,fy);WG.add(fsl);
+  const fsl=new THREE.PointLight('#fff0dc',.9,280,1.4);const fsp=loc(FSP,FSA,60,30);fsl.position.set(fsp.x,70,fsp.y);WG.add(fsl);
 }
 let WG=new THREE.Group();scene.add(WG);
 applyLayout(0,false);applyTheme(0);
@@ -625,8 +693,8 @@ buildWorld();
 function sign(t,sub,x,y){const c=document.createElement('canvas');c.width=512;c.height=150;const x2=c.getContext('2d');
   x2.fillStyle='rgba(10,14,22,.88)';x2.beginPath();x2.roundRect(6,6,500,138,22);x2.fill();x2.lineWidth=7;x2.strokeStyle='#f2b233';x2.stroke();
   x2.textAlign='center';x2.fillStyle='#ffffff';x2.font='900 64px Saira, Impact, system-ui, sans-serif';x2.fillText(t,256,82);x2.fillStyle='#f2b233';x2.font='600 30px Saira, system-ui, sans-serif';x2.fillText(sub,256,124);
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));sp.scale.set(120,35,1);sp.position.set(x,Math.max(0,terrainH(x,y))+92,y);WG.add(sp);}
-function buildSigns(){for(const [t,sb,o,dy] of [['PIT A','Cluster utara',PITS[0],-130],['PIT B','Cluster utara',PITS[1],-130],['PIT C','Cluster tengah',PITS[2],-130],['ROM','Cluster tengah',ROMP,-100],['DISPOSAL','Cluster selatan',DUMP,-120],['HRM','Cluster selatan',HRMP,-110],['FUEL STATION','Cluster tengah',FSP,-120],['WORKSHOP','Cluster tengah',WS,-100]])sign(t,sb,o.x,o.y+dy);}
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));sp.scale.set(100,29,1);sp.position.set(x,Math.max(0,terrainH(x,y))+70,y);WG.add(sp);SIGNS.push(sp);}
+function buildSigns(){for(const [t,sb,o,dy] of [['PIT A','Cluster utara',PITS[0],-130],['PIT B','Cluster utara',PITS[1],-130],['PIT C','Cluster tengah',PITS[2],-130],['ROM','Cluster tengah',ROMP,-100],['DISPOSAL','Cluster selatan',DUMP,-120],['HRM','Cluster selatan',HRMP,-110],['FUEL STATION','Isi FT di sini',loc(FSP,FSA,-10,30),0],['SHELTER','Standby FT',loc(WS,SHA,-40,0),0]])sign(t,sb,o.x,o.y+dy);}
 buildSigns();
 const dyn=new THREE.Group();scene.add(dyn);
 const spill=new THREE.Mesh(new THREE.CircleGeometry(1,24),new THREE.MeshPhongMaterial({color:'#3a2a10',shininess:100,transparent:true,opacity:.9}));spill.rotation.x=-Math.PI/2;spill.position.set(FSP.x-30,2.3,FSP.y+40);spill.visible=false;scene.add(spill);
@@ -634,12 +702,17 @@ const dust=[];for(let i=0;i<50;i++){const s=new THREE.Sprite(new THREE.SpriteMat
 let dustI=0;
 {const RN=1400;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(RN*6),3));rainObj=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#9fb4d0',transparent:true,opacity:.32}));rainObj.frustumCulled=false;rainObj.visible=false;scene.add(rainObj);}
 bigMoonObj=glow('#eef2ff',420,.95);bigMoonObj.position.set(-900,1100,-1400);bigMoonObj.visible=false;scene.add(bigMoonObj);
-function applyThemeFx(){rainObj.visible=!!TH.rain;bigMoonObj.visible=!!TH.bigMoon;for(const d of dust)d.s.material.color.set(TH.dustC);}
+function setWx(on){if(!G)return;G.wx=on?1:0;rainObj.visible=!!(TH.rain||G.wx);rainObj.geometry.setDrawRange(0,Math.round(1400*2*(G.wx?1:(TH.rain||0))));scene.fog.density=TH.fog*(G.wx?1.25:1);if(on&&typeof sfx==='function')sfx('thunder');}
+function applyThemeFx(){rainObj.visible=!!TH.rain;rainObj.geometry.setDrawRange(0,Math.round(1400*2*(TH.rain||0)));bigMoonObj.visible=!!TH.bigMoon;for(const d of dust)d.s.material.color.set(TH.dustC);for(const w of windP){w.s.visible=!!TH.wind;w.s.material.color.set(TH.dustC);}}
+/* angin: gumpalan debu melayang mendatar di sekitar kamera */
+const windP=[];for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:'#b89a72',transparent:true,depthWrite:false,opacity:.12}));s.visible=false;scene.add(s);windP.push({s,x:0,y:0,z:0,a:Math.random()});}
+function updWind(dt,tg){if(!TH.wind)return;for(const w of windP){w.x+=dt*150;w.a+=dt*.25;if(w.a>1||Math.abs(w.x-tg.x)>520||Math.abs(w.z-tg.y)>520||w.y===0){w.a=0;w.x=tg.x-rnd(250,500);w.z=tg.y+rnd(-480,480);w.y=rnd(8,45);}
+  const sc=50+w.a*80;w.s.scale.set(sc,sc*.55,1);w.s.position.set(w.x,terrainH(w.x,w.z)+w.y,w.z);w.s.material.opacity=Math.sin(w.a*Math.PI)*.16;}}
 applyThemeFx();
 function updRain(dt,tg){if(!rainObj.visible)return;const a=rainObj.geometry.attributes.position.array;for(let i=0;i<a.length;i+=6){let x=a[i],y=a[i+1],z=a[i+2];y-=dt*560;x+=dt*40;
   if(y<-20||Math.abs(x-tg.x)>460||Math.abs(z-tg.y)>460||(x===0&&z===0)){x=tg.x+rnd(-450,450);z=tg.y+rnd(-450,450);y=rnd(60,340);}
   a[i]=x;a[i+1]=y;a[i+2]=z;a[i+3]=x-3;a[i+4]=y+16;a[i+5]=z;}rainObj.geometry.attributes.position.needsUpdate=true;}
-function rebuildWorld(w){if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose();});}WG=new THREE.Group();scene.add(WG);
+function rebuildWorld(w){SIGNS=[];if(WG){scene.remove(WG);WG.traverse(o=>{if(o.geometry)o.geometry.dispose();});}WG=new THREE.Group();scene.add(WG);
   applyLayout(w[0],!!w[1]);applyTheme(w[2]);applyThemeFx();TREES=[];buildWorld();buildSigns();buildMiniBg();spill.position.set(FSP.x-30,2.3,FSP.y+40);}
 
 /* ---------- models ---------- */
@@ -662,6 +735,7 @@ function makeFT(p){
   if(p.human){const sp=new THREE.SpotLight('#ffe2b0',2.3,430,.55,.55,1);sp.position.set(28,13,0);const tg=new THREE.Object3D();tg.position.set(180,-12,0);g.add(tg);sp.target=tg;g.add(sp);const pl=new THREE.PointLight('#ffd9a0',.75,170,1.5);pl.position.set(0,40,0);g.add(pl);}
   dyn.add(g);p.mesh=g;
 }
+const POOL_GEO=new THREE.PlaneGeometry(420,420);const POOL_MAT=new THREE.MeshBasicMaterial({map:glowTex,color:'#ffd9a0',transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
 function makeUnit(u){
   const g=new THREE.Group();const bm=new THREE.MeshLambertMaterial({color:u.color});u.bm=bm;const dk=mat('#1a1a1a'),wh=mat('#f1f1ec'),st=mat('#5c5c5c');
   if(u.tp==='DT'){
@@ -695,13 +769,15 @@ function makeUnit(u){
   if(u.tp==='TL'){
     box(14,6,26,mat('#d8d8d2'),0,5,0,g);cyl(1.4,60,mat('#9a9a9a'),0,36,0,null,g,8);u.tlHead=new THREE.MeshBasicMaterial({color:'#fffbe6'});const head=box(16,8,4,u.tlHead,0,66,0,g);head.rotation.x=-.3;
     u.tlGlow=glow('#fff1d6',70,.9);u.tlGlow.position.set(0,66,2);g.add(u.tlGlow);
-    u.tlLight=new THREE.PointLight('#ffe8c8',1.35,340,1.4);u.tlLight.position.set(0,64,0);g.add(u.tlLight);
+    u.tlLight=true;
     u.bc=beacon(g,6,9,8);
   }else if(u.tp==='GS'){
     box(36,16,16,bm,0,9,0,g);box(2,12,13,mat('#2b2b2b'),18.2,9,0,g);for(let x=-14;x<12;x+=5)box(1,10,16.4,mat('#b8b29c'),x,9,0,g);
     cyl(1.4,10,mat('#555555'),-12,21,4,null,g,6);u.bc=beacon(g,8,17.8,-5);
   }
+  if(u.tp==='DT'||u.tp==='EX'||u.tp==='DZ'||u.tp==='GR'){const fx={DT:37,EX:0,DZ:31,GR:38}[u.tp];u.hl=glow('#fff1c8',u.tp==='EX'?36:28,.5);u.hl.position.set(fx,u.tp==='EX'?24:14,0);(u.upper||g).add(u.hl);}
   if(u.sc!==1)g.scale.setScalar(u.sc);
+  if(u.tp==='TL'){u.pool=new THREE.Mesh(POOL_GEO,POOL_MAT);u.pool.rotation.x=-Math.PI/2;u.pool.position.set(u.x+Math.cos(u.ang)*40,terrainH(u.x,u.y)+1.6,u.y+Math.sin(u.ang)*40);u.pool.renderOrder=1;dyn.add(u.pool);}
   const ps=poseOn(u.x,u.y,u.ang,30);g.position.set(u.x,ps.h,u.y);g.rotation.set(0,-u.ang,ps.pitch);
   dyn.add(g);u.mesh=g;
 }
@@ -717,7 +793,7 @@ const act=()=>G.players.filter(p=>p.alive&&!p.bd);
 const isH=p=>!!(p&&(p.human||p.remote));
 const DISP={name:'📻 Dispatcher',color:'#ffd36b'};
 const P=id=>G.players[id];
-function clockTxt(){const r=Math.max(0,Math.ceil(CFG.phase-G.pt));return Math.floor(r/60)+':'+String(r%60).padStart(2,'0');}
+function clockTxt(){const r=Math.max(0,Math.ceil(phDur(G.phase)-G.pt));return Math.floor(r/60)+':'+String(r%60).padStart(2,'0');}
 function areaName(o){let best=AREAS[0],bd=1e9;for(const a of AREAS){const d=dist(o,a);if(d<bd){bd=d;best=a;}}return best.n;}
 const cam={yaw:Math.PI/2,pitch:.7,dist:270};
 const MOVER={DT:1,DZ:1,GR:1},AMP={DT:30,DZ:22,GR:24};
@@ -730,37 +806,40 @@ function newGame(role,init,keepWorld){
   const slackIdx=init?init.slack:1+Math.floor(Math.random()*4);
   const players=NAMES.map(([n,c],i)=>({id:i,code:'FT'+(2021+i),bd:false,sp:0,points:0,tkDone:0,tkLost:0,name:init?String(init.names[i]):(i===0?playerName:(n.toLowerCase()===playerName.toLowerCase()?'Dedi':n)),color:c,human:i===mySeat,remote:!!(init&&init.hum[i]&&i!==mySeat),slack:i===slackIdx,alive:true,x:FSP.x+150+(i%3)*45,y:FSP.y-80+Math.floor(i/3)*150,ang:0,ft:CFG.ftCap*rnd(.6,.9),out:false,task:null,goal:null,fills:0,litres:0,pl:0,think:Math.random()*.3,trap:false,helpReq:false,trapT:0,helpAt:3,helpT:0,rock:null,tkBan:null,kmh:0}));
   const units=UNITS.map(([name,tp,sc,x,y,cap,d0,d1],i)=>{const T=TYPES[tp];const iu=init&&init.u[i];return{id:i,name,x,y,hx:x,hy:y,tp,sc,cap,color:T.c,sr:T.sr*sc+(sc>1?10:0)+12,ang:iu?iu[0]:rnd(0,6.28),ph:iu?iu[3]:rnd(0,6.28),fuel:iu?iu[1]:cap*rnd(.03,.12),drain:iu?iu[2]:rnd(d0,d1)*CFG.drainK,on:false,lit:false,claim:null,req:-1,blink:Math.random()*6,amp:AMP[tp]||0,ob:[]};});
-  for(const u of units)if(u.tp!=='TL'&&u.tp!=='GS'){let b=null,bd=1e9;for(const t of units)if(t.tp==='TL'){const d=Math.hypot(t.hx-u.hx,t.hy-u.hy);if(d<bd){bd=d;b=t;}}u.req=b?b.id:-1;}
-  G={t:0,phase:1,pt:0,tickets:{},tkT:1.5,follow:null,overview:false,tipT:12,chatT:rnd(15,25),viol:0,players,units,fs:{x:FSP.x,y:FSP.y,stock:CFG.fsStock},slides:[{pt:25,done:false},{pt:100,done:false}],state:'play',histT:0,net:!!init,me:players[mySeat],hudT:0,actKey:''};
+  /* syarat buka: TL butuh genset terdekat menyala, unit kerja butuh TL terdekat menyala */
+  const nearestOf=(u,tp)=>{let b=null,bd=1e9;for(const t of units)if(t.tp===tp){const d=Math.hypot(t.hx-u.hx,t.hy-u.hy);if(d<bd){bd=d;b=t;}}return b?b.id:-1;};
+  for(const u of units)u.req=u.tp==='GS'?-1:nearestOf(u,u.tp==='TL'?'GS':'TL');
+  const glAsg=init&&init.gl?init.gl:createGLAssignments(players.map(p=>p.id));
+  G={diff:init&&init.d!=null?init.d:Math.floor(Math.random()*3),gl:glAsg,t:0,phase:1,pt:0,tickets:{},tkT:1.5,follow:null,overview:false,tipT:12,chatT:rnd(15,25),viol:0,players,units,fs:{x:FSP.x,y:FSP.y,stock:CFG.fsStock},slides:[{pt:25,done:false},{pt:100,done:false}],wx:0,wxDone:0,state:'play',histT:0,net:!!init,me:players[mySeat],hudT:0,actKey:''};
   for(const u of units){makeUnit(u);}
   buildObst(units);
   for(const u of units){if(u.amp)placeUnit(u);unitVis(u);u.lb=mkLabel();u.lbKey='';}
-  {let k=0;for(const p of players){for(let t=0;t<200;t++){const an=(k*0.9)+t*.37,r=150+((t*23)%140);const x=FSP.x+Math.cos(an)*r,y=FSP.y+Math.sin(an)*r;if(freeAt(x,y)&&!PITS.some(pt=>ellD(pt,x,y)<1)){p.x=x;p.y=y;k++;break;}}p.ang=Math.atan2(FSP.y-p.y,FSP.x-p.x)+Math.PI;}}
+  {const SP=[[125,-48],[125,32],[125,112],[190,-48],[190,32]];players.forEach((p,i)=>{const q=loc(FSP,FSA,SP[i][0],SP[i][1]);p.x=q.x;p.y=q.y;p.ang=FSA;});}
   for(const p of players){makeFT(p);p.lb=mkLabel();p.lb.style.color=p.color;p.lbKey='';}
   cam.yaw=Math.PI/2;cam.pitch=.7;cam.dist=270;
 }
 function unitVis(u){const on=u.on;
   if(u.bm&&u.tp!=='TL')u.bm.color.set(on?TYPES[u.tp].c:u.lit?'#4a4a4a':'#6e6a58');
-  if(u.tlLight){u.tlLight.intensity=on?1.35:0;u.tlHead.color.set(on?'#fffbe6':'#2a2a2a');u.tlGlow.visible=on;}}
+  if(u.tlLight){u.tlHead.color.set(on?'#fffbe6':'#2a2a2a');u.tlGlow.visible=on;if(u.pool)u.pool.visible=on;}
+  if(u.hl)u.hl.visible=on;}
 function placeUnit(u){
   if(u.amp){const s=Math.sin(u.ph)*u.amp;u.x=u.hx+Math.cos(u.ang)*s;u.y=u.hy+Math.sin(u.ang)*s;}
   const ps=poseOn(u.x,u.y,u.ang,30);u.mesh.position.set(u.x,ps.h,u.y);u.mesh.rotation.set(0,-u.ang,ps.pitch);
   const c=Math.cos(u.ang),s2=Math.sin(u.ang);for(const o of u.ob){o.x=u.x+c*o.off*u.sc;o.y=u.y+s2*o.off*u.sc;}}
 function unitsMove(dt){for(const u of G.units){if(!u.amp||!u.on||fillerOf(u))continue;u.ph+=dt*.35;placeUnit(u);}}
 const gsAll=()=>G.units.every(u=>u.tp!=='GS'||u.lit);
-function lockOf(u){if(u.lit||u.tp==='GS')return null;if(u.tp==='TL')return gsAll()?null:'nyalakan genset dulu';const t=G.units[u.req];return !t||t.lit?null:`tunggu ${t.name} menyala`;}
+function lockOf(u){if(u.lit||u.tp==='GS')return null;const t=G.units[u.req];return !t||t.lit?null:(u.tp==='TL'?`nyalakan ${t.name} dulu`:`tunggu ${t.name} menyala`);}
 function igniteCheck(){for(const u of G.units){if(u.on||u.fuel<u.cap*CFG.litAt||lockOf(u))continue;u.on=true;const first=!u.lit;u.lit=true;unitVis(u);
-  gtoast(first?`💡 ${u.name} menyala!`:`🔄 ${u.name} menyala lagi`,'good');
-  if(first&&u.tp==='GS'&&gsAll())gtoast('⚡ Semua genset menyala. TL terbuka, nyalakan TL!','good');
-  if(first&&u.tp==='TL')gtoast(`🔓 Unit di sekitar ${u.name} terbuka`,'good');}}
+  nearToast(u,first?(u.tp==='GS'?`💡 ${u.name} menyala, TL di sekitarnya terbuka`:u.tp==='TL'?`💡 ${u.name} menyala, unit di sekitarnya terbuka`:`💡 ${u.name} menyala!`):`🔄 ${u.name} menyala lagi`,'good');
+  if(first&&u.tp==='GS'&&gsAll())gtoast('⚡ Semua genset menyala!','good');
+  if(first){const s=stats();if(s.dead===0&&!G.allLitToast){G.allLitToast=1;gtoast('🌟 Semua unit sudah pernah hidup! Jaga tetap menyala sampai akhir shift.','good');}}}}
 
 function buildObst(units){
-  const fx=FSP.x,fy=FSP.y;
-  OBST=[[fx-85,fy-58,24],[fx-45,fy-58,24],[fx-85,fy+2,24],[fx-45,fy+2,24],[fx+28,fy-79,18],[fx+52,fy-79,18],[fx+76,fy-79,18],[fx+36,fy+18,9,'pompa FS'],[fx+66,fy+18,9,'pompa FS']].map(([x,y,r,n])=>({x,y,r,n:n||'fasilitas FS'}));
+  OBST=[[-85,-58,24],[-45,-58,24],[-85,2,24],[-45,2,24],[28,-79,18],[52,-79,18],[76,-79,18],[36,18,9,'pompa FS'],[66,18,9,'pompa FS']].map(([u,v,r,n])=>{const q=loc(FSP,FSA,u,v);return{x:q.x,y:q.y,r,n:n||'fasilitas FS'};});
   for(const [x,y] of LIGHTS)OBST.push({x,y,r:13,n:'lighting tower'});
   for(const [x,y,rx] of SUMPS)OBST.push({x,y,r:rx+4,n:'sump (kolam lumpur)'});
   for(const [x,r] of [[POND.x,72],[POND.x-75,52],[POND.x+75,52]])OBST.push({x,y:POND.y,r,n:'kolam pengendapan'});
-  for(const [x,y,r] of [[WS.x-15,WS.y,58],[WS.x+58,WS.y-48,26],[WS.x+58,WS.y+48,26],[WS.x+60,WS.y,14]])OBST.push({x,y,r,n:'shelter'});
+  for(const [u,v,r] of [[-70,-40,42],[-70,40,42],[-78,-100,28],[-95,98,20]]){const q=loc(WS,SHA,u,v);OBST.push({x:q.x,y:q.y,r,n:'shelter'});}
   for(const [x,y] of TREES)OBST.push({x,y,r:9,n:'pohon'});
   for(const u of units){u.ob=[];const c=Math.cos(u.ang),s=Math.sin(u.ang);for(const [o,r] of TYPES[u.tp].col){const ob={x:u.x+c*o*u.sc,y:u.y+s*o*u.sc,r:r*u.sc,n:u.name,off:o};u.ob.push(ob);OBST.push(ob);}}
 }
@@ -768,12 +847,12 @@ function collide(p){
   let hit=null;const c=Math.cos(p.ang),s=Math.sin(p.ang);
   for(let it=0;it<2;it++)for(const [o0,r0] of TCIR){
     for(const o of OBST){const cx=p.x+c*o0,cy=p.y+s*o0,dx=cx-o.x,dy=cy-o.y,d=Math.hypot(dx,dy)||.01,m=o.r+r0;if(d<m){const k=m-d;p.x+=dx/d*k;p.y+=dy/d*k;hit={o,nx:dx/d,ny:dy/d};}}
-    for(const q of G.players){if(q===p||!q.alive||q.bd)continue;const qc=Math.cos(q.ang),qs=Math.sin(q.ang);for(const [o1,r1] of TCIR){const cx=p.x+c*o0,cy=p.y+s*o0,dx=cx-(q.x+qc*o1),dy=cy-(q.y+qs*o1),d=Math.hypot(dx,dy)||.01,m=r0+r1;if(d<m){const k=m-d;p.x+=dx/d*k;p.y+=dy/d*k;hit=hit||{o:{n:q.code},nx:dx/d,ny:dy/d};}}}
+    for(const q of G.players){if(q===p||!q.alive)continue;const qc=Math.cos(q.ang),qs=Math.sin(q.ang);for(const [o1,r1] of TCIR){const cx=p.x+c*o0,cy=p.y+s*o0,dx=cx-(q.x+qc*o1),dy=cy-(q.y+qs*o1),d=Math.hypot(dx,dy)||.01,m=r0+r1;if(d<m){const k=m-d;p.x+=dx/d*k;p.y+=dy/d*k;hit=hit||{o:{n:q.code},nx:dx/d,ny:dy/d};}}}
   }
   p.x=clamp(p.x,30,W-30);p.y=clamp(p.y,30,H-30);
   return hit;
 }
-function toast(msg,cls){const box=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=msg;box.prepend(d);while(box.children.length>2)box.lastChild.remove();setTimeout(()=>d.remove(),3400);}
+function toast(msg,cls){if(/^⛰️|^🆘/.test(msg))sfx('alarm');else if(/^💡/.test(msg))sfx('lit');const box=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=msg;box.prepend(d);while(box.children.length>2)box.lastChild.remove();setTimeout(()=>d.remove(),3400);}
 /* ---------- tasks ---------- */
 const fillDur=u=>Math.round(clamp(8+u.cap/100,9,18));
 function startTask(p,type,ref){
@@ -797,11 +876,11 @@ function dialStep(p,T,dt){
 }
 function dialTap(){
   const p=G&&G.me;if(!p||!p.task||G.state!=='play')return false;const T=p.task;if(T.type!=='fillUnit'&&T.type!=='rescue')return false;const u=T.ref;
-  if(angD(T.th,T.z)<DIALW/2){if(!T.tapped){T.tapped=true;if(T.type==='fillUnit')T.prog=Math.min(T.dur,T.prog+.35);T.fx={t:.6,c:'#7dffb0',txt:'PAS!'};}return true;}
-  if(T.type==='rescue'){T.stall=.6;T.fx={t:.6,c:'#ff6b5e',txt:'Meleset'};return true;}
+  if(angD(T.th,T.z)<DIALW/2){if(!T.tapped){T.tapped=true;sfx('click');if(T.type==='fillUnit')T.prog=Math.min(T.dur,T.prog+.35);T.fx={t:.6,c:'#7dffb0',txt:'PAS!'};}return true;}
+  if(T.type==='rescue'){T.stall=.6;sfx('miss');T.fx={t:.6,c:'#ff6b5e',txt:'Meleset'};return true;}
   // meledak: ulang dari awal
   if(NET.guest){flushAcc();sendEv({t:'boom',u:u.id,L:Math.round(T.L)});}else{u.fuel=T.u0;}T.prog=0;T.L=0;T.stall=.6;T.fx={t:1,c:'#ffb02e',txt:'BOOM!'};
-  toast(`💥 Meledak! Pengisian ${u.name} diulang dari awal.`,'bad');boomFx(u.x,u.y);
+  toast(`💥 Meledak! Pengisian ${u.name} diulang dari awal.`,'bad');boomFx(u.x,u.y);sfx('boom');
   const fl=$('#flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');shakeT=.45;
   return true;
 }
@@ -838,12 +917,12 @@ function runTask(p,dt){
   const T=p.task;T.t+=dt;
   if(T.type==='fillFT'){const a=Math.max(0,Math.min(CFG.fsRate*dt,CFG.ftCap-p.ft,G.fs.stock));p.ft+=a;if(NET.guest&&p.human){netAdd('fs',a);G.fs.stock-=a;}else G.fs.stock-=a;if(p.ft>=CFG.ftCap-1||G.fs.stock<=0)endTask(p);return;}
   if(T.type==='fillUnit'){const u=T.ref;if(lockOf(u)){endTask(p);return;}
-    if(p.human)dialStep(p,T,dt);else T.prog+=dt;
+    if(p.human)dialStep(p,T,dt);else T.prog+=dt*DF().bot;
     const fr=Math.min(1,T.prog/T.dur)*(T.fac||1);
     let a;if(NET.guest&&p.human){const tgt=(u.cap-T.u0)*fr;a=Math.max(0,Math.min(tgt-T.L,p.ft));netAdd(u.id,a);}else{const want=Math.min(u.cap,T.u0+(u.cap-T.u0)*fr);a=Math.max(0,Math.min(want-u.fuel,p.ft));u.fuel+=a;}p.ft-=a;T.L+=a;
-    if(T.prog>=T.dur||p.ft<=.5){if(p.human)toast(`✅ ${u.name}: ${Math.round(T.L)} L masuk`,'good');else if(Math.random()<.12)botSay(p,`${u.name} udah gue isi ${Math.round(T.L)} L.`);endTask(p);}return;}
+    if(T.prog>=T.dur||p.ft<=.5){if(p.human){toast(`✅ ${u.name}: ${Math.round(T.L)} L masuk`,'good');sfx('done');}else if(Math.random()<.12)botSay(p,`${u.name} udah gue isi ${Math.round(T.L)} L.`);endTask(p);}return;}
   if(T.type==='rescue'){const v=T.ref;if(!v.trap){endTask(p);return;}
-    if(p.human)dialStep(p,T,dt);else T.prog+=dt;
+    if(p.human)dialStep(p,T,dt);else T.prog+=dt*DF().bot;
     if(T.prog>=T.dur){complete(p,T);endTask(p);}return;}
   if(T.t>=T.dur){complete(p,T);endTask(p);}
 }
@@ -863,22 +942,22 @@ function requestHelp(p){if(!p.trap||p.helpReq)return;p.helpReq=true;p.helpT=G.t;
 function freeTrapped(v,by){if(!v.trap)return;setTrap(v,false);v.trapT=0;by.points+=8;gtoast(`🤝 ${by.name} berhasil menolong ${v.name}!`,'good');if(!isH(v)&&Math.random()<.8)botSay(v,pick(['Makasih bro!','Mantap, makasih udah bantu gali!']),.8);}
 function nearestBotFor(q){let best=null,bd=1e9;for(const b of act()){if(isH(b)||b===q||b.trap||(b.task&&b.task.type==='rescue'))continue;const d=dist(b,q);if(d<bd){bd=d;best=b;}}return best;}
 function rescueNeed(b){for(const q of G.players){if(q.trap&&q.helpReq&&q!==b&&G.t-q.helpT>2.5&&(!rescuerOf(q))&&nearestBotFor(q)===b)return q;}return null;}
-function startRescueNearest(){const me=G.me;if(!me.alive||me.bd||me.trap||me.task||G.state!=='play')return;
+function startRescueNearest(){const me=G.me;if(!me.alive||me.trap||me.task||G.state!=='play')return;
   const q=G.players.filter(o=>o!==me&&o.trap&&o.helpReq&&dist(o,me)<130&&!rescuerOf(o)).sort((a,b)=>dist(a,me)-dist(b,me))[0];
   if(q){startTask(me,'rescue',q);G.actKey='#';}}
-function parkAt(v){const n=G.players.filter(q=>q.bd&&q!==v).length;const pk=PARK[n%PARK.length];v.x=WS.x+pk[0];v.y=WS.y+pk[1];v.ang=-Math.PI/2;v.tx=v.x;v.ty=v.y;v.ta=v.ang;}
-const PARK=[[-70,100],[-25,100],[20,100],[65,100],[110,100]];
+function parkAt(v){const n=G.players.filter(q=>q.bd&&q!==v).length;const pk=loc(WS,SHA,10,PARK[n%PARK.length]);v.x=pk.x;v.y=pk.y;v.ang=SHA;v.tx=v.x;v.ty=v.y;v.ta=v.ang;}
+const PARK=[-85,85,-45,45];
 function applySP1(v){if(!v||v.bd)return;
   if(v.task){const T=v.task;if(T.type==='fillUnit'&&T.L>30&&!v.remote&&!(NET.guest&&v.human)){v.fills++;v.litres+=T.L;}v.task=null;if(v.human)hideDial();}
   v.out=false;v.goal=null;releaseClaim(v);v.bd=true;v.sp++;
   for(const id in G.tickets)if(G.tickets[id].who===v.id){delete G.tickets[id];hideRadioFor(v);}
   parkAt(v);
-  if(v.human)setTimeout(enterDispatch,50);}
+  if(v.human)setTimeout(()=>toast('🟥 Kamu kena SP1: tetap bisa jalan dan kirim Info Teman, tapi tidak bisa mengisi.','bad'),400);}
 /* ---------- bots ---------- */
 function freeAt(x,y){return OBST.every(o=>Math.hypot(x-o.x,y-o.y)>=o.r+30)&&x>30&&y>30&&x<W-30&&y<H-30;}
 function stopPt(b,o,r){const fixed=r!=null;r=r??o.sr??48;const a0=Math.atan2(b.y-o.y,b.x-o.x);if(!fixed)for(const k of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2.1,-2.1,2.6,-2.6,3.14]){const x=o.x+Math.cos(a0+k)*r,y=o.y+Math.sin(a0+k)*r;if(freeAt(x,y))return{x,y};}return{x:o.x+Math.cos(a0)*r,y:o.y+Math.sin(a0)*r};}
 const reachR=u=>Math.max(CFG.interactR,u.sr+8);
-const bay=p=>({x:G.fs.x+30+(p.id%3)*65,y:G.fs.y+78+Math.floor(p.id/3)*65});
+const bay=p=>loc(FSP,FSA,40+(p.id%3)*60,80+Math.floor(p.id/3)*62);
 function goalValid(b){const g=b.goal,fs=G.fs;if(!g)return false;
   switch(g.type){
     case'fillUnit':return!fillerOf(g.ref)&&(g.ref.claim==null||g.ref.claim===b.id)&&!lockOf(g.ref)&&g.ref.fuel<g.ref.cap*.95&&b.ft>50;
@@ -890,7 +969,8 @@ function goalValid(b){const g=b.goal,fs=G.fs;if(!g)return false;
 function chooseGoal(b){
   releaseClaim(b);b.goal=null;b.lastGd=null;b.detour=null;const fs=G.fs;
   if(b.trap)return;
-  if(b.slack&&G.phase===1&&Math.random()<.65){b.goal={type:'wander',x:rnd(550,1350),y:rnd(500,2100),until:G.t+rnd(5,9)};return;}
+  if(b.bd){b.goal={type:'wander',x:b.x+rnd(-200,200),y:b.y+rnd(-200,200),until:G.t+rnd(4,8)};return;}
+  if(b.slack&&G.phase===1&&Math.random()<.65){b.goal={type:'wander',x:rnd(W*.3,W*.75),y:rnd(H*.2,H*.8),until:G.t+rnd(5,9)};return;}
   const myT=Object.values(G.tickets).find(k=>k.who===b.id);
   if(myT){const u=myT.u;
     if(b.ft<Math.min(u.cap-u.fuel,900)*.6&&fs.stock>0){b.goal=Object.assign({type:'fillFT'},bay(b));return;}
@@ -917,7 +997,7 @@ function botUpdate(b,dt){
   const g=b.goal;if(!g)return;
   let tg2=g;if(b.detour){if(G.t>=b.detour.until)b.detour=null;else tg2=b.detour;}
   const dx=tg2.x-b.x,dy=tg2.y-b.y,d=Math.hypot(dx,dy);
-  if(d>6){const s=Math.min(d,CFG.botSpeed*dt);b.x+=dx/d*s;b.y+=dy/d*s;
+  if(d>6){const s=Math.min(d,CFG.botSpeed*DF().bot*dt);b.x+=dx/d*s;b.y+=dy/d*s;
     const h=collide(b);if(h&&((g.ref&&g.ref.cap&&dist(b,g.ref)<reachR(g.ref))||(g.type==='fillFT'&&dist(b,G.fs)<150)||(g.type==='rescue'&&dist(b,g.ref)<90))){arrive(b);return;}if(h){let tx=-h.ny,ty=h.nx;if(tx*dx+ty*dy<0){tx=-tx;ty=-ty;}b.x+=tx*CFG.botSpeed*dt*.9;b.y+=ty*CFG.botSpeed*dt*.9;collide(b);}
     const mx=b.x-(b.px??b.x),my=b.y-(b.py??b.y);if(Math.hypot(mx,my)>.3)turnTo(b,Math.atan2(my,mx),dt);b.px=b.x;b.py=b.y;
     b.wd=(b.wd||0)-dt;if(b.wd<=0){b.wd=1.2;const gd=Math.hypot(g.x-b.x,g.y-b.y);
@@ -928,7 +1008,7 @@ function botUpdate(b,dt){
 }
 /* ---------- input ---------- */
 const keys={};
-addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=true;if(!G||G.state!=='play')return;if(k==='t'){e.preventDefault();$('#chatBtn').click();return;}
+addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();if(G&&G.mapOpen){if(k==='m'||k==='escape')closeMap();return;}keys[k]=true;if(!G||G.state!=='play')return;if(k==='m'){openMap();return;}if(k==='h'){sfx('horn');return;}if(k==='t'){e.preventDefault();$('#chatBtn').click();return;}
   if((k===' '||k==='e')&&dialTap()){e.preventDefault();return;}
   if(k==='e'||k===' ')doAct(0);if(k==='r')doAct(1);if(k==='f')doAct(2);if(k==='b')startRescueNearest();});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
@@ -954,22 +1034,25 @@ cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=clamp(cam.dist*(1+e.
 $('#cBack').addEventListener('click',()=>{if(G)cam.yaw=G.me.ang+Math.PI;cam.pitch=.55;});
 $('#cIn').addEventListener('click',()=>{cam.dist=clamp(cam.dist*.8,110,560);});
 $('#cOut').addEventListener('click',()=>{cam.dist=clamp(cam.dist*1.25,110,560);});
-function inputVec(){let x=joy.x,y=joy.y;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}return{x,y,l:Math.min(1,l)};}
-function limitAt(x,y){return Math.max(10,baseLimit(x,y)-TH.slow);}
+function inputVec(){if(G&&G.mapOpen)return{x:0,y:0,l:0};let x=joy.x,y=joy.y;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}return{x,y,l:Math.min(1,l)};}
+function limitAt(x,y){return Math.max(10,baseLimit(x,y)-TH.slow-(G&&G.wx?10:0));}
 function baseLimit(x,y){if(Math.hypot(x-FSP.x,y-FSP.y)<240||inEll(ROMP,x,y)<1||inEll(HRMP,x,y)<1)return 20;for(const p of PITS)if(ellD(p,x,y)<1)return 30;return 40;}
 const spillMat=new THREE.MeshPhongMaterial({color:'#2c2310',shininess:110,transparent:true,opacity:.9});
-function spillFuel(p){G.viol++;p.ft=Math.max(0,p.ft-40);toast('💦 Tumpahan solar! Lepas selang dulu sebelum jalan.','bad');const m=new THREE.Mesh(new THREE.CircleGeometry(1,16),spillMat);m.rotation.x=-Math.PI/2;m.scale.set(10,7,1);m.position.set(p.x+rnd(-8,8),terrainH(p.x,p.y)+.9,p.y+rnd(-8,8));dyn.add(m);}
+function spillFuel(p){p.ft=Math.max(0,p.ft-40);k3(p,'spill','💦 Tumpahan solar! Lepas selang dulu sebelum jalan');const m=new THREE.Mesh(new THREE.CircleGeometry(1,16),spillMat);m.rotation.x=-Math.PI/2;m.scale.set(10,7,1);m.position.set(p.x+rnd(-8,8),terrainH(p.x,p.y)+.9,p.y+rnd(-8,8));dyn.add(m);}
+/* K3: pelanggaran dicatat diam-diam; peringatan teks hanya sekali per jenis, sisanya cukup bunyi + chip kecepatan merah */
+function k3(p,type,msg){p.k3=p.k3||{spd:0,gap:0,bump:0,spill:0};p.k3[type]++;G.viol++;p.k3w=p.k3w||{};if(!p.k3w[type]){p.k3w[type]=1;toast(msg+' · dicatat di nilai K3','bad');}else{const c=$('#spdchip');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');}if(typeof sfx==='function')sfx('warn');}
 function humanUpdate(p,dt){
   if(p.trap){p.kmh=0;return;}
+  if(G.wx&&p.kmh>p.lim){p.ang+=(Math.random()-.5)*dt*2.2*(p.kmh-p.lim)/10;}
   const v=inputVec();
   if(p.task){p.kmh=0;if(v.l>.3){const T=p.task;if((T.type==='fillUnit'||T.type==='fillFT')&&T.t>.4)spillFuel(p);endTask(p);}else return;}
   p.lim=limitAt(p.x,p.y);
   if(v.l>.1){const fx=-Math.cos(cam.yaw),fz=-Math.sin(cam.yaw);const rx=-fz,rz=fx;const mx=fx*(-v.y)+rx*v.x,mz=fz*(-v.y)+rz*v.x;
     p.x=clamp(p.x+mx*CFG.speed*dt,30,W-30);p.y=clamp(p.y+mz*CFG.speed*dt,30,H-30);turnTo(p,Math.atan2(mz,mx),dt);
-    const h=collide(p);if(h&&G.t>(p.bumpT||0)){p.bumpT=G.t+3;G.viol++;toast(`⚠️ Awas, menabrak ${h.o.n}!`,'bad');}
+    const h=collide(p);if(h&&G.t>(p.bumpT||0)){p.bumpT=G.t+3;k3(p,'bump',`⚠️ Awas, menabrak ${h.o.n}!`);}
     p.kmh=Math.round(v.l*50);
-    if(p.kmh>p.lim+3){p.overT=(p.overT||0)+dt;if(p.overT>1&&G.t>(p.spdT||0)){p.spdT=G.t+8;G.viol++;toast(`🚨 Kecepatan ${p.kmh} km/j! Batas di sini ${p.lim} km/j.`,'bad');}}else p.overT=0;
-    if(p.kmh>15){const c=Math.cos(p.ang),s=Math.sin(p.ang);for(const q of alive()){if(q===p||q.bd)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<65&&(dx*c+dy*s)/d>.6&&G.t>(p.gapT||0)){p.gapT=G.t+10;G.viol++;toast(`↔️ Jaga jarak aman dengan ${q.code} (${q.name})!`,'bad');}}}
+    if(p.kmh>p.lim+3){p.overT=(p.overT||0)+dt;if(p.overT>1&&G.t>(p.spdT||0)){p.spdT=G.t+8;k3(p,'spd',`🚨 Ngebut ${p.kmh} km/j, batas ${p.lim} km/j`);}}else p.overT=0;
+    if(p.kmh>15){const c=Math.cos(p.ang),s=Math.sin(p.ang);for(const q of alive()){if(q===p)continue;const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d<65&&(dx*c+dy*s)/d>.6&&G.t>(p.gapT||0)){p.gapT=G.t+10;k3(p,'gap',`↔️ Terlalu dekat dengan ${q.code}`);}}}
   }else p.kmh=0;
 }
 
@@ -977,7 +1060,12 @@ function humanUpdate(p,dt){
 let curActs=[];
 function nearestUnit(p){let best=null,bd=1e9;for(const u of G.units){const d=dist(p,u);if(d<bd){bd=d;best=u;}}return best;}
 function humanActs(){
-  const p=G.me,A=[];if(!p.alive||p.bd||p.task)return A;const fs=G.fs;
+  const p=G.me,A=[];if(!p.alive||p.task)return A;const fs=G.fs;
+  if(p.bd){const u=infoUnitNear(p);const left=Math.ceil((p.infoT||0)-G.t);
+    if(left>0)A.push({k:'info',label:`📡 Info Teman (${left} dtk)`,disabled:true});
+    else if(u)A.push({k:'info',ref:u,label:`📡 Info Teman · ${u.name}`});
+    else A.push({k:'info',label:'📡 Dekati unit yang butuh solar',disabled:true});
+    return A;}
   if(p.trap){A.push(p.helpReq?{k:'wait',label:'⏳ Menunggu bantuan…',disabled:true}:{k:'help',label:'🆘 Minta Bantuan'});return A;}
   if(dist(p,fs)<CFG.fsR&&p.ft<CFG.ftCap-20&&fs.stock>0)A.push({k:'fillFT',label:'⛽ Isi FT'});
   const u=nearestUnit(p);
@@ -994,18 +1082,175 @@ function renderActs(){
   A.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a.label;if(a.disabled)b.disabled=true;
     b.addEventListener('pointerdown',e=>{e.stopPropagation();doAct(i);});box.appendChild(b);});
 }
-function doAct(i){const a=curActs[i];const p=G.me;if(!a||a.disabled||!p.alive||p.bd)return;
+function doAct(i){const a=curActs[i];const p=G.me;if(!a||a.disabled||!p.alive)return;
+  if(a.k==='info'){if(p.bd&&a.ref)openInfo(a.ref);return;}
+  if(p.bd)return;
   if(a.k==='help'){if(p.trap&&!p.helpReq){if(NET.guest){sendEv({t:'help'});p.helpReq=true;toast('🆘 Permintaan bantuan dikirim ke teman.','good');}else requestHelp(p);}G.actKey='#';return;}
   if(p.task||p.trap)return;startTask(p,a.k,a.ref);G.actKey='#';}
 $('#hbBtn').addEventListener('click',startRescueNearest);
 function hideHelp(){$('#helpBox').classList.remove('on');}
 function updHelp(){const box=$('#helpBox'),me=G.me;
-  const list=(me.alive&&!me.bd&&!me.trap&&G.state==='play')?G.players.filter(q=>q!==me&&q.trap&&q.helpReq):[];
+  const list=(me.alive&&!me.trap&&G.state==='play')?G.players.filter(q=>q!==me&&q.trap&&q.helpReq):[];
   if(!list.length){box.classList.remove('on');return;}
   const q=list.sort((a,b)=>dist(a,me)-dist(b,me))[0];const d=Math.round(dist(q,me));const near=d<130&&!me.task&&!rescuerOf(q);
   $('#hbT').textContent=`🆘 ${q.code} · ${q.name} terjebak longsor`;$('#hbS').textContent=`${areaName(q)} · ${Math.round(d/10)} m`+(rescuerOf(q)?' · sedang ditolong':near?'':' · dekati dulu');
   $('#hbBtn').disabled=!near;box.classList.add('on');}
 /* ---------- P5M ---------- */
+/* ===== kata-kata GL (dari BAGIAN 3, isi tidak diubah) ===== */
+// Kata-kata GL Fuel Rush
+// Bagian 1: P5M pertama, 50 kalimat berbeda
+const GL_LINES_1 = [
+  "Saya menemukan ada unit-unit belum terisi selama pengisian pertama, ada FT sepertinya tidak mau bekerja team. Siapa yang harus saya berikan SP1?",
+  "Unit kosong masih ada, tapi FT kita sudah pada sibuk sendiri-sendiri. Siapa yang harus standby di shelter?",
+  "Saya hitung lagi, pengisian pertama belum beres. Yang kerja paling tidak kelihatan siapa?",
+  "Ada unit yang dari tadi nunggu solar, tidak ada yang datang. Ini kelalaian siapa?",
+  "Dispatcher sudah teriak di radio, tapi masih ada request yang dicuekin. Siapa yang kena SP1?",
+  "Kita ini satu tim atau lima orang jalan sendiri-sendiri? Unit kosongnya masih banyak.",
+  "Saya tidak mau dengar alasan dulu. Unit belum terisi, siapa yang bertanggung jawab?",
+  "Ada FT yang rutenya tidak jelas dari tadi. Kalian lihat juga kan? Siapa orangnya?",
+  "Pengisian pertama saja sudah keteteran. Siapa yang paling lambat bergerak?",
+  "Unit mati tidak bisa isi solar sendiri. Ada FT yang kurang peduli, siapa?",
+  "Saya pantau map dari tadi. Ada satu FT yang geraknya mencurigakan. Siapa?",
+  "Yang lain sudah bolak-balik, ada yang masih santai. Kalian tahu siapa maksud saya?",
+  "Request pertama saja belum semua selesai. Jangan bilang ini kerja tim.",
+  "Ada cluster yang terabaikan. FT mana yang seharusnya masuk ke sana?",
+  "Saya tidak butuh yang paling rajin. Saya butuh nama yang paling malas shift ini.",
+  "Unit kosongnya tidak berkurang banyak. Siapa yang harus saya tegur keras?",
+  "Kalau semua FT kerja benar, harusnya tidak ada unit yang tertinggal. Jadi siapa masalahnya?",
+  "Ada yang Copy request tapi tidak datang-datang. Itu siapa?",
+  "Saya lihat ada FT berhenti terlalu lama. Lagi nunggu apa dia?",
+  "Solar di FT masih penuh, unit di lapangan kosong. Masuk akal tidak itu?",
+  "Jangan saling tunjuk dulu. Voting saja, siapa yang paling tidak membantu?",
+  "P5M ini bukan buat cari kambing hitam, tapi memang ada yang tidak kerja. Siapa?",
+  "Ada unit yang belum pernah hidup dari awal shift. FT mana yang melewatkannya?",
+  "Saya sudah kasih waktu tiga menit. Hasilnya masih begini. Siapa yang kena SP1?",
+  "Yang merasa sudah kerja keras silakan diam. Yang tidak, teman-temannya pasti tahu.",
+  "Ada FT yang lebih sering kosong daripada mengisi. Siapa dia?",
+  "Kita kekurangan solar atau kekurangan niat kerja? Saya rasa yang kedua. Siapa?",
+  "Unit di ujung sana masih gelap. Tidak ada FT yang mau ke sana, ya?",
+  "Saya tidak mau shift ini gagal gara-gara satu orang. Sebutkan namanya.",
+  "Ada yang kerjanya cuma mengikuti FT lain. Siapa yang cuma numpang lewat?",
+  "Kalau unit bisa bicara, dia sudah protes dari tadi. FT mana yang mengabaikannya?",
+  "Pengisian pertama ini tes kekompakan, dan ada yang gagal. Siapa?",
+  "Saya lihat ritme kerja kita timpang. Ada yang ngebut, ada yang hilang. Siapa yang hilang?",
+  "Jangan tunggu saya yang menentukan. Kalian yang di lapangan, siapa yang tidak beres?",
+  "Ada FT yang tidak pernah sampai ke unit tujuan. Muter di mana dia?",
+  "Unit kosong masih teriak minta solar. Yang paling cuek siapa?",
+  "Saya catat semua pergerakan kalian. Ada satu nama yang paling sedikit kontribusinya.",
+  "Kerja tim itu saling menutup kekurangan, bukan saling menunggu. Siapa yang menunggu terus?",
+  "Ada request yang sudah lama sekali tidak diambil. Kalian semua lihat, kan?",
+  "Kalau begini terus, fase berikutnya lebih berat. Kita kurangi satu FT yang tidak efektif. Siapa?",
+  "Saya tidak marah, saya cuma kecewa. Unit belum terisi, siapa yang harus bertanggung jawab?",
+  "Ada FT yang datang ke area tapi tidak mengisi apa-apa. Buat apa dia ke sana?",
+  "Tiga menit pertama sudah lewat. Yang paling tidak siap kerja siapa?",
+  "Saya butuh keputusan cepat. Satu nama untuk SP1, siapa?",
+  "Jangan voting karena kasihan. Voting berdasarkan kerja di lapangan. Siapa yang terburuk?",
+  "Ada unit yang terlewat berkali-kali. FT mana yang selalu menghindar?",
+  "Kalau semua mengaku sudah kerja, kenapa unit kosongnya masih ada? Siapa yang bohong?",
+  "Saya dengar radio sepi dari satu FT. Dia kerja atau tidur? Siapa?",
+  "Pengisian pertama belum rapi. Kita benahi dengan memberi SP1 ke siapa?",
+  "Terakhir, sebelum lanjut shift, kita selesaikan dulu urusan ini. Siapa yang kena SP1?"
+];
+
+// Bagian 2: P5M kedua, 50 kalimat berbeda
+const GL_LINES_2 = [
+  "Sepertinya ada kendala masalah lagi, SLA kita masih di bawah target, ada FT yang tidak melakukan pengisian dengan benar. Siapa yang harus saya SP?",
+  "SLA belum naik, padahal unit sudah mulai hidup. Ada FT yang kerjanya tidak efektif. Siapa?",
+  "Kita sudah masuk fase kedua, tapi target masih jauh. Siapa yang menghambat tim?",
+  "Pengisian kedua ini lebih kacau dari yang pertama. Siapa yang harus bertanggung jawab?",
+  "Unit hidup mulai kehabisan solar lagi karena pengisian kita lambat. FT mana yang paling lambat?",
+  "Dispatcher sudah bagi request, tapi pelaksanaannya tidak rapi. Siapa masalahnya?",
+  "Saya lihat ada FT yang selalu terlambat sampai unit. Kalian juga lihat, kan?",
+  "Target shift ini tidak akan tercapai kalau satu orang terus begini. Siapa orangnya?",
+  "Ada FT yang mengisi asal-asalan, unit belum penuh sudah ditinggal. Siapa?",
+  "SLA rendah itu bukan angka saja, itu bukti kerja kita buruk. Siapa yang paling buruk?",
+  "Kita sudah kehilangan satu FT di P5M pertama, tapi masih ada yang tidak belajar. Siapa?",
+  "Request menumpuk lagi. Ada FT yang tidak merespons radio. Siapa dia?",
+  "Saya tidak mau dengar kata macet terus. FT mana yang rutenya paling tidak masuk akal?",
+  "Unit prioritas malah diabaikan, unit lain yang diisi. Siapa yang salah ambil keputusan?",
+  "Kerja kita tidak sinkron. Ada FT yang selalu datang saat unit sudah diisi orang lain.",
+  "Fase kedua ini menentukan hasil shift. Siapa yang tidak layak lanjut?",
+  "Ada yang solarnya habis di jalan terus. Perencanaan siapa yang buruk?",
+  "Saya pantau SLA dari tadi, naiknya pelan sekali. FT mana yang kontribusinya paling kecil?",
+  "Jangan cuma cepat di jalan, pengisiannya juga harus benar. Siapa yang asal cepat?",
+  "Ada FT yang bolak-balik FS tapi unit tidak bertambah yang hidup. Dia ngapain saja?",
+  "Kita butuh FT yang bisa diandalkan di fase terakhir. Siapa yang harus disingkirkan sekarang?",
+  "Kalau voting ini salah, shift kita bisa gagal. Pilih yang memang tidak bekerja. Siapa?",
+  "Ada nama yang dari tadi disebut di radio karena belum datang. Siapa itu?",
+  "Pengisian tidak benar itu bahaya buat target kita. FT mana yang paling sering salah?",
+  "Saya sudah cukup sabar. SLA masih di bawah target, siapa yang kena SP1?",
+  "Unit hidup jangan sampai mati lagi. Ada FT yang tidak menjaga area tugasnya. Siapa?",
+  "Kita kerja empat orang sekarang, harusnya lebih fokus. Kenapa masih ada yang hilang?",
+  "Ada FT yang lebih banyak diam daripada bergerak. Kalian tahu siapa?",
+  "Target kita bukan sekadar selesai, tapi SLA tercapai. Siapa yang menjauhkan kita dari target?",
+  "Saya lihat ada FT yang menghindari unit jauh. Padahal itu tugasnya. Siapa?",
+  "Kalau semua FT seperti dia, shift ini sudah gagal dari tadi. Siapa dia?",
+  "Dispatcher memberi request yang jelas. Yang tidak menjalankannya siapa?",
+  "Ada pengisian yang tidak tuntas dan harus diulang. Kerja siapa itu?",
+  "Fase terakhir akan ada longsor dan rescue. Kita tidak bisa bawa FT yang lemah. Siapa?",
+  "Saya butuh tim yang solid buat penutup shift. Satu nama harus standby. Siapa?",
+  "SLA kita bisa diselamatkan, tapi tidak dengan orang yang sama. Siapa yang keluar?",
+  "Ada FT yang kontribusinya tidak sebanding dengan solar yang dia bawa. Siapa?",
+  "Jangan lindungi teman yang tidak kerja. Voting jujur, siapa yang terburuk?",
+  "Saya catat request yang gagal selesai. Nama siapa yang paling sering muncul?",
+  "Unit sudah hidup, tapi pengisian ulang kita terlambat terus. FT mana yang cuek?",
+  "Kita tidak kekurangan FT, kita kekurangan tanggung jawab. Siapa yang paling tidak bertanggung jawab?",
+  "Ada yang kerjanya bagus di awal, lalu hilang di fase kedua. Siapa?",
+  "Kalau GL harus turun tangan terus, buat apa ada tim? Siapa yang harus ditegur?",
+  "Saya tidak mau P5M ini cuma formalitas. Ada yang memang harus kena SP1. Siapa?",
+  "Lihat angka SLA itu. Malu tidak kalian? Siapa penyebab terbesarnya?",
+  "Fase terakhir lebih berat, saya tidak mau ambil risiko. FT mana yang harus standby?",
+  "Ada satu FT yang selalu jadi alasan keterlambatan. Sebutkan namanya.",
+  "Pengisian benar itu soal disiplin. Siapa yang paling tidak disiplin?",
+  "Kita tutup fase kedua dengan keputusan tegas. Siapa yang kena SP1?",
+  "Terakhir sebelum fase penentuan, kita pilih satu nama. Siapa yang tidak lanjut?"
+];
+
+// Ambil satu kalimat acak. Fungsi ini hanya untuk kebutuhan satu pemain.
+// Jangan panggil fungsi ini terpisah untuk tiap pemain dalam P5M yang sama,
+// karena dua pemain bisa mendapat kalimat yang sama.
+function randomGLLine(part) {
+  const lines = part === 2 ? GL_LINES_2 : GL_LINES_1;
+  return lines[Math.floor(Math.random() * lines.length)];
+}
+
+function getGLLine(part, index) {
+  const lines = part === 2 ? GL_LINES_2 : GL_LINES_1;
+  return lines[index];
+}
+
+// Bagi kalimat GL ke semua pemain tanpa pengulangan dalam satu P5M.
+// Hasilnya berupa index, contoh: { pemainA: 12, pemainB: 37 }.
+// Simpan hasil ini satu kali di state room. Client hanya membaca index
+// miliknya, jadi reconnect tidak mengacak ulang kalimatnya.
+function assignGLLineIndexes(part, playerIds) {
+  const lines = part === 2 ? GL_LINES_2 : GL_LINES_1;
+  const ids = [...new Set(playerIds)];
+
+  if (ids.length > lines.length) {
+    throw new Error("Jumlah pemain melebihi jumlah kata-kata GL.");
+  }
+
+  const indexes = lines.map((_, index) => index);
+
+  // Fisher-Yates shuffle: acak urutan index satu kali.
+  for (let i = indexes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+  }
+
+  return Object.fromEntries(ids.map((playerId, i) => [playerId, indexes[i]]));
+}
+
+// Buat pembagian untuk P5M pertama dan kedua sekaligus.
+// Panggil satu kali saat permainan baru dimulai, bukan saat P5M dibuka
+// dan bukan saat pemain reconnect.
+function createGLAssignments(playerIds) {
+  return {
+    p5m1: assignGLLineIndexes(1, playerIds),
+    p5m2: assignGLLineIndexes(2, playerIds)
+  };
+}
 let vote=null;
 const GLTXT={1:'Saya menemukan ada unit-unit belum terisi selama pengisian pertama, ada FT sepertinya tidak mau bekerja team. Siapa yang harus saya berikan SP1?',2:'Sepertinya ada kendala masalah lagi, SLA kita masih di bawah target, ada FT yang tidak melakukan pengisian dengan benar. Siapa yang harus saya SP?'};
 const GL_SVG='<svg viewBox="0 0 120 120" class="glav" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#1c2638"/><path d="M16 120c2-27 21-37 44-37s42 10 44 37z" fill="#e3b12f"/><path d="M60 84l-14 8 14 20 14-20z" fill="#f4f4f4"/><rect x="50" y="68" width="20" height="18" rx="6" fill="#c98f6a"/><ellipse cx="60" cy="52" rx="24" ry="27" fill="#d9a07a"/><path d="M32 47c0-25 13-35 28-35s28 10 28 35z" fill="#f2f2f2"/><rect x="25" y="42" width="70" height="8" rx="4" fill="#d8d8d2"/><rect x="56" y="14" width="8" height="28" rx="3" fill="#d8d8d2"/><circle cx="50" cy="57" r="3" fill="#222"/><circle cx="70" cy="57" r="3" fill="#222"/><path d="M47 64q13-6 26 0" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 70q10 7 20 0" stroke="#7a3f2a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="42" y="96" width="36" height="14" rx="4" fill="#1b1406"/><text x="60" y="107" font-size="11" font-weight="800" text-anchor="middle" fill="#f2b233" font-family="Saira,system-ui,sans-serif">GL</text></svg>';
@@ -1013,6 +1258,7 @@ const wordsHTML=t=>t.split(' ').map((w,i)=>`<span class="wd" style="animation-de
 function typeInto(el,text,speed){clearInterval(G.glT);let i=0;el.textContent='';G.glT=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i>=text.length)clearInterval(G.glT);},speed||22);}
 function startP5M(kind){
   if(G.state!=='play')return;G.state='p5m';
+  if(!G.gl){G.gl=createGLAssignments(G.players.map(p=>p.id));if(NET.host)RR('glAssignments').set(G.gl);}
   for(const p of G.players)if(p.task)endTask(p);
   hideDial();hideRadio();hideHelp();
   const d={id:String(Date.now())+Math.floor(Math.random()*1000),kind,left:CFG.p5mTime,opts:act().map(p=>p.id)};
@@ -1022,16 +1268,17 @@ function startP5M(kind){
   vote.timer=setInterval(()=>{vote.left--;const t=$('#vtimer');if(t)t.textContent=Math.max(0,vote.left);if(vote.left<=0||(NET.on&&allVoted()))finishVote();},1000);
 }
 function allVoted(){return G.players.filter(isH).every(p=>p.human?vote.mine!=null:vote.remote[p.id]!=null);}
-function renderP5M(d){
+function glLineFor(kind,pid){const a=G.gl&&G.gl['p5m'+kind];const i=a?a[pid]:null;const t=i!=null?getGLLine(kind===2?2:1,+i):null;return t||GLTXT[kind]||'';}
+function renderP5M(d){sfx('p5m');
   const me=G.me;
   $('#p5mCard').innerHTML=`<div class="p5"><div class="glRow"><div class="glWrap">${GL_SVG}</div><div class="bal"><span id="balT"></span></div></div><div class="vhead"><span>Pilih satu FT</span><span id="vtimer">${d.left}</span></div><div class="vgrid" id="votes"></div><div id="vres"></div></div>`;
   $('#ovP5M').style.display='flex';$('#ovP5M .card').scrollTop=0;
-  typeInto($('#balT'),GLTXT[d.kind]||'',22);
+  typeInto($('#balT'),glLineFor(d.kind,me.id),22);
   const vb=$('#votes');
   (d.opts||[]).filter(id=>id!==me.id).forEach(id=>{const q=P(id);if(!q)return;const b=document.createElement('button');b.className='vcard';
-    const av=document.createElement('span');av.className='av';av.style.background=q.color;av.textContent=(q.name||'?').charAt(0).toUpperCase();
+    b.style.borderLeftColor=q.color;
     const tx=document.createElement('span');const nb=document.createElement('b');nb.textContent=q.name;const sm=document.createElement('small');sm.textContent=q.code;tx.append(nb,sm);
-    b.append(av,tx);b.addEventListener('click',()=>castVote(id,b));vb.appendChild(b);});
+    b.append(tx);b.addEventListener('click',()=>castVote(id,b));vb.appendChild(b);});
 }
 function castVote(id,btn){if(!vote||vote.done||vote.cast)return;[...$('#votes').children].forEach(c=>c.classList.remove('sel'));btn.classList.add('sel');
   if(NET.guest){vote.cast=true;sendEv({t:'vote',v:id});}else{vote.mine=id;if(!NET.on)setTimeout(finishVote,1200);}}
@@ -1054,8 +1301,9 @@ function finishVote(){
 function renderVoteRes(r){
   clearInterval(G.glT);const bal=$('#p5mCard .bal');if(!bal)return;
   const q=r.out>=0?P(r.out):null;
-  const txt=q?`${q.name} ${q.code}, kamu saya berikan SP1. Silakan standby di shelter, FT lain lanjut mengisi.`:'Tidak ada suara masuk, jadi tidak ada SP1. Semua lanjut mengisi, tetap kompak ya!';
+  const txt=q?`${q.name} ${q.code}, kamu saya berikan SP1. Mulai sekarang kamu tidak boleh mengisi, bantu tim lewat Info Teman. FT lain lanjut mengisi.`:'Tidak ada suara masuk, jadi tidak ada SP1. Semua lanjut mengisi, tetap kompak ya!';
   bal.innerHTML=`<span>${wordsHTML(txt)}</span>`;
+  {const vt=$('#vtimer');if(vt)vt.textContent='';}
   const vr=$('#vres');if(!vr)return;
   vr.innerHTML=(q?`<div class="sp1" style="--c:${q.color}"><b>SP1</b><span>${esc(q.name)} · ${esc(q.code)}</span></div>`:'')+(NET.on?'<p class="muted" style="text-align:center">Lanjut otomatis…</p>':'<button class="big" id="btnResume">Lanjut kerja</button>');
   [...$('#votes').children].forEach(c=>c.disabled=true);
@@ -1072,7 +1320,38 @@ function updDisp(){if(G.overview){$('#dName').textContent='Seluruh site';return;
 function cycleFollow(d){const a=act().filter(p=>p!==G.me);if(!a.length)return;G.overview=false;let i=a.findIndex(p=>p.id===G.follow);i=(i+d+a.length)%a.length;G.follow=a[i].id;updDisp();}
 $('#dPrev').addEventListener('click',()=>cycleFollow(-1));$('#dNext').addEventListener('click',()=>cycleFollow(1));
 $('#dMap').addEventListener('click',()=>{G.overview=!G.overview;updDisp();});
-function camTarget(){const me=G.me;if(me.alive&&!me.bd)return me;if(G.overview)return{x:W/2,y:H/2,ang:0};let f=G.follow!=null?P(G.follow):null;if(!f||!f.alive||f.bd){const a=act().filter(p=>p!==G.me);f=a[0]||me;G.follow=f.id;updDisp();}return f;}
+function camTarget(){const me=G.me;if(me.alive)return me;if(G.overview)return{x:W/2,y:H/2,ang:0};let f=G.follow!=null?P(G.follow):null;if(!f||!f.alive||f.bd){const a=act().filter(p=>p!==G.me);f=a[0]||me;G.follow=f.id;updDisp();}return f;}
+/* ---------- Info Teman (FT kena SP1 jadi pengintai) ---------- */
+const INFO_CD=20;
+const needInfo=u=>!lockOf(u)&&(!u.on?u.fuel<u.cap*CFG.litAt:u.fuel<u.cap*.5);
+function infoUnitNear(p){let b=null,bd=260;for(const u of G.units){if(!needInfo(u))continue;const d=dist(p,u);if(d<bd){bd=d;b=u;}}return b;}
+const pctOf=u=>Math.round(u.fuel/u.cap*100);
+const infoTitle=u=>`${u.name} posisi di ${areaName(u)} minta isi segera.`;
+const infoSub=(u,f)=>`Solar ${pctOf(u)}%${u.on?'':' (mati)'} · info dari ${f?f.name+' ('+f.code+')':'teman'}`;
+function openInfo(u){const ov=$('#ovInfo');const me=G.me;const list=act().filter(q=>q!==me);
+  $('#infoCard').innerHTML=`<h2>📡 Info Teman</h2><p class="muted">${esc(infoTitle(u))} Solar ${pctOf(u)}%. Kirim ke siapa?</p><div class="vgrid" id="infoList"></div><button class="ghost setMute" id="infoX">Batal</button>`;
+  const box=$('#infoList');
+  for(const q of list){const b=document.createElement('button');b.className='vcard';b.style.borderLeftColor=q.color;const tx=document.createElement('span');const nb=document.createElement('b');nb.textContent=q.name;const sm=document.createElement('small');sm.textContent=q.code+(q.trap?' · terjebak':'');tx.append(nb,sm);b.append(tx);if(q.trap)b.disabled=true;
+    b.addEventListener('click',()=>{ov.style.display='none';sendInfo(u,q);});box.appendChild(b);}
+  if(!list.length)box.innerHTML='<p class="muted">Tidak ada teman yang aktif mengisi.</p>';
+  $('#infoX').addEventListener('click',()=>{ov.style.display='none';});ov.style.display='flex';}
+function sendInfo(u,q){const me=G.me;if(G.t<(me.infoT||0))return;me.infoT=G.t+INFO_CD;G.actKey='#';
+  if(NET.guest){sendEv({t:'info',u:u.id,to:q.id});toast(`📡 Info ${u.name} dikirim ke ${q.name}`,'good');return;}
+  hostInfo(me,q,u);}
+function hostInfo(p,q,u){if(!p||!q||!u||!p.bd||q.bd||q.trap||!q.alive)return false;if(p.infoHT&&G.t<p.infoHT)return false;p.infoHT=G.t+INFO_CD-1;p.infoT=Math.max(p.infoT||0,G.t+INFO_CD);
+  for(const id in G.tickets){const k=G.tickets[id];if(k.who===q.id&&k.u!==u&&!(q.task&&q.task.ref===k.u)){delete G.tickets[id];}}
+  const old=G.tickets[u.id];if(old&&old.who!==q.id){const o=P(old.who);if(o)hideRadioFor(o);}
+  const k={u,who:q.id,t0:G.t,copied:!isH(q),info:p.id};G.tickets[u.id]=k;
+  addChat(p,`📡 ${infoTitle(u)} ${q.name}, tolong isi!`);
+  if(q.human)showRadio(k);else if(q.remote)feedTo(q,{k:'r',u:u.id,f:p.id});else{q.goal=null;botSay(q,pick([`Copy info ${p.name}, otw ${u.name}!`,'Copy, meluncur!']),rnd(.8,1.6));}
+  toastTo(p,`📡 Info ${u.name} terkirim ke ${q.name}`,'good');return true;}
+function sp1Bot(b,dt){
+  if(!b.goal||b.goal.type!=='wander'||G.t>=b.goal.until){const pool=G.units.filter(u=>needInfo(u));const u=pool.length&&Math.random()<.75?pick(pool):pick(G.units);const a=rnd(0,6.28);b.goal={type:'wander',x:clamp(u.x+Math.cos(a)*110,40,W-40),y:clamp(u.y+Math.sin(a)*110,40,H-40),until:G.t+rnd(14,22)};}
+  botUpdate(b,dt);
+  b.ithink=(b.ithink??rnd(4,8))-dt;if(b.ithink>0)return;b.ithink=rnd(3,5);
+  if(G.t<(b.infoT||0))return;const u=infoUnitNear(b);if(!u||G.tickets[u.id])return;
+  const c=act().filter(q=>!q.trap&&!(q.task&&q.task.type==='fillUnit'));if(!c.length)return;
+  const q=[...c].sort((x,y)=>dist(x,u)-dist(y,u))[0];hostInfo(b,q,u);}
 /* ---------- tickets (request dispatcher) ---------- */
 function pickTarget(p){
   const taken=new Set(Object.keys(G.tickets).map(Number));
@@ -1092,7 +1371,9 @@ function assignTicket(p){const u=pickTarget(p);if(!u)return;
   const k={u,who:p.id,t0:G.t,copied:!isH(p)};G.tickets[u.id]=k;
   if(isH(p))addChat(DISP,`${u.name} minta isi sekarang, ${p.name}!!`);
   if(p.human)showRadio(k);else if(p.remote)feedTo(p,{k:'r',u:u.id});else if(Math.random()<.5)botSay(p,pick([`Copy! Otw ${u.name}.`,'Copy, meluncur!',`Siap, ${u.name} gue ambil.`]),rnd(1,2));}
-function showRadio(k){const r=$('#radio');r.innerHTML='';const t=document.createElement('div');t.className='rt';const b1=document.createElement('b');b1.textContent=`📻 ${k.u.name} minta isi sekarang, ${G.me.name}!!`;const s1=document.createElement('span');const lk=lockOf(k.u);s1.textContent=`${areaName(k.u)} · ${CLUSTER(k.u.y)} · `+(lk?`🔒 ${lk}`:`sisa solar ${Math.round(k.u.fuel/k.u.cap*100)}%`);t.append(b1,s1);
+function showRadio(k){sfx('radio');const r=$('#radio');r.innerHTML='';const t=document.createElement('div');t.className='rt';const b1=document.createElement('b');const s1=document.createElement('span');const lk=lockOf(k.u);
+  if(k.info!=null){b1.textContent=`📡 ${infoTitle(k.u)}`;s1.textContent=infoSub(k.u,P(k.info));}
+  else{b1.textContent=`📻 ${k.u.name} minta isi sekarang, ${G.me.name}!!`;s1.textContent=`${areaName(k.u)} · ${CLUSTER(k.u.y)} · `+(lk?`🔒 ${lk}`:`sisa solar ${Math.round(k.u.fuel/k.u.cap*100)}%`);}t.append(b1,s1);
   const bt=document.createElement('button');bt.textContent='Copy!';bt.addEventListener('click',()=>{k.copied=true;if(NET.guest)sendEv({t:'copy',u:k.u.id});hideRadio();addChat(G.me,'Copy!');toast(`🎫 Tiket ${k.u.name} diterima.`,'good');});r.append(t,bt);r.classList.add('on');}
 function hideRadio(){const r=$('#radio');if(r)r.classList.remove('on');}
 function ticketTick(dt){G.tkT-=dt;if(G.tkT>0)return;G.tkT=1;
@@ -1104,7 +1385,7 @@ function ticketTick(dt){G.tkT-=dt;if(G.tkT>0)return;G.tkT=1;
   if(G.units.some(u=>!u.lit&&!G.tickets[u.id]&&!lockOf(u)))for(const id in G.tickets){const k=G.tickets[id];if(lockOf(k.u)&&!k.u.lit&&!fillerOf(k.u)){hideRadioFor(P(k.who));delete G.tickets[id];}}
   for(const p of act()){if(p.trap)continue;if(Object.values(G.tickets).some(k=>k.who===p.id))continue;assignTicket(p);}}
 function scoreFill(p,u){const k=G.tickets[u.id];const full=u.fuel>=u.cap*.9;
-  if(k&&full){const owner=P(k.who);
+  if(k&&full){const owner=P(k.who);if(k.info!=null&&P(k.info)){const inf=P(k.info);inf.points+=3;toastTo(inf,`📡 Info ${u.name} berhasil, +3 poin`,'good');}
     if(owner===p){const bonus=G.t-k.t0<45?5:0;p.points+=10+bonus;p.tkDone++;toastTo(p,`⭐ Tiket ${u.name} selesai! +${10+bonus} poin`,'good');}
     else{p.points+=3;owner.points-=5;owner.tkLost++;if(isH(owner)){toastTo(owner,`😤 Tiket ${u.name} diambil ${p.name}. Poin −5`,'bad');hideRadioFor(owner);}toastTo(p,`+3 poin (tiket milik ${owner.name})`,'good');}
     delete G.tickets[u.id];}
@@ -1113,22 +1394,31 @@ function scoreFill(p,u){const k=G.tickets[u.id];const full=u.fuel>=u.cap*.9;
 function stats(){const a=G.units;const c=tp=>{const l=a.filter(u=>u.tp===tp);return[l.filter(u=>u.lit).length,l.length];};
   const gs=c('GS'),tl=c('TL');const wk=a.filter(u=>u.tp!=='GS'&&u.tp!=='TL');const un=[wk.filter(u=>u.lit).length,wk.length];
   const lit=gs[0]+tl[0]+un[0],tot=a.length;return{c:[gs[0],gs[1],tl[0],tl[1],un[0],un[1]],lit,tot,pct:Math.round(lit/tot*100),dead:tot-lit};}
-function buildFinal(why){const s=stats();const sl=G.players.find(p=>p.slack);return{id:Date.now(),ok:s.dead===0&&!why,pct:s.pct,c:s.c,dead:s.dead,why:why||'',slack:sl?sl.id:-1,sps:G.players.filter(p=>p.sp>0).map(p=>p.id)};}
+function colCount(){const c={g:0,y:0,r:0,b:0};for(const u of G.units){const k=stCol(u);if(k==='#4ccf7f')c.g++;else if(k==='#f2b233')c.y++;else if(k==='#e0524f')c.r++;else c.b++;}return c;}
+function buildFinal(why){const s=stats();const cc=colCount();const n=G.units.length;const sc=Math.round((cc.g*100+cc.y*60+cc.r*30)/n);const sl=G.players.find(p=>p.slack);return{id:Date.now(),ok:s.dead===0&&!why&&sc>=40,cc,sc,pct:s.pct,c:s.c,dead:s.dead,why:why||'',slack:sl?sl.id:-1,sps:G.players.filter(p=>p.sp>0).map(p=>p.id)};}
 function finishShift(why){
   if(G.state!=='play')return;G.state='final';hideDial();hideRadio();hideHelp();
   for(const p of G.players)if(p.task)endTask(p);
   const f=buildFinal(why);
   if(NET.host){hostSnap();RR('end').set(f);RR('meta').update({status:'lobby'});}
   showFinal(f);}
-function showFinal(f){
+function showFinal(f){sfx('p5m');
   const sl=f.slack>=0?P(f.slack):null;const sps=(f.sps||[]).map(P).filter(Boolean);
-  const msg=f.why?`Shift dihentikan: ${f.why} Masih ada ${f.dead} unit yang belum pernah hidup.`:f.ok?'Mantap! Semua unit sudah pernah hidup. Shift malam ini aman, terima kasih tim.':`Masih ada ${f.dead} unit yang belum pernah hidup. Target shift belum tercapai.`;
-  const C=2*Math.PI*52,dash=(C*clamp(f.pct/100,0,1)).toFixed(1);
-  const chip=(n,a,b)=>`<div class="fch ${a===b?'ok':''}"><b>${a}/${b}</b><span>${n}</span></div>`;
+  const cc=f.cc||{g:0,y:0,r:0,b:0},n=(cc.g+cc.y+cc.r+cc.b)||1,sc=f.sc!=null?f.sc:f.pct;
+  const pr=f.dead>0||f.why?['❌','Shift gagal','no']:sc>=80?['🏆','Sangat baik','ok']:sc>=60?['👍','Baik','ok']:sc>=40?['⚠️','Kurang','mid']:['❌','Shift gagal','no'];
+  const msg=f.why?`Shift dihentikan: ${f.why} Masih ada ${f.dead} unit yang belum pernah hidup.`:f.dead>0?`Masih ada ${f.dead} unit yang belum pernah hidup sama sekali. Shift gagal, besok harus lebih kompak.`:sc>=80?`Mantap! Kondisi akhir site ${sc}%. Unit terjaga sampai akhir shift, terima kasih tim.`:sc>=60?`Kerja bagus. Kondisi akhir site ${sc}%, tapi masih ada unit yang menguning. Isi ulang lebih cepat lagi.`:sc>=40?`Semua unit sempat hidup, tapi kondisi akhir site cuma ${sc}%. Banyak unit dibiarkan habis solar.`:`Kondisi akhir site ${sc}%. Terlalu banyak unit mati di akhir shift. Shift dinyatakan gagal.`;
+  const C=2*Math.PI*52,dash=(C*clamp(sc/100,0,1)).toFixed(1);
+  const chip=(nm,a,b)=>`<div class="fch ${a===b?'ok':''}"><b>${a}/${b}</b><span>${nm}</span></div>`;
+  const row=(c,lab,v)=>`<div class="crow"><i style="background:${c}"></i><span>${lab}</span><b>${v} unit</b><em>${Math.round(v/n*100)}%</em><s><u style="width:${v/n*100}%;background:${c}"></u></s></div>`;
+  const k=G.me.k3||{spd:0,gap:0,bump:0,spill:0};const kt=k.spd+k.gap+k.bump+k.spill;
+  const k3t=kt===0?'🦺 K3 kamu: <b>bersih</b>, tanpa pelanggaran.':`🦺 K3 kamu: ${[k.spd?k.spd+'× ngebut':'',k.gap?k.gap+'× jarak dekat':'',k.bump?k.bump+'× nabrak':'',k.spill?k.spill+'× tumpahan':''].filter(Boolean).join(' · ')}`;
   $('#endCard').innerHTML=`<div class="hz"></div><div class="rapIn"><div class="p5"><div class="glRow"><div class="glWrap">${GL_SVG}</div><div class="bal"><span id="balF"></span></div></div>
-  <div class="fin"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rt0"/><circle cx="60" cy="60" r="52" class="rt1 ${f.ok?'ok':'no'}" style="stroke-dasharray:${dash} ${C.toFixed(1)}"/></svg><b>${f.pct}%</b></div>
-  <div class="fk">🏆 Achievement<br><span>Unit berhasil dihidupkan</span></div></div>
+  <div class="fin"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rt0"/><circle cx="60" cy="60" r="52" class="rt1 ${pr[2]==='ok'?'ok':'no'}" style="stroke-dasharray:${dash} ${C.toFixed(1)}"/></svg><b>${sc}%</b></div>
+  <div class="fk">${pr[0]} ${pr[1]}<br><span>Kondisi akhir site</span></div></div>
+  <div class="crows">${row('#4ccf7f','Hijau · aman',cc.g)}${row('#f2b233','Kuning · mulai habis',cc.y)}${row('#e0524f','Merah · hampir habis',cc.r)}${row('#0b0c0f','Hitam · mati',cc.b)}</div>
   <div class="fchips">${chip('Genset',f.c[0],f.c[1])}${chip('TL',f.c[2],f.c[3])}${chip('Unit',f.c[4],f.c[5])}</div>
+  <p class="muted fnote" style="margin-bottom:2px">Pernah hidup: ${f.c[0]+f.c[2]+f.c[4]}/${f.c[1]+f.c[3]+f.c[5]} unit</p>
+  <p class="k3t">${k3t}</p>
   <p class="muted fnote">${sps.length?`SP1: ${sps.map(p=>esc(p.name)+' ('+esc(p.code)+')').join(', ')}. `:'Tidak ada SP1. '}${sl?`Yang kurang kerja tim malam ini: ${esc(sl.name)} (${esc(sl.code)}).`:''}</p>
   <button class="big" id="btnAgain">Main lagi</button></div></div>`;
   $('#ovP5M').style.display='none';$('#ovEnd').style.display='flex';$('#ovEnd .card').scrollTop=0;
@@ -1142,32 +1432,117 @@ function update(dt){
   G.t+=dt;G.pt+=dt;ticketTick(dt);
   G.tipT-=dt;if(G.tipT<=0){G.tipT=rnd(70,95);showTip(pick(TIPS));}
   G.chatT-=dt;if(G.chatT<=0){G.chatT=rnd(25,45);const b=pick(act().filter(x=>!isH(x)&&!x.trap));if(b)botSay(b,idleLine(b));}
-  for(const u of G.units){if(!u.on)continue;u.fuel-=u.drain*dt;if(u.fuel<=0){u.fuel=0;u.on=false;unitVis(u);gtoast(`⚠️ ${u.name} mati, solar habis. Isi lagi!`,'bad');}}
+  for(const u of G.units){if(!u.on)continue;u.fuel-=u.drain*DF().drain*dt;if(u.fuel<=0){u.fuel=0;u.on=false;unitVis(u);nearToast(u,`⚠️ ${u.name} mati, solar habis. Isi lagi!`,'bad');}}
   unitsMove(dt);igniteCheck();
   if(G.phase===3)for(const s of G.slides)if(!s.done&&G.pt>=s.pt){s.done=true;trapOne();}
-  for(const p of act()){
+  if(G.phase===3&&!G.wxDone&&G.pt>=50){G.wxDone=1;setWx(1);gtoast('🌧️ Hujan deras mendadak! Jalan licin, batas kecepatan turun 10 km/j.','bad');}
+  if(G.wx&&G.pt>=125){setWx(0);gtoast('🌤️ Hujan reda. Tetap hati-hati, jalan masih basah.','good');}
+  for(const p of alive()){
     if(p.trap){p.trapT+=dt;if(!p.helpReq&&(p.trapT>22||(!isH(p)&&p.trapT>p.helpAt)))requestHelp(p);continue;}
     if(p.remote)continue;
     if(p.task&&!p.human){runTask(p,dt);continue;}
-    if(p.human){humanUpdate(p,dt);if(p.task)runTask(p,dt);}else botUpdate(p,dt);
+    if(p.human){humanUpdate(p,dt);if(p.task)runTask(p,dt);}else if(p.bd)sp1Bot(p,dt);else botUpdate(p,dt);
   }
   if(NET.host)hostTick(dt);
   if(G.fs.stock<=0){finishShift('stok solar FS habis.');return;}
-  if(G.pt>=CFG.phase){if(G.phase<3)startP5M(G.phase);else finishShift('');}
+  if(G.pt>=phDur(G.phase)){if(G.phase<3)startP5M(G.phase);else finishShift('');}
 }
 /* ---------- render ---------- */
 const mm=$('#minimap'),mctx=mm.getContext('2d');
 const mmBg=document.createElement('canvas');mmBg.width=mm.width;mmBg.height=mm.height;
-function buildMiniBg(){const c=mmBg.getContext('2d'),sx=mm.width/W,sy=mm.height/H;c.clearRect(0,0,mm.width,mm.height);c.fillStyle='#14190f';c.fillRect(0,0,mm.width,mm.height);
+const bm=$('#bigMap'),bmCtx=bm.getContext('2d');const bmBg=document.createElement('canvas');bmBg.width=bm.width;bmBg.height=bm.height;
+const SAT=document.createElement('canvas');let SAT_OK=false;
+function captureSat(){try{if(!WG)return false;const w=Math.min(1400,renderer.capabilities.maxTextureSize||1024),h=Math.round(w*H/W);
+  const rt=new THREE.WebGLRenderTarget(w,h);const sc=new THREE.Scene();sc.background=new THREE.Color('#1a1d12');
+  sc.add(new THREE.AmbientLight('#ffffff',.5));sc.add(new THREE.HemisphereLight('#e6eeff','#4a3a28',.5));const sun=new THREE.DirectionalLight('#fff3dc',.95);sun.position.set(-.55,1,-.4);sc.add(sun);
+  const par=WG.parent;const hid=[];WG.traverse(o=>{if((o.isSprite||o.isPoints||o.isLight)&&o.visible){hid.push(o);o.visible=false;}});sc.add(WG);
+  const oc=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,1,6000);oc.position.set(W/2,3000,H/2);oc.up.set(0,0,-1);oc.lookAt(W/2,0,H/2);
+  const prev=renderer.getRenderTarget();renderer.setRenderTarget(rt);renderer.render(sc,oc);const buf=new Uint8Array(w*h*4);renderer.readRenderTargetPixels(rt,0,0,w,h,buf);renderer.setRenderTarget(prev);
+  for(const o of hid)o.visible=true;if(par)par.add(WG);rt.dispose();
+  SAT.width=w;SAT.height=h;const c=SAT.getContext('2d');const img=c.createImageData(w,h);for(let y=0;y<h;y++)img.data.set(buf.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);c.putImageData(img,0,0);
+  let lit=0;for(let i=0;i<buf.length;i+=4096)lit+=buf[i]+buf[i+1]+buf[i+2];if(lit<10)return false;
+  /* sentuhan citra satelit: kontras, butiran, awan sesuai cuaca, vinyet */
+  c.globalCompositeOperation='overlay';c.fillStyle='rgba(120,110,90,.18)';c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';
+  for(let i=0;i<1400;i++){c.fillStyle=`rgba(${Math.random()<.5?'0,0,0':'255,255,255'},${Math.random()*.06})`;c.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2);}
+  const cl=TH.rain?14:TH.fog>.0026?18:TH.wind?10:TH.dust>1.5?8:3;for(let i=0;i<cl;i++){const x=Math.random()*w,y=Math.random()*h,r=w*(.05+Math.random()*.12);const g=c.createRadialGradient(x,y,0,x,y,r);const a=(TH.wind||TH.dust>1.5)?'rgba(196,160,110,':'rgba(235,240,248,';g.addColorStop(0,a+(.14+Math.random()*.12)+')');g.addColorStop(1,a+'0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+  const vg=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=vg;c.fillRect(0,0,w,h);
+  return true;}catch(e){return false;}}
+function buildMiniBg(){paintMapBg(mmBg,1);paintMapBg(bmBg,2.2);SAT_OK=captureSat();
+  if(SAT_OK){const c=mmBg.getContext('2d');c.clearRect(0,0,mmBg.width,mmBg.height);c.drawImage(SAT,0,0,mmBg.width,mmBg.height);}}
+function paintMapBg(cv2,fz){const c=cv2.getContext('2d'),sx=cv2.width/W,sy=cv2.height/H;c.clearRect(0,0,cv2.width,cv2.height);c.fillStyle='#14190f';c.fillRect(0,0,mm.width,mm.height);
   c.fillStyle='#2a2219';c.fillRect(12*sx,12*sy,(W-24)*sx,(H-24)*sy);
   const el=(o,f,st)=>{c.beginPath();c.ellipse(o.x*sx,o.y*sy,o.rx*sx,o.ry*sy,0,0,7);c.fillStyle=f;c.fill();if(st){c.strokeStyle=st;c.lineWidth=1.5;c.stroke();}};
   for(const pt of PITS)el(pt,'#3d3024','#7a6649');el(DUMP,'#51463a','#8a7a62');el(ROMP,'#18191c','#555');el(HRMP,'#47443f','#777');el(POND,'#1d3a4a');
-  c.strokeStyle='#9c8a6c';c.lineWidth=3;c.lineCap='round';c.lineJoin='round';for(const r of ROADS){c.beginPath();c.moveTo(r[0][0]*sx,r[0][1]*sy);for(const q of r.slice(1))c.lineTo(q[0]*sx,q[1]*sy);c.stroke();}
-  c.fillStyle='#3d6fb0';c.fillRect(FSP.x*sx-8,FSP.y*sy-8,16,16);c.fillStyle='#777';c.fillRect(WS.x*sx-7,WS.y*sy-7,14,14);
-  c.font='bold 13px system-ui,sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.8)';c.fillStyle='#f3e6c0';
-  for(const [n,o,dy] of [['A',PITS[0],-12],['B',PITS[1],-12],['C',PITS[2],-12],['ROM',ROMP,-12],['DSP',DUMP,-12],['HRM',HRMP,-12],['FS',FSP,-80],['SH',WS,-70]]){c.strokeText(n,o.x*sx,(o.y+dy)*sy);c.fillText(n,o.x*sx,(o.y+dy)*sy);}}
+  c.strokeStyle='#9c8a6c';c.lineWidth=3*fz*.8;c.lineCap='round';c.lineJoin='round';for(const r of ROADS){c.beginPath();c.moveTo(r[0][0]*sx,r[0][1]*sy);for(const q of r.slice(1))c.lineTo(q[0]*sx,q[1]*sy);c.stroke();}
+  const fc=loc(FSP,FSA,48,34);c.fillStyle='#3d6fb0';c.fillRect(fc.x*sx-9*fz*.7,fc.y*sy-9*fz*.7,18*fz*.7,18*fz*.7);c.fillStyle='#8a8a8a';c.fillRect(WS.x*sx-8*fz*.7,WS.y*sy-8*fz*.7,16*fz*.7,16*fz*.7);
+  c.font=`bold ${Math.round(13*fz*.8)}px system-ui,sans-serif`;c.textAlign='center';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.8)';c.fillStyle='#f3e6c0';
+  for(const [n,o,dy] of [['A',PITS[0],-12],['B',PITS[1],-12],['C',PITS[2],-12],['ROM',ROMP,-12],['DSP',DUMP,-12],['HRM',HRMP,-12],['FS',fc,-95],['SH',WS,-90]]){c.strokeText(n,o.x*sx,(o.y+dy)*sy);c.fillText(n,o.x*sx,(o.y+dy)*sy);}}
 buildMiniBg();
+const MV={z:1,cx:0,cy:0};
+const AREA_LB=()=>[['PIT A',PITS[0]],['PIT B',PITS[1]],['PIT C',PITS[2]],['ROM',ROMP],['DISPOSAL',DUMP],['HRM',HRMP]].map(([n,o])=>[n,{x:o.x,y:o.y-o.ry-14}]).concat([['FS',loc(FSP,FSA,48,34)],['SHELTER',WS]].map(([n,o])=>[n,{x:o.x,y:o.y-150}]));
+function drawMap(c,w,h,bg,big){const me=G.me,t=G.t;
+  let k,ox,oy;if(big){k=(w/W)*MV.z;ox=w/2-MV.cx*k;oy=h/2-MV.cy*k;}else{k=w/W;ox=0;oy=0;}
+  const X=x=>x*k+ox,Y=y=>y*k+oy,ky=big?k:h/H,Yb=big?Y:(y=>y*ky);
+  c.clearRect(0,0,w,h);
+  if(big){c.fillStyle='#0b0f0a';c.fillRect(0,0,w,h);if(SAT_OK)c.drawImage(SAT,ox,oy,W*k,H*k);else c.drawImage(bmBg,ox,oy,W*k,H*k);}
+  else c.drawImage(bg,0,0,w,h);
+  const dpr=big?(w/Math.max(1,bm.clientWidth||w)):1,us=big?dpr*clamp(Math.sqrt(MV.z),1,1.8):1;
+  if(big){c.save();c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(10.5*dpr)}px Saira,system-ui,sans-serif`;
+    for(const [n,o] of AREA_LB()){const x=X(o.x),y=Yb(o.y);const tw=c.measureText(n).width;c.fillStyle='rgba(6,10,16,.55)';c.fillRect(x-tw/2-6*dpr,y-8*dpr,tw+12*dpr,16*dpr);c.fillStyle='rgba(238,242,247,.92)';c.fillText(n,x,y+.5);}
+    c.restore();}
+  for(const id in G.tickets){const tk=G.tickets[id];const mine=tk.who===me.id;if(!mine&&!big)continue;const x=X(tk.u.x),y=Yb(tk.u.y);
+    if(mine&&tk.copied&&big){c.save();c.setLineDash([7*dpr,6*dpr]);c.lineDashOffset=-t*30;c.strokeStyle='rgba(255,211,107,.9)';c.lineWidth=2.5*dpr;c.beginPath();c.moveTo(X(me.x),Yb(me.y));c.lineTo(x,y);c.stroke();c.restore();}
+    const pr=(big?12:7)*us*(mine?1+.25*Math.sin(t*5):1);c.strokeStyle=mine?'#ffd36b':'rgba(255,255,255,.45)';c.lineWidth=(mine?2.5:1.2)*dpr;c.beginPath();c.arc(x,y,pr,0,7);c.stroke();}
+  for(const u of G.units){const x=X(u.x),y=Yb(u.y),r=(big?5:2.6)*us;const col=stCol(u);const red=col==='#e0524f';
+    c.save();if(u.on&&big){c.shadowColor=col;c.shadowBlur=10*dpr;}c.globalAlpha=red&&(t*3)%1<.35?.35:1;
+    c.fillStyle=u.on?col:'#15171c';c.strokeStyle=u.on?'rgba(0,0,0,.65)':'#9aa4b5';c.lineWidth=(big?1.4:1)*dpr;c.beginPath();
+    if(u.tp==='GS')c.rect(x-r,y-r,r*2,r*2);else if(u.tp==='TL'){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.05,y+r*.85);c.lineTo(x-r*1.05,y+r*.85);c.closePath();}else c.arc(x,y,r,0,7);
+    c.fill();c.shadowBlur=0;c.stroke();c.restore();
+    if(big&&MV.z>=2.2){c.font=`600 ${Math.round(9*dpr)}px system-ui,sans-serif`;c.textAlign='center';c.lineWidth=3*dpr;c.strokeStyle='rgba(0,0,0,.8)';c.strokeText(u.name,x,y+r+10*dpr);c.fillStyle='#dfe6ef';c.fillText(u.name,x,y+r+10*dpr);}}
+  for(const p of G.players){if(p===me)continue;const x=X(p.x),y=Yb(p.y),r=(big?5.5:3)*us;c.save();c.globalAlpha=p.bd?.6:1;c.fillStyle=p.trap?((t*3)%1<.5?'#ff5a4e':'#7a2a24'):p.color;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=1.6*dpr;c.strokeStyle='#fff';c.stroke();
+    if(big){c.font=`700 ${Math.round(10*dpr)}px system-ui,sans-serif`;c.textAlign='center';c.lineWidth=3*dpr;c.strokeStyle='rgba(0,0,0,.85)';const lb=(p.trap?'🆘 ':'')+p.code.slice(-2)+' '+p.name+(p.bd?' · SP1':'');c.strokeText(lb,x,y-r-7*dpr);c.fillStyle='#eef2f7';c.fillText(lb,x,y-r-7*dpr);}c.restore();}
+  const a=me.ang,x=X(me.x),y=Yb(me.y);
+  if(big){const R=70*dpr,g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(79,195,247,.45)');g.addColorStop(1,'rgba(79,195,247,0)');c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.arc(x,y,R,a-.6,a+.6);c.closePath();c.fill();
+    const pr=(14+4*Math.sin(t*4))*dpr;c.strokeStyle='rgba(79,195,247,.55)';c.lineWidth=2*dpr;c.beginPath();c.arc(x,y,pr,0,7);c.stroke();}
+  const L=(big?13:8)*(big?dpr:1),Wd=(big?7.5:4.5)*(big?dpr:1);
+  c.save();c.translate(x,y);c.rotate(a);c.shadowColor='#4fc3f7';c.shadowBlur=big?12*dpr:4;c.beginPath();c.moveTo(L,0);c.lineTo(-L*.65,Wd);c.lineTo(-L*.25,0);c.lineTo(-L*.65,-Wd);c.closePath();c.fillStyle='#4fc3f7';c.fill();c.shadowBlur=0;c.lineWidth=2*(big?dpr:1);c.strokeStyle='#fff';c.stroke();c.restore();
+  if(big){/* kompas + skala */const cx0=w-26*dpr,cy0=26*dpr;c.fillStyle='rgba(6,10,16,.6)';c.beginPath();c.arc(cx0,cy0,16*dpr,0,7);c.fill();c.fillStyle='#ff6b5e';c.beginPath();c.moveTo(cx0,cy0-12*dpr);c.lineTo(cx0+5*dpr,cy0);c.lineTo(cx0-5*dpr,cy0);c.fill();c.fillStyle='#eef2f7';c.beginPath();c.moveTo(cx0,cy0+12*dpr);c.lineTo(cx0+5*dpr,cy0);c.lineTo(cx0-5*dpr,cy0);c.fill();
+    c.font=`700 ${Math.round(9*dpr)}px system-ui`;c.textAlign='center';c.fillStyle='#ffb3ad';c.fillText('U',cx0,cy0-20*dpr+3);
+    const m=MV.z>2.5?50:100,len=m*10*k;c.fillStyle='rgba(6,10,16,.6)';c.fillRect(10*dpr,h-24*dpr,len+44*dpr,16*dpr);c.fillStyle='#eef2f7';c.fillRect(16*dpr,h-17*dpr,len,3*dpr);c.font=`600 ${Math.round(9*dpr)}px system-ui`;c.textAlign='left';c.fillText(m+' m',20*dpr+len,h-12*dpr);}}
+function mapStat(){const g=G.units.filter(u=>u.tp==='GS'),tl=G.units.filter(u=>u.tp==='TL'),wk=G.units.filter(u=>u.tp!=='GS'&&u.tp!=='TL');const on=l=>l.filter(u=>u.on).length;const cc=colCount(),n=G.units.length;
+  $('#mapStat').innerHTML=`<div class="ms"><span>⚡ Genset</span><b>${on(g)}/${g.length}</b></div><div class="ms"><span>💡 Tower lamp</span><b>${on(tl)}/${tl.length}</b></div><div class="ms"><span>🚜 Unit kerja</span><b>${on(wk)}/${wk.length}</b></div>
+  <div class="cbar"><i style="width:${cc.g/n*100}%;background:#4ccf7f"></i><i style="width:${cc.y/n*100}%;background:#f2b233"></i><i style="width:${cc.r/n*100}%;background:#e0524f"></i><i style="width:${cc.b/n*100}%;background:#3a4150"></i></div>`;}
+function redrawBig(){drawMap(bmCtx,bm.width,bm.height,bmBg,true);}
+function clampMV(){MV.z=clamp(MV.z,1,5);const hw=W/2/MV.z,hh=H/2/MV.z;MV.cx=clamp(MV.cx,hw,W-hw);MV.cy=clamp(MV.cy,hh,H-hh);}
+{const pts=new Map();let pinch=0;
+ bm.addEventListener('pointerdown',e=>{e.stopPropagation();bm.setPointerCapture&&bm.setPointerCapture(e.pointerId);pts.set(e.pointerId,PT(e));pinch=0;});
+ bm.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const q=PT(e),o=pts.get(e.pointerId);const sc=bm.width/Math.max(1,bm.clientWidth),k=(bm.width/W)*MV.z;
+   if(pts.size===1){MV.cx-=(q.x-o.x)*sc/k;MV.cy-=(q.y-o.y)*sc/k;}
+   else if(pts.size===2){const [a,b]=[...pts.entries()].map(([id,v])=>id===e.pointerId?q:v);const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)MV.z*=d/pinch;pinch=d;}
+   pts.set(e.pointerId,q);clampMV();redrawBig();});
+ const up=e=>{pts.delete(e.pointerId);pinch=0;};bm.addEventListener('pointerup',up);bm.addEventListener('pointercancel',up);
+ bm.addEventListener('wheel',e=>{e.preventDefault();MV.z*=e.deltaY<0?1.15:1/1.15;clampMV();redrawBig();},{passive:false});
+ bm.addEventListener('click',e=>e.stopPropagation());}
+$('#mzIn').addEventListener('click',()=>{MV.z*=1.4;clampMV();redrawBig();});
+$('#mzOut').addEventListener('click',()=>{MV.z/=1.4;clampMV();redrawBig();});
+$('#mzMe').addEventListener('click',()=>{MV.z=Math.max(MV.z,2.6);MV.cx=G.me.x;MV.cy=G.me.y;clampMV();redrawBig();});
+function openMap(){if(!G||G.state==='menu')return;const app=$('#app');const ah=app.clientHeight,aw=app.clientWidth;const hh=Math.max(160,ah*.9-24),ww=hh*W/H;
+  const cw=Math.round(Math.min(ww,aw*.9-230)),ch=Math.round(Math.min(hh,cw*H/W));bm.style.height=ch+'px';bm.style.width=cw+'px';const dpr=Math.min(2.5,Math.max(1.5,window.devicePixelRatio||1));bm.width=Math.round(cw*dpr);bm.height=Math.round(ch*dpr);MV.z=1;MV.cx=W/2;MV.cy=H/2;mapStat();G.mapOpen=true;G.mapT=0;joy.id=null;joy.x=joy.y=0;$('#joy').style.display='none';ptrs.clear();for(const k in keys)keys[k]=false;$('#ovMap').style.display='flex';redrawBig();}
+function closeMap(){if(G)G.mapOpen=false;$('#ovMap').style.display='none';}
+mm.addEventListener('pointerdown',e=>{e.stopPropagation();});
+mm.addEventListener('click',e=>{e.stopPropagation();openMap();});
+$('#mapX').addEventListener('click',closeMap);
+$('#ovMap').addEventListener('click',e=>{if(e.target.id==='ovMap')closeMap();});
+/* penanda tujuan: tiang cahaya di unit + panah di atas FT */
+const tgtBeam=new THREE.Mesh(new THREE.CylinderGeometry(7,7,260,10,1,true),new THREE.MeshBasicMaterial({color:'#ffd36b',transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));tgtBeam.visible=false;scene.add(tgtBeam);
+const guide=new THREE.Group();{const m=new THREE.MeshBasicMaterial({color:'#ffd36b',fog:false});const cn=new THREE.Mesh(new THREE.ConeGeometry(6,16,4),m);cn.rotation.z=-Math.PI/2;cn.position.x=14;guide.add(cn);const sh=new THREE.Mesh(new THREE.BoxGeometry(16,2.5,4),m);guide.add(sh);}guide.visible=false;scene.add(guide);
+function updMarkers(t){const me=G.me;const k=Object.values(G.tickets).find(x=>x.who===me.id&&x.copied);
+  if(!k||me.trap||G.state!=='play'){tgtBeam.visible=guide.visible=false;return;}
+  const u=k.u;tgtBeam.visible=true;tgtBeam.position.set(u.x,u.mesh.position.y+130,u.y);tgtBeam.material.opacity=.2+.1*Math.sin(t*4);
+  const d=dist(me,u);guide.visible=d>120;if(guide.visible){guide.position.set(me.x,me.mesh.position.y+52+Math.sin(t*3)*2,me.y);guide.rotation.set(0,-Math.atan2(u.y-me.y,u.x-me.x),0);}}
 function render(dt){
+  engineTick();
+  if(G&&G.me){const tg0=camTarget();for(const sp of SIGNS){const d=Math.hypot(sp.position.x-tg0.x,sp.position.z-tg0.y);sp.material.opacity=clamp((d-170)/180,0,1);sp.visible=sp.material.opacity>.02;}}
   const me=G.me,t=G.t;const tg=camTarget();
   for(const u of G.units){
     const on=u.on&&((t+u.blink)%1.2)<.6;u.bc.m.color.set(on?'#ffb300':'#3a2800');u.bc.g.visible=on;
@@ -1192,32 +1567,33 @@ function render(dt){
   if(shakeT>0){shakeT-=dt;camera.position.x+=rnd(-4,4)*shakeT*4;camera.position.y+=rnd(-3,3)*shakeT*4;}
   for(let i=booms.length-1;i>=0;i--){const b=booms[i];b.t+=dt;const k=b.t/.7;b.sp.scale.setScalar(10+b.max*k);b.sp.material.opacity=Math.max(0,1-k);if(k>=1){scene.remove(b.sp);booms.splice(i,1);}}
   if(me.task&&(me.task.type==='fillUnit'||me.task.type==='rescue')&&G.state==='play'&&!me.bd)drawDial(me.task);
-  updRain(dt,tg);
+  updRain(dt,tg);updWind(dt,tg);
+  {const tl=G.units.filter(u=>u.tp==='TL');const fr=tl.length?tl.filter(u=>u.on).length/tl.length:1;amb.intensity=TH.amb[1]*(.85+.35*fr);hemi.intensity=TH.hemi[2]*(.85+.3*fr);}
   renderer.render(scene,camera);
   // labels
   for(const u of G.units){
-    const near=dist(u,tg)<(G.overview?2000:700);if(!near){u.lb.style.display='none';continue;}
-    const f=u.fuel/u.cap;const lk=!u.on&&lockOf(u);const tkt=G.tickets[u.id];const tkm=tkt&&tkt.who===me.id;
-    const key=(u.on?'o':'f')+(lk?'l':'')+(u.lit&&!u.on?'x':'')+(tkt?(tkm?'m':'t'):'')+Math.round(f*40);
-    if(key!==u.lbKey){u.lbKey=key;u.lb.className='lb'+(u.on?'':' off')+(tkt?(tkm?' tkm':' tk'):'');
-      u.lb.innerHTML=`${tkt?'🎫 ':''}${lk?'🔒 ':''}${u.name}${u.lit&&!u.on?' ⚠️':''}<i><s style="width:${f*100}%;background:${u.on?(f>.5?'#4ccf7f':f>.25?'#f2b233':'#e0524f'):'#6b7486'}"></s></i>`;}
+    const md=dist(u,me);const tkt=G.tickets[u.id];const tkm=tkt&&tkt.who===me.id;const near=md<NEAR_R;
+    if(!near&&!tkm){if(u.lbKey!=='h'){u.lbKey='h';u.lb.style.display='none';}continue;}
+    const f=u.fuel/u.cap;const lk=!u.on&&lockOf(u);let key,html,cls;
+    if(near){const c=stCol(u);key='n'+(u.on?'o':'f')+(lk?'l':'')+(tkt?(tkm?'m':'t'):'')+Math.round(f*20);cls='lb'+(u.on?'':' off blk')+(tkt?(tkm?' tkm':' tk'):'');
+      html=`${tkm?'🎯 ':''}${lk?'🔒 ':''}${esc(u.name)} <small>${u.on?Math.round(f*100)+'%':lk?'':'mati'}</small><i><s style="width:${u.on?f*100:100}%;background:${c}"></s></i>`;}
+    else{const m=Math.round(md/10);key='f'+m;cls='lb tkm';html=`🎯 ${esc(u.name)} <small>${m} m</small>`;}
+    if(key!==u.lbKey){u.lbKey=key;u.lb.className=cls;u.lb.innerHTML=html;}
     place(u.lb,u.x,u.mesh.position.y+(u.tp==='TL'?82:u.tp==='GS'?32:48*u.sc),u.y);
   }
   for(const p of G.players){
     if(p!==tg&&dist(p,tg)>340){p.lb.style.display='none';continue;}
-    const tk=p.task&&p.task.dur<90?` ${Math.round((p.task.type==='fillUnit'||p.task.type==='rescue'?p.task.prog:p.task.t)/p.task.dur*100)}%`:'';const key=p.code+' · '+p.name+(p===me&&p.name!=='Kamu'?' (kamu)':'')+(p.bd?' · SP1':'')+(p.trap?' ⛰️':'')+(NET.on&&NET.voice&&NET.voice[p.id]?' 🎙️':'')+tk;
+    const tk=p.task&&p.task.dur<90?` ${Math.round((p.task.type==='fillUnit'||p.task.type==='rescue'?p.task.prog:p.task.t)/p.task.dur*100)}%`:'';const key=p.code+' · '+p.name+(p===me&&p.name!=='Kamu'?' (kamu)':'')+(p.bd?' · SP1':'')+(p.trap?' ⛰️':'')+(NET.on&&NET.voice&&NET.voice[p.id]?(NET.voice[p.id]===2?' 🔇':' 🎙️'):'')+tk;
     if(key!==p.lbKey){p.lbKey=key;p.lb.textContent=key;}
     place(p.lb,p.x,p.mesh.position.y+38,p.y);
   }
   // minimap
-  const sx=mm.width/W,sy=mm.height/H;mctx.clearRect(0,0,mm.width,mm.height);mctx.drawImage(mmBg,0,0);
-  for(const id in G.tickets){const k=G.tickets[id];mctx.strokeStyle=k.who===me.id?'#f2b233':'rgba(255,255,255,.55)';mctx.lineWidth=k.who===me.id?3:1.5;mctx.beginPath();mctx.arc(k.u.x*sx,k.u.y*sy,9,0,7);mctx.stroke();}
-  for(const u of G.units){const f=u.fuel/u.cap;mctx.fillStyle=u.on?(f>.5?'#4ccf7f':f>.25?'#f2b233':'#e0524f'):(lockOf(u)?'#3b4150':'#8a93a6');mctx.beginPath();mctx.arc(u.x*sx,u.y*sy,5,0,7);mctx.fill();}
-  const fx=-Math.cos(cam.yaw),fz=-Math.sin(cam.yaw);
-  for(const p of G.players){if(p===me)continue;mctx.fillStyle=p.trap?((t*3)%1<.5?'#ff5a4e':'#7a2a24'):p.bd?'#555':'rgba(255,255,255,.4)';mctx.fillRect(p.x*sx-2.5,p.y*sy-2.5,5,5);}
-  mctx.strokeStyle='rgba(255,255,255,.6)';mctx.lineWidth=2;mctx.beginPath();mctx.moveTo(tg.x*sx,tg.y*sy);mctx.lineTo(tg.x*sx+fx*22,tg.y*sy+fz*22);mctx.stroke();
-  mctx.fillStyle='#fff';mctx.beginPath();mctx.arc(tg.x*sx,tg.y*sy,5,0,7);mctx.fill();mctx.strokeStyle=tg===me?'#4fc3f7':'#b9c7ff';mctx.stroke();
+  drawMap(mctx,mm.width,mm.height,mmBg,false);
+  if(G.mapOpen){redrawBig();if((G.mapT=(G.mapT||0)-dt)<=0){G.mapT=.5;mapStat();}}
+  updMarkers(t);
 }
+const NEAR_R=230;
+function stCol(u){if(!u.on)return '#0b0c0f';const f=u.fuel/u.cap;return f>.5?'#4ccf7f':f>.25?'#f2b233':'#e0524f';}
 function cnt(list){return[list.filter(u=>u.on).length,list.length];}
 function hud(){
   const me=G.me;document.body.classList.toggle('inmenu',G.state==='menu');
@@ -1239,7 +1615,7 @@ function begin(role){newGame(role);showRoleCard();}
 function shiftNote(){return `<p class="note">${TH.icon} Kondisi shift: <b>${TH.name}</b>. ${TH.desc}<br>🗺️ Tata letak site: <b>${LAY.name}${MIRROR?' (sisi seberang)':''}</b>.</p>`;}
 function showRoleCard(){
   G.state='role';
-  $('#roleCard').innerHTML=`<h1 class="role-f">Briefing shift malam</h1><p>Semua genset, TL, dan unit kerja masih mati. Hidupkan semuanya sebelum shift habis.</p><ul><li>Urutan wajib: <b>genset</b> dulu, lalu <b>TL</b>, baru <b>unit kerja</b>. Yang masih terkunci tidak bisa diisi.</li><li>Dispatcher memberi request ke tiap FT. Tekan <b>Copy!</b>, lalu isi unitnya. Unit yang belum pernah hidup didahulukan.</li><li>Tiga fase, masing-masing 3 menit. Ada P5M setelah fase 1 dan fase 2. Di fase 3 rawan longsor, saling bantu!</li><li>Unit yang sudah hidup tetap boros solar, isi ulang sebelum mati lagi.</li></ul>${shiftNote()}<button class="big" id="btnGo">Gas!</button>`;
+  $('#roleCard').innerHTML=`<h1 class="role-f">Briefing shift malam</h1><p>10 genset, 15 TL, dan 20 unit kerja masih mati. Hidupkan semuanya sebelum shift habis.</p><ul><li>Urutan wajib: <b>genset</b> dulu, lalu <b>TL</b>, baru <b>unit kerja</b>. TL terbuka kalau genset terdekatnya menyala, unit terbuka kalau TL terdekatnya menyala.</li><li>Dispatcher memberi request ke tiap FT. Tekan <b>Copy!</b>, lalu isi unitnya. Unit yang belum pernah hidup didahulukan.</li><li>Tiga fase: 5, 4, lalu 3 menit. Ada P5M setelah fase 1 dan fase 2. Di fase 3 rawan longsor, saling bantu!</li><li><b>Kena SP1:</b> tetap bisa jalan dan memberi info, tapi tidak bisa mengisi. Dekati unit yang butuh solar lalu tekan <b>Info Teman</b>.</li><li>Tap peta kecil di pojok kanan atas untuk membuka peta besar.</li><li>Unit yang sudah hidup tetap boros solar, isi ulang sebelum mati lagi.</li></ul>${shiftNote()}<button class="big" id="btnGo">Gas!</button>`;
   $('#ovRole').style.display='flex';
   $('#btnGo').addEventListener('click',()=>{$('#ovRole').style.display='none';G.state='play';last=performance.now();toast(`Shift malam dimulai · ${TH.icon} ${TH.name}. Utamakan keselamatan!`,'good');setTimeout(()=>{$('#hint').style.display='none';},12000);setTimeout(()=>showTip('Cek P2H, pakai APD lengkap, dan bunyikan klakson sebelum bergerak.'),2500);});
 }
@@ -1265,6 +1641,30 @@ function botsReply(text,who){const t=text.toLowerCase();const bots=act().filter(
   if(/mana|posisi|siapa/.test(t)){for(const b of bots.slice(0,2+Math.floor(Math.random()*2)))botSay(b,`Gue di ${areaName(b)}, ${CLUSTER(b.y)}.`,rnd(1,3.5));return;}
   if(/genset|gs|tl/.test(t)){const g=G.units.filter(u=>u.tp==='GS'&&u.on).length;botSay(pick(bots),g>=3?'Genset udah nyala semua, tinggal TL dan unit.':`Baru ${g} genset yang nyala.`,rnd(1,2));return;}
   if(Math.random()<.6)botSay(pick(bots),pick(['Siap!','Oke, aman.','Mantap, lanjut isi unit.','Siap, fokus.']),rnd(1,2.5));}
+/* ---------- efek suara (disintesis, tanpa file) ---------- */
+const SFX={g:null,vol:1,eng:null,engG:null,last:{}};
+function sfxCtx(){if(!Music.C)Music.start();const C=Music.C;if(!C)return null;if(!SFX.g){SFX.g=C.createGain();SFX.g.gain.value=.55*SFX.vol;SFX.g.connect(C.destination);}return C;}
+function sfxNoise(C,t,dur,type,freq,q,peak){const n=C.createBufferSource();n.buffer=Music.noise;n.loop=true;const f=C.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||1;const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f);f.connect(g);g.connect(SFX.g);n.start(t);n.stop(t+dur+.05);return f;}
+function sfxTone(C,t,type,f0,f1,dur,peak){const o=C.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=C.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(SFX.g);o.start(t);o.stop(t+dur+.05);}
+function sfx(k){try{if(SFX.vol<=0)return;const C=sfxCtx();if(!C||!Music.noise)return;const t=C.currentTime;if(SFX.last[k]&&t-SFX.last[k]<.08)return;SFX.last[k]=t;
+  switch(k){
+   case'click':sfxTone(C,t,'square',1250,1600,.06,.12);break;
+   case'miss':sfxTone(C,t,'sawtooth',190,140,.16,.12);break;
+   case'done':sfxTone(C,t,'triangle',660,0,.14,.18);sfxTone(C,t+.12,'triangle',990,0,.22,.18);break;
+   case'lit':sfxTone(C,t,'sine',520,880,.25,.08);break;
+   case'boom':sfxNoise(C,t,.9,'lowpass',380,.7,.6);sfxTone(C,t,'sine',90,40,.6,.35);break;
+   case'radio':sfxNoise(C,t,.22,'bandpass',1900,2.5,.22);sfxTone(C,t+.2,'square',1050,0,.08,.07);sfxTone(C,t+.3,'square',1050,0,.08,.07);break;
+   case'horn':for(const f of [311,392])sfxTone(C,t,'sawtooth',f,0,.55,.09);break;
+   case'warn':sfxTone(C,t,'square',880,0,.07,.07);sfxTone(C,t+.11,'square',880,0,.07,.07);break;
+   case'alarm':for(let i=0;i<3;i++)sfxTone(C,t+i*.55,'sawtooth',620,1250,.5,.09);break;
+   case'thunder':sfxNoise(C,t,1.8,'lowpass',160,.5,.55);sfxNoise(C,t+.05,.3,'lowpass',900,.5,.25);break;
+   case'p5m':for(const [f,d] of [[523,0],[659,.12],[784,.24]])sfxTone(C,t+d,'triangle',f,0,.7,.12);break;
+   case'pop':sfxTone(C,t,'sine',700,1100,.09,.08);break;
+  }}catch(e){}}
+/* suara mesin FT sendiri, mengikuti kecepatan */
+function engineTick(){try{const C=Music.C;if(!C||!SFX.g)return;if(!SFX.eng){const o=C.createOscillator();o.type='sawtooth';o.frequency.value=38;const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;const g=C.createGain();g.gain.value=0;o.connect(lp);lp.connect(g);g.connect(SFX.g);o.start();SFX.eng=o;SFX.engG=g;}
+  const me=G&&G.me;const on=G&&G.state==='play'&&me&&me.alive&&!me.trap&&!G.mapOpen;const v=on?(me.kmh||0):0;
+  SFX.eng.frequency.setTargetAtTime(36+v*1.1,C.currentTime,.15);SFX.engG.gain.setTargetAtTime(on?.035+v/50*.07:0,C.currentTime,.2);}catch(e){}}
 /* ---------- music ---------- */
 const Music={C:null,on:true,
   start(){try{if(!this.C){const C=new (window.AudioContext||window.webkitAudioContext)();this.C=C;this.master=C.createGain();this.master.gain.value=this.on?.16*(window.__MV==null?1:window.__MV):0;this.master.connect(C.destination);
@@ -1304,48 +1704,66 @@ function listenNew(path,cb){const ref=RR(path);ref.once('value').then(s=>{const 
 function sendEv(e){if(!NET.on)return;e.s=NET.seat;RR('ev').push(e);}
 function netAdd(k,v){if(v>0)NET.acc[k]=(NET.acc[k]||0)+v;}
 function flushAcc(){for(const k in NET.acc){const L=Math.round(NET.acc[k]*10)/10;if(L>0){if(k==='fs')sendEv({t:'fs',L});else sendEv({t:'uf',u:+k,L});}}NET.acc={};}
+/* notifikasi unit hanya untuk FT yang dekat atau pemegang tiketnya, supaya layar tidak ramai */
+function nearToast(u,msg,cls){const k=G.tickets[u.id];for(const p of G.players){if(!p.human&&!p.remote)continue;if((k&&k.who===p.id)||dist(p,u)<380)toastTo(p,msg,cls);}}
 function gtoast(msg,cls){toast(msg,cls);if(NET.host&&NET.code)RR('feed').push({to:-1,k:'t',m:msg,c:cls||''});}
 function feedTo(p,o){if(NET.host&&NET.code){o.to=p.id;RR('feed').push(o);}}
 function toastTo(p,msg,cls){if(p.human)toast(msg,cls);else if(p.remote)feedTo(p,{k:'t',m:msg,c:cls||''});}
 function hideRadioFor(p){if(p.human)hideRadio();else if(p.remote)feedTo(p,{k:'hr'});}
-function onFeed(f){if(!G||!G.net)return;if(f.k==='t')toast(f.m,f.c);else if(f.k==='hr')hideRadio();else if(f.k==='r'){const u=G.units[f.u];if(u)showRadio({u,copied:false});}}
+function onFeed(f){if(!G||!G.net)return;if(f.k==='t')toast(f.m,f.c);else if(f.k==='hr')hideRadio();else if(f.k==='r'){const u=G.units[f.u];if(u)showRadio({u,copied:false,info:f.f!=null?f.f:null});}}
 const CODEA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function genCode(){let s='';for(let i=0;i<4;i++)s+=CODEA[Math.floor(Math.random()*CODEA.length)];return s;}
 function onlineMsg(t){const m=$('#onMsg');m.textContent=t;m.hidden=false;}
 async function createRoom(){if(!fbReady()){onlineMsg('Mode online hanya tersedia di versi GitHub dari game ini.');return;}
   try{NET.code=genCode();NET.host=true;NET.guest=false;NET.seat=0;
-    await RR().set({meta:{host:NET.uid,status:'lobby',t:Date.now()},seats:{0:{uid:NET.uid,name:playerName}}});
-    RR().onDisconnect().remove();enterLobby();}catch(e){onlineMsg('Gagal membuat room. Cek koneksi internet lalu coba lagi.');}}
+    await RR().set({meta:{host:NET.uid,hs:0,status:'lobby',t:Date.now()},seats:{0:{uid:NET.uid,name:playerName}}});
+    hostDisconnectHooks();enterLobby();}catch(e){onlineMsg('Gagal membuat room. Cek koneksi internet lalu coba lagi.');}}
 async function joinRoom(code){if(!fbReady()){onlineMsg('Mode online hanya tersedia di versi GitHub dari game ini.');return;}
   code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==4){onlineMsg('Kode room harus 4 karakter.');return;}
   try{NET.code=code;const v=(await RR().once('value')).val();
     if(!v||!v.meta){onlineMsg('Room tidak ditemukan. Cek lagi kodenya.');return;}
-    if(v.meta.status!=='lobby'){onlineMsg('Shift di room ini sedang berjalan. Tunggu sampai selesai.');return;}
     const seats=v.seats||{};let seat=-1;for(const k in seats)if(seats[k]&&seats[k].uid===NET.uid)seat=+k;
-    if(seat<0)for(let i=1;i<5;i++)if(!seats[i]){seat=i;break;}
-    if(seat<0){onlineMsg('Room penuh (5 driver).');return;}
-    NET.seat=seat;NET.host=false;NET.guest=true;
+    /* shift sedang jalan: boleh masuk lagi (reconnect) menggantikan bot */
+    if(seat<0){try{const l=JSON.parse(localStorage.getItem('fr_last')||'{}');if(l.c===code&&l.s>0&&!seats[l.s])seat=+l.s;}catch(e){}}
+    if(seat<0)for(let i=0;i<5;i++)if(!seats[i]){seat=i;break;}
+    if(seat<0){onlineMsg('Room penuh, kelima FT sudah diisi pemain.');return;}
+    if(!v.meta.host&&!Object.keys(seats).length){onlineMsg('Room sudah kosong. Buat room baru.');return;}
+    NET.seat=seat;NET.host=false;NET.guest=true;try{localStorage.setItem('fr_last',JSON.stringify({c:code,s:seat}));}catch(e){}if(v.meta.status==='play')toast('Shift sedang berjalan, kamu menggantikan bot di FT'+(2021+seat)+'.','good');
     await RR('seats/'+seat).set({uid:NET.uid,name:playerName});RR('seats/'+seat).onDisconnect().remove();RR('pose/'+seat).onDisconnect().remove();
     enterLobby();}catch(e){onlineMsg('Gagal bergabung. Cek koneksi internet lalu coba lagi.');}}
+/* ---------- host pindah otomatis ---------- */
+function hostDisconnectHooks(){try{RR('seats/'+NET.seat).onDisconnect().remove();RR('pose/'+NET.seat).onDisconnect().remove();RR('meta/host').onDisconnect().remove();}catch(e){}}
+function hostSeatOf(m){return m&&m.hs!=null?+m.hs:0;}
+async function tryClaimHost(){if(NET.host||!NET.code)return;const live=Object.keys(NET.seats||{}).map(Number).filter(k=>NET.seats[k]).sort((a,b)=>a-b);
+  if(!live.length||live[0]!==NET.seat)return;
+  let won=false;try{const r=RR('meta/host');if(r.transaction){const res=await r.transaction(cur=>cur?undefined:NET.uid);won=res&&res.committed;}else{const cur=(await r.once('value')).val();if(!cur){await r.set(NET.uid);won=true;}}}catch(e){}
+  if(!won)return;await RR('meta').update({hs:NET.seat});becomeHost();}
+function becomeHost(){NET.host=true;NET.guest=false;hostDisconnectHooks();
+  listen(RR('ev'),'child_added',c=>{const e=c.val();c.ref.remove();if(e)hostEv(e);});listen(RR('pose'),'value',s=>{NET.poses=s.val()||{};});
+  $('#btnHostStart').hidden=false;$('#lbWait').hidden=true;renderSeats();
+  if(G&&G.net){for(const p of G.players){p.human=p.id===NET.seat;p.remote=!p.human&&!!(NET.seats&&NET.seats[p.id]);p.tx=null;if(!p.remote&&!p.human){p.task=null;p.goal=null;}}
+    if(G.state==='p5m'){clearInterval(vote&&vote.timer);vote=null;G.state='play';G.pt=phDur(G.phase);}
+    toast('👑 Host keluar. Sekarang kamu yang jadi host, shift tetap lanjut.','good');}
+  else toast('👑 Host keluar. Sekarang kamu host room ini.','good');}
 function enterLobby(){
   NET.on=true;showSc('scLobby');$('#lbCode').textContent=NET.code;$('#shareTxt').textContent='';
   $('#btnHostStart').hidden=!NET.host;$('#lbWait').hidden=NET.host;
-  listen(RR('seats'),'value',s=>{NET.seats=s.val()||{};renderSeats();});
+  listen(RR('seats'),'value',s=>{const v=s.val()||{};NET.seats=Array.isArray(v)?Object.assign({},v):v;renderSeats();});
   listen(RR('voice'),'value',s=>{NET.voice=s.val()||{};renderSeats();if(VOICE.on)syncPeers();});
   $('#voiceBtn').hidden=false;updVoiceBtn();
-  listen(RR('meta'),'value',s=>{const m=s.val();if(!m){if(NET.guest)netLost('Host menutup room.');return;}if(NET.guest&&m.status==='play'&&m.t2&&(!G||G.netStart!==m.t2))startGuest(m.t2);});
+  listen(RR('meta'),'value',s=>{const m=s.val();if(!m){if(NET.guest)netLost('Room ditutup.');return;}NET.hostSeat=hostSeatOf(m);renderSeats();if(NET.guest&&!m.host){setTimeout(tryClaimHost,400);return;}if(NET.guest&&m.status==='play'&&m.t2&&(!G||G.netStart!==m.t2))startGuest(m.t2);});
   listenNew('chat',c=>{const v=c.val();if(!v)return;renderChat({name:v.n,color:v.c},v.x,v.s===NET.seat);if(NET.host&&G&&G.net&&v.s>=0){const p=P(v.s);if(p&&isH(p)&&G.state==='play')botsReply(String(v.x),p);}});
   if(NET.host){listen(RR('ev'),'child_added',c=>{const e=c.val();c.ref.remove();if(e)hostEv(e);});listen(RR('pose'),'value',s=>{NET.poses=s.val()||{};});}
-  else{listenNew('feed',c=>{const f=c.val();if(f&&(f.to===-1||f.to===NET.seat))onFeed(f);});
-    listen(RR('snap'),'value',s=>{const v=s.val();if(v&&G&&G.net)applySnap(v);});
-    listen(RR('p5m'),'value',s=>{const v=s.val();if(v&&G&&G.net)onP5MData(v);});
-    listen(RR('end'),'value',s=>{const v=s.val();if(v&&G&&G.net)onEndData(v);});}
+  else{listenNew('feed',c=>{const f=c.val();if(f&&!NET.host&&(f.to===-1||f.to===NET.seat))onFeed(f);});
+    listen(RR('snap'),'value',s=>{const v=s.val();if(v&&G&&G.net&&!NET.host)applySnap(v);});
+    listen(RR('p5m'),'value',s=>{const v=s.val();if(v&&G&&G.net&&!NET.host)onP5MData(v);});
+    listen(RR('end'),'value',s=>{const v=s.val();if(v&&G&&G.net&&!NET.host)onEndData(v);});}
 }
 function renderSeats(){const box=$('#seats');box.innerHTML='';
   for(let i=0;i<5;i++){const st=NET.seats[i];const d=document.createElement('div');d.className='seat'+(st?' h':' bot')+(i===NET.seat?' me':'');
-    const b=document.createElement('b');b.textContent='FT'+(2021+i)+(i===0?' · host':'');if(st&&NET.voice&&NET.voice[i]){const v=document.createElement('i');v.className='vc';v.textContent='🎙️';b.appendChild(v);}const sp=document.createElement('span');sp.textContent=st?(st.name+(i===NET.seat?' (kamu)':'')):'Bot';d.append(b,sp);box.appendChild(d);}}
+    const b=document.createElement('b');b.textContent='FT'+(2021+i)+(st&&i===(NET.hostSeat||0)?' · host':'');if(st&&NET.voice&&NET.voice[i]){const v=document.createElement('i');v.className='vc';v.textContent=NET.voice[i]===2?'🔇':'🎙️';b.appendChild(v);}const sp=document.createElement('span');sp.textContent=st?(st.name+(i===NET.seat?' (kamu)':'')):'Bot';d.append(b,sp);box.appendChild(d);}}
 function leaveRoom(){voiceLeave();$('#voiceBtn').hidden=true;for(const [ref,ev,cb] of NET.refs){try{ref.off(ev,cb);}catch(e){}}NET.refs=[];
-  try{if(NET.host)RR().remove();else if(NET.code){RR('seats/'+NET.seat).remove();RR('pose/'+NET.seat).remove();}}catch(e){}
+  try{if(NET.code){const others=Object.keys(NET.seats||{}).filter(k=>+k!==NET.seat&&NET.seats[k]);if(NET.host&&!others.length)RR().remove();else{RR('seats/'+NET.seat).remove();RR('pose/'+NET.seat).remove();RR('voice/'+NET.seat).remove();if(NET.host)RR('meta/host').remove();}}}catch(e){}
   Object.assign(NET,{on:false,host:false,guest:false,code:null,seat:0,seats:{},poses:{},acc:{}});}
 function netLost(msg){const wasGame=G&&G.net;leaveRoom();clearInterval(vote&&vote.timer);for(const id of ['#ovP5M','#ovRole','#ovEnd'])$(id).style.display='none';document.body.classList.remove('dispm');hideDial();hideRadio();hideHelp();
   G.state='menu';cam.dist=430;cam.pitch=.45;$('#ovStart').style.display='flex';showSc('scOnline');onlineMsg(msg);if(wasGame)toast(msg,'bad');}
@@ -1353,31 +1771,34 @@ function makeInit(){const seats=NET.seats||{};const names=[],hum=[];const used=n
   NAMES.forEach(([n],i)=>{if(seats[i]){names.push(String(seats[i].name||('Driver '+(i+1))));hum.push(1);}else{let nm=n;if(used.has(nm.toLowerCase()))nm=spare.find(x=>!used.has(x.toLowerCase()))||nm;used.add(nm.toLowerCase());names.push(nm);hum.push(0);}});
   const botSeats=[];hum.forEach((h,i)=>{if(!h)botSeats.push(i);});
   const u=UNITS.map(([,,,,,cap,d0,d1])=>[+rnd(0,6.28).toFixed(3),+(cap*rnd(.03,.12)).toFixed(1),+(rnd(d0,d1)*CFG.drainK).toFixed(3),+rnd(0,6.28).toFixed(2)]);
-  return{slack:botSeats.length?pick(botSeats):-1,names,hum,u,w:randWorld()};}
+  return{slack:botSeats.length?pick(botSeats):-1,names,hum,u,w:randWorld(),d:Math.floor(Math.random()*3),gl:createGLAssignments(NAMES.map((_,i)=>i))};}
 async function hostStart(){const init=makeInit();
   await Promise.all(['p5m','end','snap','feed','ev','pose'].map(k=>RR(k).remove()));
-  await RR('init').set(init);const t2=Date.now();await RR('meta').update({status:'play',t2});
+  await RR('init').set(init);await RR('glAssignments').set(init.gl);const t2=Date.now();await RR('meta').update({status:'play',t2});
   $('#ovStart').style.display='none';$('#ovEnd').style.display='none';newGame(null,init);G.netStart=t2;showRoleCard();}
 async function startGuest(t2){const init=(await RR('init').once('value')).val();if(!init)return;
-  $('#ovStart').style.display='none';$('#ovEnd').style.display='none';$('#ovP5M').style.display='none';newGame(null,init);G.netStart=t2;showRoleCard();}
+  $('#ovStart').style.display='none';$('#ovEnd').style.display='none';$('#ovP5M').style.display='none';newGame(null,init);G.netStart=t2;showRoleCard();
+  try{const sn=(await RR('snap').once('value')).val();if(sn)applySnap(sn);const pm=(await RR('p5m').once('value')).val();if(pm&&!pm.closed){$('#ovRole').style.display='none';G.state='play';onP5MData(pm);}}catch(e){}}
 function sendPose(){const m=G.me;const T=m.task;RR('pose/'+NET.seat).set({x:Math.round(m.x),y:Math.round(m.y),a:+m.ang.toFixed(2),o:m.out?1:0,k:m.kmh||0,tt:T?T.type:'',tu:T?taskRef(T):-1,tp:T&&T.prog!=null?+T.prog.toFixed(1):0,td:T&&T.dur<90?T.dur:0});}
 const taskRef=T=>T.ref&&T.ref.cap?T.ref.id:(T.type==='rescue'&&T.ref?1000+T.ref.id:-1);
 const refOf=tu=>tu>=1000?G.players[tu-1000]:tu>=0?G.units[tu]:null;
-function smoothRemote(dt){const k=Math.min(1,dt*8);for(const p of G.players){if(p===G.me||p.tx==null||p.bd)continue;p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k;let d=p.ta-p.ang;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;p.ang+=d*k;}}
+function smoothRemote(dt){const k=Math.min(1,dt*8);for(const p of G.players){if(p===G.me||p.tx==null)continue;p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k;let d=p.ta-p.ang;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;p.ang+=d*k;}}
 function guestUpdate(dt){
   G.t+=dt;G.pt+=dt;unitsMove(dt);
   G.tipT-=dt;if(G.tipT<=0){G.tipT=rnd(70,95);showTip(pick(TIPS));}
   const me=G.me;
-  if(me.alive&&!me.bd){humanUpdate(me,dt);if(me.task)runTask(me,dt);}
+  if(me.alive){humanUpdate(me,dt);if(me.task)runTask(me,dt);}
   smoothRemote(dt);
   NET.poseT-=dt;if(NET.poseT<=0){NET.poseT=.12;sendPose();}
   NET.accT-=dt;if(NET.accT<=0){NET.accT=.3;flushAcc();}
 }
 function hostTick(dt){
   const ps=NET.poses||{};
-  for(const p of G.players){if(!p.remote)continue;
+  for(const p of G.players){
+    if(!p.remote&&p.id!==NET.seat&&NET.seats&&NET.seats[p.id]&&G.state!=='final'){p.remote=true;p.task=null;p.goal=null;p.out=false;releaseClaim(p);p.name=String(NET.seats[p.id].name||p.name);gtoast(`${p.code} (${p.name}) masuk lagi ke shift.`,'good');}
+    if(!p.remote)continue;
     if(!NET.seats||!NET.seats[p.id]){p.remote=false;p.task=null;p.out=false;p.goal=null;p.tx=null;gtoast(`${p.code} (${p.name}) keluar, digantikan bot.`,'bad');continue;}
-    const q=ps[p.id];if(!q||p.bd)continue;
+    const q=ps[p.id];if(!q)continue;
     if(!p.trap){p.tx=q.x;p.ty=q.y;p.ta=q.a;}
     p.out=!!q.o;p.kmh=q.k;
     p.task=q.tt?{type:q.tt,ref:refOf(q.tu),prog:q.tp||0,dur:q.td||99,t:0,L:0,remote:1}:null;}
@@ -1388,22 +1809,22 @@ function hostSnap(){
   const s={t:+G.t.toFixed(2),ph:G.phase,pt:+G.pt.toFixed(2),fs:Math.round(G.fs.stock),
     u:G.units.map(u=>[Math.round(u.fuel),u.on?1:0,u.lit?1:0,u.claim!=null?u.claim:-1,+u.ph.toFixed(2)]),
     p:G.players.map(p=>{const T=p.task;return[Math.round(p.x),Math.round(p.y),+p.ang.toFixed(2),p.out?1:0,p.bd?1:0,p.trap?1:0,p.points,p.fills,Math.round(p.litres),p.tkDone,p.tkLost,p.sp,T?T.type:'',T?taskRef(T):-1,T&&T.dur<90?+(((T.prog!=null?T.prog:T.t)/T.dur)).toFixed(2):0,Math.round(p.ft),p.helpReq?1:0];}),
-    tk:Object.values(G.tickets).map(k=>[k.u.id,k.who,k.copied?1:0])};
+    tk:Object.values(G.tickets).map(k=>[k.u.id,k.who,k.copied?1:0,k.info!=null?k.info:-1]),wx:G.wx||0,nm:G.players.map(p=>p.name)};
   if(!s.tk.length)s.tk=0;RR('snap').set(s);}
 function applySnap(v){
-  G.t=v.t;G.phase=v.ph;G.pt=v.pt;G.fs.stock=v.fs;
+  G.t=v.t;G.phase=v.ph;G.pt=v.pt;G.fs.stock=v.fs;if((v.wx||0)!==(G.wx||0))setWx(v.wx||0);if(v.nm)v.nm.forEach((n,i)=>{const q=G.players[i];if(q&&n&&q.name!==n){q.name=String(n);q.lbKey='';}});
   (v.u||[]).forEach((a,i)=>{const u=G.units[i];if(!u)return;u.fuel=a[0];const on=!!a[1],lit=!!a[2];if(on!==u.on||lit!==u.lit){u.on=on;u.lit=lit;unitVis(u);}u.claim=a[3]>=0?a[3]:null;if(u.amp&&a[4]!=null){u.ph=a[4];placeUnit(u);}});
   const me=G.me;
   (v.p||[]).forEach((a,i)=>{const p=G.players[i];if(!p)return;const [x,y,ang,out,bd,trap,pts,fills,lit,tkD,tkL,sp,tt,tu,tp,ft,hr]=a;
     p.points=pts;p.fills=fills;p.litres=lit;p.tkDone=tkD;p.tkLost=tkL;p.sp=sp;p.helpReq=!!hr;
     if(p===me){
-      if(bd&&!p.bd){p.bd=true;p.task=null;p.out=false;hideDial();hideRadio();p.x=x;p.y=y;p.ang=ang;setTimeout(enterDispatch,50);}
+      if(bd&&!p.bd){p.bd=true;p.task=null;p.out=false;hideDial();hideRadio();p.x=x;p.y=y;p.ang=ang;setTimeout(()=>toast('🟥 Kamu kena SP1: tetap bisa jalan dan kirim Info Teman, tapi tidak bisa mengisi.','bad'),400);}
       setTrap(p,!!trap);
       return;}
-    const far=Math.hypot(p.x-x,p.y-y)>220;p.tx=x;p.ty=y;p.ta=ang;if(far||bd||trap){p.x=x;p.y=y;p.ang=ang;}
+    const far=Math.hypot(p.x-x,p.y-y)>220||(bd&&!p.bd);p.tx=x;p.ty=y;p.ta=ang;if(far||trap){p.x=x;p.y=y;p.ang=ang;}
     p.out=!!out;p.bd=!!bd;p.ft=ft;setTrap(p,!!trap);
     p.task=tt?{type:tt,ref:refOf(tu),prog:tp,dur:1,t:0}:null;});
-  G.tickets={};for(const [u,who,cp] of (v.tk||[]))G.tickets[u]={u:G.units[u],who,copied:!!cp,t0:G.t};
+  G.tickets={};for(const [u,who,cp,inf] of (v.tk||[]))G.tickets[u]={u:G.units[u],who,copied:!!cp,t0:G.t,info:inf!=null&&inf>=0?inf:null};
 }
 function hostEv(e){if(!G||!G.net||G.state==='menu'||G.state==='final')return;const p=P(e.s);if(!p)return;const u=e.u!=null&&e.u>=0?G.units[e.u]:null;
   switch(e.t){
@@ -1412,9 +1833,10 @@ function hostEv(e){if(!G||!G.net||G.state==='menu'||G.state==='final')return;con
     case'fd':if(u){p.fills++;p.litres+=(+e.L||0);p.pl+=(+e.L||0);scoreFill(p,u);}break;
     case'boom':if(u)u.fuel=Math.max(0,u.fuel-(+e.L||0));break;
     case'vote':if(vote&&!vote.done&&e.v!=null)vote.remote[p.id]=e.v;break;
+    case'info':{const q=P(e.to);if(u&&q)hostInfo(p,q,u);break;}
     case'copy':{const k=G.tickets[e.u];if(k&&k.who===p.id)k.copied=true;break;}
     case'help':if(p.trap&&!p.helpReq)requestHelp(p);break;
-    case'resc':{const v=P(e.v);if(v&&v.trap&&!p.bd&&!p.trap)freeTrapped(v,p);break;}
+    case'resc':{const v=P(e.v);if(v&&v.trap&&!p.trap)freeTrapped(v,p);break;}
   }}
 function onP5MData(d){
   if(d.id!==G.p5mId){G.p5mId=d.id;G.p5mRes=null;if(G.state==='play')G.state='p5m';
@@ -1426,17 +1848,31 @@ function onP5MData(d){
 }
 function onEndData(v){if(G.endId===v.id||!G.netStart)return;G.endId=v.id;G.state='final';hideDial();hideRadio();hideHelp();$('#ovP5M').style.display='none';showFinal(v);}
 /* ---------- ngobrol langsung (WebRTC) ---------- */
-/* Kredensial TURN TIDAK ditaruh di file ini. Kalau butuh relay (jaringan seluler ketat), sediakan endpoint milikmu
-   yang mengembalikan array iceServers (isi TURN_URL) atau definisikan window.FUEL_RUSH_ICE sebelum script ini. Tanpa itu
-   dipakai STUN publik saja; kalau suara gagal tersambung, game tetap jalan tanpa suara. */
-const TURN_URL='https://game-yousafe.metered.live/api/v1/turn/credentials?apiKey=88eed9d66d65f0c6a86687c512cd14d0b5d8';
-const VOICE={on:false,muted:false,stream:null,pcs:{},audios:{},pend:{},ice:null};
-async function iceServers(){if(VOICE.ice)return VOICE.ice;let sv=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
-  if(Array.isArray(window.FUEL_RUSH_ICE))sv=sv.concat(window.FUEL_RUSH_ICE);
-  if(TURN_URL){try{const r=await fetch(TURN_URL);const j=await r.json();if(Array.isArray(j))sv=sv.concat(j);}catch(e){}}VOICE.ice=sv;return sv;}
+/* TURN (relay suara untuk data seluler) diambil dari Cloudflare Worker milikmu sendiri.
+   File ini TIDAK menyimpan key/token apa pun: Worker yang memegang token rahasia dan hanya mengembalikan
+   kredensial sementara. Isi TURN_URL dengan alamat Worker (contoh https://fuel-turn.namamu.workers.dev).
+   Kalau kosong atau Worker gagal, voice tetap jalan lewat STUN saja (umumnya lancar di WiFi). */
+const TURN_URL='';
+const VOICE={on:false,muted:false,stream:null,pcs:{},audios:{},pend:{},ice:null,iceT:0};
+const VOICE_KBPS=20;
+async function iceServers(){if(VOICE.ice&&Date.now()-VOICE.iceT<3*3600e3)return VOICE.ice;let sv=[{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.l.google.com:19302'}];let relay=false;
+  if(Array.isArray(window.FUEL_RUSH_ICE)){sv=sv.concat(window.FUEL_RUSH_ICE);relay=true;}
+  if(TURN_URL){try{const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort();}catch(e){}},5000);
+    const r=await fetch(TURN_URL,{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(tm);const j=await r.json();
+    const list=Array.isArray(j)?j:Array.isArray(j&&j.iceServers)?j.iceServers:j&&j.iceServers?[j.iceServers]:[];
+    for(const e of list){if(!e||!e.urls)continue;const urls=(Array.isArray(e.urls)?e.urls:[e.urls]).filter(u=>!/:53(\?|$)/.test(u));if(urls.length){sv.push(Object.assign({},e,{urls}));relay=true;}}}catch(e){}}
+  VOICE.relay=relay;VOICE.ice=sv;VOICE.iceT=Date.now();return sv;}
+/* hemat kuota: suara kualitas telepon + DTX (diam = hampir 0 data) */
+function slimSdp(sdp){try{const m=sdp.match(/a=rtpmap:(\d+) opus\/48000/i);if(!m)return sdp;const pt=m[1];const re=new RegExp('a=fmtp:'+pt+' ([^\\r\\n]*)');
+  if(re.test(sdp))return sdp.replace(re,(all,par)=>{const kv=par.split(';').filter(x=>x&&!/^(maxaveragebitrate|usedtx|stereo)=/.test(x.trim()));kv.push('maxaveragebitrate='+VOICE_KBPS*1000,'usedtx=1','stereo=0');return 'a=fmtp:'+pt+' '+kv.join(';');});
+  return sdp.replace(m[0],m[0]+'\r\na=fmtp:'+pt+' maxaveragebitrate='+VOICE_KBPS*1000+';usedtx=1;stereo=0');}catch(e){return sdp;}}
+function capSender(pc){try{for(const s of pc.getSenders()){if(!s.track&&!s._fr)continue;s._fr=1;const p=s.getParameters();if(!p.encodings||!p.encodings.length)continue;p.encodings[0].maxBitrate=VOICE_KBPS*1000;s.setParameters(p).catch(()=>{});}}catch(e){}}
 function updVoiceBtn(){const b=$('#voiceBtn'),l=$('#lbVoice');b.classList.toggle('on',VOICE.on&&!VOICE.muted);b.classList.toggle('mute',VOICE.on&&VOICE.muted);b.textContent=VOICE.on&&VOICE.muted?'🔇':'🎙️';
   l.classList.toggle('on',VOICE.on&&!VOICE.muted);l.classList.toggle('mute',VOICE.on&&VOICE.muted);l.textContent=!VOICE.on?'🎙️ Gabung obrolan suara':VOICE.muted?'🔇 Mic mati (tap untuk nyalakan)':'🎙️ Suara aktif (tap untuk mute)';}
-function voiceMute(m){VOICE.muted=m;if(VOICE.stream)VOICE.stream.getAudioTracks().forEach(t=>t.enabled=!m);updVoiceBtn();toast(m?'🔇 Mic dimatikan':'🎙️ Mic menyala','good');}
+function voiceMute(m){VOICE.muted=m;const tr=VOICE.stream?VOICE.stream.getAudioTracks()[0]:null;if(tr)tr.enabled=!m;
+  for(const k in VOICE.pcs){try{for(const s of VOICE.pcs[k].getSenders())if(s._fr||s.track)s.replaceTrack(m?null:tr).catch(()=>{});}catch(e){}}
+  try{if(NET.code)RR('voice/'+NET.seat).set(m?2:1);}catch(e){}
+  updVoiceBtn();toast(m?'🔇 Mic dimatikan (suara tidak dikirim)':'🎙️ Mic menyala','good');}
 async function voiceTap(){
   if(!NET.on||!NET.code){toast('Ngobrol langsung hanya bisa di mode online.','bad');return;}
   if(VOICE.on){voiceMute(!VOICE.muted);return;}
@@ -1446,7 +1882,7 @@ async function voiceTap(){
   VOICE.on=true;VOICE.muted=false;
   await RR('rtc/'+NET.seat).remove();
   listen(RR('rtc/'+NET.seat),'child_added',c=>{const m=c.val();c.ref.remove();if(m)onSignal(m).catch(()=>{});});
-  await RR('voice/'+NET.seat).set(true);RR('voice/'+NET.seat).onDisconnect().remove();
+  await RR('voice/'+NET.seat).set(1);RR('voice/'+NET.seat).onDisconnect().remove();
   for(const a of Object.values(VOICE.audios))a.play().catch(()=>{});
   if(Music.C&&Music.master)Music.master.gain.setTargetAtTime(Music.on?.05:0,Music.C.currentTime,.3);
   updVoiceBtn();toast('🎙️ Kamu masuk obrolan suara. Tap tombolnya lagi untuk mute.','good');syncPeers();}
@@ -1456,17 +1892,17 @@ function syncPeers(){if(!VOICE.on)return;const vs=NET.voice||{};
 function sig(to,m){m.from=NET.seat;RR('rtc/'+to).push(m);}
 async function makePC(sid,initiator){
   const pc=new RTCPeerConnection({iceServers:await iceServers()});if(VOICE.pcs[sid]&&VOICE.pcs[sid]!==pc)try{VOICE.pcs[sid].close();}catch(e){}VOICE.pcs[sid]=pc;
-  if(VOICE.stream)VOICE.stream.getTracks().forEach(t=>pc.addTrack(t,VOICE.stream));
+  if(VOICE.stream)VOICE.stream.getTracks().forEach(t=>{const s=pc.addTrack(t,VOICE.stream);s._fr=1;if(VOICE.muted)s.replaceTrack(null).catch(()=>{});});
   pc.onicecandidate=e=>{if(e.candidate)sig(sid,{type:'ice',c:JSON.parse(JSON.stringify(e.candidate))});};
   pc.ontrack=e=>{let a=VOICE.audios[sid];if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a);VOICE.audios[sid]=a;}a.srcObject=e.streams[0];a.volume=(window.__VV==null?1:window.__VV);a.play().catch(()=>{});};
   pc.onconnectionstatechange=()=>{const st=pc.connectionState;const nm=G&&G.players&&G.players[sid]?G.players[sid].name:'FT'+(2021+sid);
-    if(st==='connected'&&!pc._ok){pc._ok=1;toast(`🔊 Tersambung suara dengan ${nm}`,'good');}
-    if(st==='failed'&&!pc._fail){pc._fail=1;toast(`Suara ke ${nm} gagal tersambung. Coba pakai WiFi.`,'bad');}};
-  if(initiator){const o=await pc.createOffer();await pc.setLocalDescription(o);sig(sid,{type:'offer',sdp:o.sdp});}
+    if(st==='connected'&&!pc._ok){pc._ok=1;capSender(pc);toast(`🔊 Tersambung suara dengan ${nm}`,'good');}
+    if(st==='failed'&&!pc._fail){pc._fail=1;toast(VOICE.relay?`Suara ke ${nm} gagal tersambung. Coba gabung ulang.`:`Suara ke ${nm} gagal tersambung (relay TURN belum dipasang). Coba pakai WiFi.`,'bad');}};
+  if(initiator){const o=await pc.createOffer();const sd=slimSdp(o.sdp);await pc.setLocalDescription({type:'offer',sdp:sd});sig(sid,{type:'offer',sdp:sd});}
   return pc;}
 async function flushIce(sid){const pc=VOICE.pcs[sid];const q=VOICE.pend[sid]||[];VOICE.pend[sid]=[];for(const c of q){try{await pc.addIceCandidate(c);}catch(e){}}}
 async function onSignal(m){if(!VOICE.on)return;const f=m.from;
-  if(m.type==='offer'){const pc=await makePC(f,false);await pc.setRemoteDescription({type:'offer',sdp:m.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);sig(f,{type:'answer',sdp:a.sdp});await flushIce(f);}
+  if(m.type==='offer'){const pc=await makePC(f,false);await pc.setRemoteDescription({type:'offer',sdp:m.sdp});const a=await pc.createAnswer();const sd=slimSdp(a.sdp);await pc.setLocalDescription({type:'answer',sdp:sd});sig(f,{type:'answer',sdp:sd});await flushIce(f);}
   else if(m.type==='answer'){const pc=VOICE.pcs[f];if(pc&&!pc.currentRemoteDescription){await pc.setRemoteDescription({type:'answer',sdp:m.sdp});await flushIce(f);}}
   else if(m.type==='ice'){const pc=VOICE.pcs[f];if(pc&&pc.remoteDescription){try{await pc.addIceCandidate(m.c);}catch(e){}}else (VOICE.pend[f]=VOICE.pend[f]||[]).push(m.c);}}
 function closePC(sid){const pc=VOICE.pcs[sid];if(pc)try{pc.close();}catch(e){}delete VOICE.pcs[sid];const a=VOICE.audios[sid];if(a){a.srcObject=null;a.remove();}delete VOICE.audios[sid];}
@@ -1481,32 +1917,36 @@ $('#btnLeave').addEventListener('click',()=>{leaveRoom();showSc('scOnline');});
 $('#btnHostStart').addEventListener('click',()=>{if(NET.host)hostStart();});
 $('#btnShare').addEventListener('click',()=>{const url=location.origin+location.pathname+'?room='+NET.code;$('#shareTxt').textContent=url;try{navigator.clipboard.writeText(url).then(()=>{$('#btnShare').textContent='Link tersalin ✓';},()=>{});}catch(e){}});
 addEventListener('beforeunload',()=>{if(NET.on)leaveRoom();});
-const STORY=['Site tambang, pukul 18.00. Listrik padam total. Semua genset, tower lamp, dan unit kerja mati, dan pagi nanti produksi harus jalan lagi.','Lima fuel truck turun shift, FT2021 sampai FT2025. Urutannya wajib: isi genset dulu, nyalakan TL, baru isi unit kerja di tiga cluster. Dispatcher memberi request ke tiap FT, tekan Copy lalu isi.','Tiga fase, masing-masing tiga menit. GL akan memanggil P5M setelah fase pertama dan kedua. Di fase terakhir tanah bisa longsor, jadi saling jaga dan saling bantu.'];
+const STORY=['Site tambang, pukul 18.00. Listrik padam total. Semua genset, tower lamp, dan unit kerja mati, dan pagi nanti produksi harus jalan lagi.','Lima fuel truck turun shift, FT2021 sampai FT2025. Urutannya wajib: isi genset dulu, nyalakan TL, baru isi unit kerja di tiga cluster. Dispatcher memberi request ke tiap FT, tekan Copy lalu isi.','Tiga fase: lima, empat, lalu tiga menit. GL memanggil P5M setelah fase pertama dan kedua. Yang kena SP1 tidak boleh mengisi, tapi tetap bisa keliling dan memberi info ke teman. Di fase terakhir tanah bisa longsor, jadi saling jaga dan saling bantu.'];
 const STORYH=['18.00 · Site tambang','Tugas malam ini','Aturan shift'];
-if(/[?&]debug=1/.test(location.search))window.__FR={G:()=>G,update,render,hud,startP5M,finishShift,trapOne,requestHelp,freeTrapped,startTask,startRescueNearest,dialTap,castVote,finishVote,resumeP5M,hostEv,applySP1,lockOf,CFG,NET,P,angD,DIALW,stats,showFinal,hostSnap,applySnap,begin,doAct,humanActs,pickTarget,hostStart};
+if(/[?&]debug=1/.test(location.search))window.__FR={G:()=>G,update,render,hud,startP5M,finishShift,trapOne,requestHelp,freeTrapped,startTask,startRescueNearest,dialTap,castVote,finishVote,resumeP5M,hostEv,applySP1,lockOf,CFG,NET,P,angD,DIALW,stats,showFinal,hostSnap,applySnap,begin,doAct,humanActs,pickTarget,hostStart,rebuildWorld,newGame,cam,setTrap,DIFFS,openMap,closeMap,hostInfo,sendInfo,infoUnitNear,createGLAssignments,getGLLine,glLineFor,GL_LINES_1,GL_LINES_2,stCol,makeInit,geo:()=>({ROADS,WS,FSP,OBST,PITS,DUMP,ROMP,HRMP,POND,SUMPS,LIGHTS,UNITS,W,H}),roadD,terrainH,collide,voiceMute,slimSdp,iceServers,VOICE};
 /* ---------- pengaturan: volume, lanjut, keluar ---------- */
 (function(){
-  let st={m:1,v:1};
-  try{const j=JSON.parse(localStorage.getItem('fr_set')||'{}');if(typeof j.m==='number')st.m=j.m;if(typeof j.v==='number')st.v=j.v;}catch(e){}
+  let st={m:1,v:1,s:1};
+  try{const j=JSON.parse(localStorage.getItem('fr_set')||'{}');if(typeof j.m==='number')st.m=j.m;if(typeof j.v==='number')st.v=j.v;if(typeof j.s==='number')st.s=j.s;}catch(e){}
+  SFX.vol=st.s;
   window.__MV=st.m;window.__VV=st.v;
   const save=()=>{try{localStorage.setItem('fr_set',JSON.stringify(st));}catch(e){}};
   const ov=document.createElement('div');ov.className='ov';ov.id='ovSet';
   ov.innerHTML=`<div class="card setCard"><h2>⚙️ Pengaturan</h2>
     <label class="setRow"><span>🎵 Volume musik <b id="setMv"></b></span><input type="range" id="setM" min="0" max="100" step="5"></label>
+    <label class="setRow"><span>🔔 Efek suara <b id="setSv"></b></span><input type="range" id="setS" min="0" max="100" step="5"></label>
     <label class="setRow"><span>🎙️ Volume suara teman <b id="setVv"></b></span><input type="range" id="setV" min="0" max="100" step="5"></label>
     <button class="ghost setMute" id="setMus"></button>
     <button class="big" id="setResume">Lanjut</button>
     <button class="ghost setExit" id="setExit">Keluar ke menu</button></div>`;
   document.body.appendChild(ov);
+  const horn=document.createElement('button');horn.id='hornBtn';horn.setAttribute('aria-label','Klakson');horn.textContent='📯';horn.addEventListener('click',()=>{sfx('horn');});document.getElementById('sideBtns').appendChild(horn);
   const gear=document.createElement('button');gear.id='setBtn';gear.setAttribute('aria-label','Pengaturan');gear.textContent='⚙️';
   document.getElementById('sideBtns').appendChild(gear);
   const gear2=document.createElement('button');gear2.id='setBtnMenu';gear2.setAttribute('aria-label','Pengaturan');gear2.textContent='⚙️';
   document.getElementById('ovStart').appendChild(gear2);
-  const sync=()=>{$('#setM').value=Math.round(st.m*100);$('#setV').value=Math.round(st.v*100);$('#setMv').textContent=Math.round(st.m*100)+'%';$('#setVv').textContent=Math.round(st.v*100)+'%';$('#setMus').textContent=Music.on?'🔊 Musik: nyala':'🔇 Musik: mati';};
+  const sync=()=>{$('#setS').value=Math.round(st.s*100);$('#setSv').textContent=Math.round(st.s*100)+'%';$('#setM').value=Math.round(st.m*100);$('#setV').value=Math.round(st.v*100);$('#setMv').textContent=Math.round(st.m*100)+'%';$('#setVv').textContent=Math.round(st.v*100)+'%';$('#setMus').textContent=Music.on?'🔊 Musik: nyala':'🔇 Musik: mati';};
   function applyM(){window.__MV=st.m;if(Music.C)Music.master.gain.setTargetAtTime(Music.on?.16*st.m:0,Music.C.currentTime,.1);}
   function applyV(){window.__VV=st.v;for(const k in VOICE.audios){try{VOICE.audios[k].volume=st.v;}catch(e){}}}
   $('#setM').addEventListener('input',e=>{st.m=e.target.value/100;applyM();save();sync();if(st.m>0&&!Music.on){Music.toggle();$('#musBtn').textContent='🔊';sync();}});
   $('#setV').addEventListener('input',e=>{st.v=e.target.value/100;applyV();save();sync();});
+  $('#setS').addEventListener('input',e=>{st.s=e.target.value/100;SFX.vol=st.s;if(SFX.g)SFX.g.gain.value=.55*st.s;save();sync();sfx('pop');});
   $('#setMus').addEventListener('click',()=>{if(!Music.C)Music.start();$('#musBtn').textContent=Music.toggle()?'🔊':'🔇';applyM();sync();});
   let paused=false;
   function open(){if(ov.style.display==='flex')return;sync();const inGame=G&&G.state!=='menu';
