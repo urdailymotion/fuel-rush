@@ -2456,8 +2456,10 @@ function onEndData(v){if(G.endId===v.id||!G.netStart)return;G.endId=v.id;G.state
 /* TURN (relay suara untuk data seluler) diambil dari Cloudflare Worker milikmu sendiri.
    File ini TIDAK menyimpan key/token apa pun: Worker yang memegang token rahasia dan hanya mengembalikan
    kredensial sementara. Isi TURN_URL dengan alamat Worker (contoh https://fuel-turn.namamu.workers.dev).
-   Kalau kosong atau Worker gagal, voice tetap jalan lewat STUN saja (umumnya lancar di WiFi). */
+   Kalau TURN_URL kosong, dipakai relay publik gratis Open Relay (metered.ca). Username/password-nya memang
+   dibagikan terbuka oleh penyedianya untuk semua orang, jadi bukan rahasia akun siapa pun. */
 const TURN_URL='';
+const PUBLIC_TURN=[{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
 const VOICE={on:false,muted:false,stream:null,pcs:{},audios:{},pend:{},ice:null,iceT:0};
 const VOICE_KBPS=20;
 async function iceServers(){if(VOICE.ice&&Date.now()-VOICE.iceT<3*3600e3)return VOICE.ice;let sv=[{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.l.google.com:19302'}];let relay=false;
@@ -2466,6 +2468,7 @@ async function iceServers(){if(VOICE.ice&&Date.now()-VOICE.iceT<3*3600e3)return 
     const r=await fetch(TURN_URL,{cache:'no-store',signal:ac?ac.signal:undefined});clearTimeout(tm);const j=await r.json();
     const list=Array.isArray(j)?j:Array.isArray(j&&j.iceServers)?j.iceServers:j&&j.iceServers?[j.iceServers]:[];
     for(const e of list){if(!e||!e.urls)continue;const urls=(Array.isArray(e.urls)?e.urls:[e.urls]).filter(u=>!/:53(\?|$)/.test(u));if(urls.length){sv.push(Object.assign({},e,{urls}));relay=true;}}}catch(e){}}
+  if(!relay){sv=sv.concat(PUBLIC_TURN);relay=true;}
   VOICE.relay=relay;VOICE.ice=sv;VOICE.iceT=Date.now();return sv;}
 /* hemat kuota: suara kualitas telepon + DTX (diam = hampir 0 data) */
 function slimSdp(sdp){try{const m=sdp.match(/a=rtpmap:(\d+) opus\/48000/i);if(!m)return sdp;const pt=m[1];const re=new RegExp('a=fmtp:'+pt+' ([^\\r\\n]*)');

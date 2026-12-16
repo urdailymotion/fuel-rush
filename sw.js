@@ -1,5 +1,5 @@
 // Fuel Rush: Night Shift - service worker
-const CACHE = 'fuel-rush-v10';
+const CACHE = 'fuel-rush-v11';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
