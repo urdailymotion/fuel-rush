@@ -1353,7 +1353,7 @@ function newGame(role,init,keepWorld){
   const glAsg=init&&init.gl?init.gl:createGLAssignments(players.map(p=>p.id));
   G={diff:init&&init.d!=null?init.d:Math.floor(Math.random()*3),gl:glAsg,t:0,phase:1,pt:0,tickets:{},tkT:1.5,follow:null,overview:false,tipT:12,chatT:rnd(15,25),viol:0,players,units,fs:{x:FSP.x,y:FSP.y,stock:init&&init.fs?init.fs:Math.round(rnd(55000,65000))},vd:{st:'off',x:0,y:0,ang:0},vdPlan:[{ph:2,at:8},{ph:3,at:8}],slides:[{pt:25,done:false},{pt:100,done:false}],wx:0,wxDone:0,state:'play',histT:0,net:!!init,me:players[mySeat],hudT:0,actKey:''};
   for(const u of units){makeUnit(u);}
-  buildObst(units);
+  buildObst(units);buildSlideSpots();G.slMesh=null;
   G.vdMesh=makeVendor();G.vdOb={x:-9999,y:-9999,r:30,n:'truk vendor'};OBST.push(G.vdOb);
   for(const u of units){if(u.amp)placeUnit(u);if(u.mv)initMover(u);unitVis(u);u.lb=mkLabel();u.lbKey='';}
   players.forEach((p,i)=>{const q=loc(WS,SHA,-15,SH_BAYS[P_BAYS[i]]);p.x=q.x;p.y=q.y;p.ang=SHA;});
@@ -1397,11 +1397,16 @@ function moverStep(u,dt){if(!u.on){u.moving=false;return;}
   const wp=u.path[0];const last=u.path.length===1;const dx0=wp.x-u.x,dy0=wp.y-u.y;const d0=Math.hypot(dx0,dy0)||1;
   let tx=wp.x,ty=wp.y;if(!last){const lx=dy0/d0,ly=-dx0/d0;tx+=lx*16;ty+=ly*16;}/* jalur kiri */
   const dx=tx-u.x,dy=ty-u.y,d=Math.hypot(dx,dy)||1;if(d<(last?8:30)){u.path.shift();return;}
-  /* berhenti kalau ada kendaraan tepat di depan */
-  const c=Math.cos(u.ang),s=Math.sin(u.ang);let block=false;
-  for(const p of G.players){if(!p.alive)continue;const ex=p.x-u.x,ey=p.y-u.y,f=ex*c+ey*s,sd=Math.abs(-ex*s+ey*c);if(f>20&&f<95&&sd<34){block=true;break;}}
-  if(!block)for(const o of G.units){if(o===u||!o.mv)continue;const ex=o.x-u.x,ey=o.y-u.y,f=ex*c+ey*s,sd=Math.abs(-ex*s+ey*c);if(f>20&&f<100&&sd<30&&o.id<u.id){block=true;break;}}
-  if(block&&(u.blockT+=dt)<6){u.moving=false;return;}if(!block)u.blockT=0;
+  /* berhenti kalau ada kendaraan di depan / samping depan — tidak pernah menembus FT */
+  const c=Math.cos(u.ang),s=Math.sin(u.ang);let blk=null;
+  for(const p of G.players){if(!p.alive)continue;const ex=p.x-u.x,ey=p.y-u.y,f=ex*c+ey*s,sd=Math.abs(-ex*s+ey*c);if((f>-30&&f<110&&sd<40)||Math.hypot(ex,ey)<58){blk=p;break;}}
+  if(!blk)for(const o of G.units){if(o===u||!o.mv)continue;const ex=o.x-u.x,ey=o.y-u.y,f=ex*c+ey*s,sd=Math.abs(-ex*s+ey*c);if(f>15&&f<115&&sd<36){blk=o;break;}}
+  if(u.rev>0){u.rev-=dt;u.moving=true;u.x-=c*22*dt;u.y-=s*22*dt;placeUnit(u);return;}
+  if(blk){u.blockT=(u.blockT||0)+dt;u.moving=false;u.blockBy=blk;
+    if(blk.mv&&blk.blockBy===u&&u.id>blk.id&&u.blockT>1.5){u.rev=1.6;u.blockT=0;}
+    if(u.blockT>1.2&&G.me&&dist(G.me,u)<380&&G.t>(u.honkT||0)){u.honkT=G.t+5;sfx('horn');if(blk===G.me)nearToast(u,`📯 ${u.name} minta jalan`,'');}
+    return;}
+  u.blockT=0;u.blockBy=null;
   u.moving=true;const sp=MVSPD[u.tp]||60;let a=Math.atan2(dy,dx),da=a-u.ang;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;u.ang+=da*Math.min(1,dt*3);
   const k=Math.min(d,sp*dt*Math.max(.25,Math.cos(da)));u.x+=Math.cos(u.ang)*k;u.y+=Math.sin(u.ang)*k;placeUnit(u);}
 
@@ -1434,7 +1439,8 @@ function collide(p){
 }
 function toast(msg,cls){if(/^⛰️|^🆘/.test(msg))sfx('alarm');else if(/^💡/.test(msg))sfx('lit');const box=$('#toasts');const d=document.createElement('div');d.className='toast '+(cls||'');d.textContent=msg;box.prepend(d);while(box.children.length>2)box.lastChild.remove();setTimeout(()=>d.remove(),3400);}
 /* ---------- tasks ---------- */
-const fillDur=u=>Math.round(clamp(8+u.cap/100,9,18));
+const FILL_T={GS:8,TL:8,DT:10,EX:15,DZ:8,GR:8,WT:10,MF:8};
+const fillDur=u=>Math.max(4,(FILL_T[u.tp]||10)*Math.max(.45,(u.cap-u.fuel)/u.cap));
 function startTask(p,type,ref){
   const T={type,ref,t:0,dur:1.5,L:0};
   if(type==='fillFT'){T.dur=clamp(2.5+(CFG.ftCap-p.ft)/2000,3,11);T.prog=0;T.f0=p.ft;T.zw=DIALW;T.lane=laneAt(p);}
@@ -1523,6 +1529,34 @@ function trapOne(){const c=act().filter(p=>!p.trap);if(c.length<2)return;const f
   if(v.task)endTask(v);v.goal=null;releaseClaim(v);for(const id in G.tickets)if(G.tickets[id].who===v.id){delete G.tickets[id];hideRadioFor(v);}
   v.out=false;v.trapT=0;v.helpAt=rnd(2,4);v.helpReq=false;setTrap(v,true);
   gtoast(`⛰️ Longsor! ${v.code} (${v.name}) terjebak di ${areaName(v)}.`,'bad');}
+/* ---------- longsor: hanya di dinding pit / timbunan, ada tanda 5 detik dulu ---------- */
+let SLIDE_SPOTS=[];
+function buildSlideSpots(){SLIDE_SPOTS=[];const add=(e,k,n,name)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.2;const x=e.x+Math.cos(a)*e.rx*k,y=e.y+Math.sin(a)*e.ry*k;
+    if(roadD(x,y)<RW+55||ENTR.some(q=>Math.hypot(q.x-x,q.y-y)<130)||x<60||y<60||x>W-60||y>H-60)continue;SLIDE_SPOTS.push({x,y,name});}};
+  PITS.forEach((p,i)=>add(p,.8,10,'dinding Pit '+'ABC'[i]));add(DUMP,.78,8,'lereng Disposal');add(STOCK,1.15,5,'timbunan ROM');}
+const SL_WARN=5,SL_R=85;
+function slideMark(){if(G.slMesh)return G.slMesh;const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:'#ff5a3c',transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.scale.setScalar(SL_R);g.add(ring);
+  const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');x.fillStyle='#f2b233';x.beginPath();x.moveTo(64,8);x.lineTo(122,116);x.lineTo(6,116);x.closePath();x.fill();x.fillStyle='#111';x.font='900 72px Arial';x.textAlign='center';x.fillText('!',64,104);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));sp.scale.set(34,34,1);sp.position.y=55;g.add(sp);
+  const fall=[];for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),mat('#7d6d5a'));r.scale.setScalar(rnd(3,6));g.add(r);fall.push(r);}
+  g.userData={ring,sp,fall};g.visible=false;dyn.add(g);G.slMesh=g;return g;}
+function startSlide(s){const cand=act().filter(p=>!p.trap&&!((p.imT||0)>G.t||isOn(p,'engine')));
+  let best=null,bd=1e9;for(const p of cand)for(const q of SLIDE_SPOTS){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<bd){bd=d;best=q;}}
+  if(!best||bd>260){if((s.tries=(s.tries||0)+1)<6){s.done=false;s.pt=G.pt+8;}return;}
+  G.slide={x:best.x,y:best.y,t:SL_WARN,name:best.name};sfx('boom');
+  gtoast(`⚠️ Tanda longsor di ${best.name}! Menjauh dari area bertanda.`,'bad');
+  for(const b of G.players)if(!isH(b)&&b.alive&&!b.trap&&dist(b,best)<SL_R+60)b.slReact=Math.random()<.65?rnd(1,3.2):null;}
+function slideTick(dt){const S=G.slide;if(!S)return;S.t-=dt;
+  for(const b of G.players){if(b.slReact==null||isH(b))continue;b.slReact-=dt;if(b.slReact<=0){b.slReact=null;if(dist(b,S)<SL_R+30){if(b.task)endTask(b);releaseClaim(b);const a=Math.atan2(b.y-S.y,b.x-S.x);b.goal={type:'wander',x:S.x+Math.cos(a)*(SL_R+150),y:S.y+Math.sin(a)*(SL_R+150),until:G.t+4};b.path=null;}}}
+  if(S.t>0)return;G.slide=null;let n=0;
+  for(const v of act()){if(v.trap||dist(v,S)>SL_R||(v.imT||0)>G.t||isOn(v,'engine'))continue;
+    if(v.task)endTask(v);v.goal=null;releaseClaim(v);for(const id in G.tickets)if(G.tickets[id].who===v.id){delete G.tickets[id];hideRadioFor(v);}
+    v.out=false;v.trapT=0;v.helpAt=rnd(2,4);v.helpReq=false;setTrap(v,true);n++;gtoast(`⛰️ Longsor! ${v.code} (${v.name}) terjebak di ${S.name}.`,'bad');}
+  if(!n)gtoast(`⛰️ Longsor di ${S.name}. Untung tidak ada FT yang tertimbun.`,'good');boomFx(S.x,S.y);shakeT=.5;}
+function slideVis(t){const S=G&&G.slide;const g=G&&(G.slMesh||(S?slideMark():null));if(!g)return;g.visible=!!S;if(!S)return;
+  g.position.set(S.x,terrainH(S.x,S.y)+2,S.y);const U=g.userData;const k=(t*2.5)%1;U.ring.material.opacity=.45+.45*Math.sin(t*10);U.sp.visible=((t*3)%1)<.65;
+  U.fall.forEach((r,i)=>{const ph=(t*.9+i/6)%1;const a=i/6*6.28;r.position.set(Math.cos(a)*SL_R*.6,70*(1-ph),Math.sin(a)*SL_R*.6);r.rotation.x+=.1;});
+  if(G.me&&dist(G.me,S)<SL_R+40&&((t*2)%1)<.05)shakeT=Math.max(shakeT,.12);}
 function requestHelp(p){if(!p.trap||p.helpReq)return;p.helpReq=true;p.helpT=G.t;gtoast(`🆘 ${p.code} · ${p.name} minta bantuan di ${areaName(p)}!`,'bad');if(!isH(p))botSay(p,pick(['Tolong! Gue kejebak longsor!','Bantuin dong, FT gue ketimbun!']),.2);}
 function freeTrapped(v,by){if(!v.trap)return;setTrap(v,false);v.trapT=0;by.points+=8;if(by._hk){by.points+=3;by._hk=0;}gtoast(`🤝 ${by.name} berhasil menolong ${v.name}!`,'good');if(!isH(v)&&Math.random()<.8)botSay(v,pick(['Makasih bro!','Mantap, makasih udah bantu gali!']),.8);}
 function nearestBotFor(q){let best=null,bd=1e9;for(const b of act()){if(isH(b)||b===q||b.trap||(b.task&&b.task.type==='rescue'))continue;const d=dist(b,q);if(d<bd){bd=d;best=b;}}return best;}
@@ -2243,7 +2277,8 @@ function update(dt){
       if(u.jrArm!=null&&!u.hold){u.hold=G.t+20;u.jrArm=null;u.lbKey='';gtoast(`🧯 ${u.name} ditahan Cadangan Darurat 20 detik!`,'good');continue;}
       u.hold=0;u.on=false;unitVis(u);nearToast(u,`⚠️ ${u.name} mati, solar habis. Isi lagi!`,'bad');}}
   unitsMove(dt);igniteCheck();
-  if(G.phase===3)for(const s of G.slides)if(!s.done&&G.pt>=s.pt){s.done=true;trapOne();}
+  if(G.phase===3)for(const s of G.slides)if(!s.done&&G.pt>=s.pt){s.done=true;startSlide(s);}
+  slideTick(dt);
   if(G.phase===3&&!G.wxDone&&G.pt>=50){G.wxDone=1;setWx(1);gtoast('🌧️ Hujan deras mendadak! Jalan licin, batas kecepatan turun 10 km/j.','bad');}
   if(G.wx&&G.pt>=125){setWx(0);gtoast('🌤️ Hujan reda. Tetap hati-hati, jalan masih basah.','good');}
   for(const p of alive()){
@@ -2306,6 +2341,8 @@ function drawMap(c,w,h,bg,big){const me=G.me,t=G.t;
     const pr=(big?12:7)*us*(mine?1+.25*Math.sin(t*5):1);c.strokeStyle=mine?'#ffd36b':'rgba(255,255,255,.45)';c.lineWidth=(mine?2.5:1.2)*dpr;c.beginPath();c.arc(x,y,pr,0,7);c.stroke();}
   if(isOn(me,'radar'))for(const u of G.units){const col=stCol(u);if(col!=='#e0524f'&&col!=='#0b0c0f')continue;const ph=(t*1.4+u.id*.13)%1;c.strokeStyle=col==='#0b0c0f'?`rgba(180,107,255,${1-ph})`:`rgba(255,80,70,${1-ph})`;c.lineWidth=1.6*dpr;c.beginPath();c.arc(X(u.x),Yb(u.y),((big?6:3)+(big?16:7)*ph)*us,0,7);c.stroke();}
   {c.fillStyle='#ffcf3a';const gr=(big?2.6:1.3)*us;for(const q of ENTR){c.fillRect(X(q.x)-gr,Yb(q.y)-gr,gr*2,gr*2);}}
+  if(big&&G.phase===3){c.fillStyle='rgba(255,140,60,.75)';const r=3.2*us;for(const q of SLIDE_SPOTS){const x=X(q.x),y=Yb(q.y);c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y+r*.8);c.lineTo(x-r,y+r*.8);c.closePath();c.fill();}}
+  if(G.slide&&((t*3)%1)<.6){c.strokeStyle='#ff5a3c';c.lineWidth=2*dpr;c.beginPath();c.arc(X(G.slide.x),Yb(G.slide.y),(big?14:7)*us,0,7);c.stroke();}
   for(const u of G.units){const x=X(u.x),y=Yb(u.y),r=(big?5:2.6)*us;const col=stCol(u);const red=col==='#e0524f';
     c.save();if(u.on&&big){c.shadowColor=col;c.shadowBlur=10*dpr;}c.globalAlpha=red&&(t*3)%1<.35?.35:1;
     c.fillStyle=u.on?col:'#15171c';c.strokeStyle=u.on?'rgba(0,0,0,.65)':'#9aa4b5';c.lineWidth=(big?1.4:1)*dpr;c.beginPath();
@@ -2351,7 +2388,7 @@ const tgtBeam=new THREE.Mesh(new THREE.CylinderGeometry(7,7,260,10,1,true),new T
 const guide=new THREE.Group();{const m=new THREE.MeshBasicMaterial({color:'#ffd36b',fog:false});const cn=new THREE.Mesh(new THREE.ConeGeometry(6,16,4),m);cn.rotation.z=-Math.PI/2;cn.position.x=14;guide.add(cn);const sh=new THREE.Mesh(new THREE.BoxGeometry(16,2.5,4),m);guide.add(sh);}guide.visible=false;scene.add(guide);
 const radArr=new THREE.Group();{const m=new THREE.MeshBasicMaterial({color:'#b46bff',fog:false});const cn=new THREE.Mesh(new THREE.ConeGeometry(5,13,4),m);cn.rotation.z=-Math.PI/2;cn.position.x=30;radArr.add(cn);const sh=new THREE.Mesh(new THREE.BoxGeometry(12,2,3),m);sh.position.x=19;radArr.add(sh);}radArr.visible=false;scene.add(radArr);
 const hoseRing=new THREE.Mesh(new THREE.RingGeometry(.975,1,64),new THREE.MeshBasicMaterial({color:'#6fd3ff',transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false,fog:false}));hoseRing.rotation.x=-Math.PI/2;hoseRing.visible=false;scene.add(hoseRing);
-function updEm(t){vendorVis(t);if(SH_ROOF.length){const inS=G.me&&Math.hypot(G.me.x-WS.x,G.me.y-WS.y)<230&&cam.pitch>.35;const o=inS?.18:1;for(const m of SH_ROOF){m.opacity+=(o-m.opacity)*.15;m.depthWrite=m.opacity>.9;}}const me=G.me,pl=G.state==='play'&&me.alive&&!me.trap;
+function updEm(t){vendorVis(t);slideVis(t);if(SH_ROOF.length){const inS=G.me&&Math.hypot(G.me.x-WS.x,G.me.y-WS.y)<230&&cam.pitch>.35;const o=inS?.18:1;for(const m of SH_ROOF){m.opacity+=(o-m.opacity)*.15;m.depthWrite=m.opacity>.9;}}const me=G.me,pl=G.state==='play'&&me.alive&&!me.trap;
   const hr=pl&&isOn(me,'hose')&&!me.bd;hoseRing.visible=hr;if(hr){const r=CFG.interactR*2;hoseRing.scale.setScalar(r);hoseRing.position.set(me.x,me.mesh.position.y+2,me.y);}
   const du=pl&&isOn(me,'radar')?nearestDead(me):null;radArr.visible=!!du&&dist(me,du)>140;if(radArr.visible){radArr.position.set(me.x,me.mesh.position.y+44,me.y);radArr.rotation.set(0,-Math.atan2(du.y-me.y,du.x-me.x),0);radArr.children.forEach(c=>c.material.opacity=1);}
   if(me.chan&&t>(me._cf||0)){me._cf=t+.35;fxRing(me.x,me.y,'#b46bff',30);}}
@@ -2645,10 +2682,10 @@ function hostSnap(){
   const s={t:+G.t.toFixed(2),ph:G.phase,pt:+G.pt.toFixed(2),fs:Math.round(G.fs.stock),
     u:G.units.map(u=>[Math.round(u.fuel),u.on?1:0,u.lit?1:0,u.claim!=null?u.claim:-1,+u.ph.toFixed(2),u.hold&&u.hold>G.t?Math.ceil(u.hold-G.t):0].concat(u.mv?[Math.round(u.x),Math.round(u.y),+u.ang.toFixed(2),u.moving?1:0]:[])),
     p:G.players.map(p=>{const T=p.task;return[Math.round(p.x),Math.round(p.y),+p.ang.toFixed(2),p.out?1:0,p.bd?1:0,p.trap?1:0,p.points,p.fills,Math.round(p.litres),p.tkDone,p.tkLost,p.sp,T?T.type:'',T?taskRef(T):-1,T&&T.dur<90?+(((T.prog!=null?T.prog:T.t)/T.dur)).toFixed(2):0,Math.round(p.ft),p.helpReq?1:0];}),
-    tk:Object.values(G.tickets).map(k=>[k.u.id,k.who,k.copied?1:0,k.info!=null?k.info:-1]),wx:G.wx||0,nm:G.players.map(p=>p.name),vd:G.vd.st==='off'?0:[G.vd.st,Math.round(G.vd.x),Math.round(G.vd.y),+G.vd.ang.toFixed(2)]};
+    tk:Object.values(G.tickets).map(k=>[k.u.id,k.who,k.copied?1:0,k.info!=null?k.info:-1]),wx:G.wx||0,sl:G.slide?[Math.round(G.slide.x),Math.round(G.slide.y),+G.slide.t.toFixed(1)]:0,nm:G.players.map(p=>p.name),vd:G.vd.st==='off'?0:[G.vd.st,Math.round(G.vd.x),Math.round(G.vd.y),+G.vd.ang.toFixed(2)]};
   if(!s.tk.length)s.tk=0;RR('snap').set(s);}
 function applySnap(v){
-  G.t=v.t;G.phase=v.ph;G.pt=v.pt;G.fs.stock=v.fs;if(v.vd){G.vd.st=v.vd[0];G.vd.x=v.vd[1];G.vd.y=v.vd[2];G.vd.ang=v.vd[3];}else G.vd.st='off';if((v.wx||0)!==(G.wx||0))setWx(v.wx||0);if(v.nm)v.nm.forEach((n,i)=>{const q=G.players[i];if(q&&n&&q.name!==n){q.name=String(n);q.lbKey='';}});
+  G.t=v.t;G.phase=v.ph;G.pt=v.pt;G.fs.stock=v.fs;G.slide=v.sl?{x:v.sl[0],y:v.sl[1],t:v.sl[2]}:null;if(v.vd){G.vd.st=v.vd[0];G.vd.x=v.vd[1];G.vd.y=v.vd[2];G.vd.ang=v.vd[3];}else G.vd.st='off';if((v.wx||0)!==(G.wx||0))setWx(v.wx||0);if(v.nm)v.nm.forEach((n,i)=>{const q=G.players[i];if(q&&n&&q.name!==n){q.name=String(n);q.lbKey='';}});
   (v.u||[]).forEach((a,i)=>{const u=G.units[i];if(!u)return;u.fuel=a[0];const on=!!a[1],lit=!!a[2];if(on!==u.on||lit!==u.lit){u.on=on;u.lit=lit;unitVis(u);}u.claim=a[3]>=0?a[3]:null;u.hold=a[5]?G.t+a[5]:0;if(u.amp&&a[4]!=null){u.ph=a[4];placeUnit(u);}if(u.mv&&a.length>9){u.tx=a[6];u.ty=a[7];u.ta=a[8];u.moving=!!a[9];if(Math.hypot(u.x-a[6],u.y-a[7])>250){u.x=a[6];u.y=a[7];u.ang=a[8];placeUnit(u);}}});
   const me=G.me;
   (v.p||[]).forEach((a,i)=>{const p=G.players[i];if(!p)return;const [x,y,ang,out,bd,trap,pts,fills,lit,tkD,tkL,sp,tt,tu,tp,ft,hr]=a;
@@ -2764,7 +2801,7 @@ $('#btnShare').addEventListener('click',()=>{const url=location.origin+location.
 addEventListener('beforeunload',()=>{if(NET.on)leaveRoom();});
 const STORY=['Site tambang, pukul 18.00. Listrik padam total. Semua genset, tower lamp, dan unit kerja mati, dan pagi nanti produksi harus jalan lagi.','Lima fuel truck turun shift, FT2021 sampai FT2025. Urutannya wajib: isi genset dulu, nyalakan TL, baru isi unit kerja di tiga cluster. Dispatcher memberi request ke tiap FT, tekan Copy lalu isi.','Tiga fase: lima, empat, lalu tiga menit. GL memanggil P5M setelah fase pertama dan kedua. Yang kena SP1 tidak boleh mengisi, tapi tetap bisa keliling dan memberi info ke teman. Di fase terakhir tanah bisa longsor, jadi saling jaga dan saling bantu.'];
 const STORYH=['18.00 · Site tambang','Tugas malam ini','Aturan shift'];
-if(/[?&]debug=1/.test(location.search))window.__FR={G:()=>G,ENTR:()=>ENTR,laneW,dbgL:(n)=>{const u=G.units.find(q=>q.name===n);const hits=[];for(const w of WALLS){for(const pd of [0,2,14,-2,-14]){const L=Math.hypot(u.x-WS.x,u.y-WS.y);const nx=-(u.y-WS.y)/L*pd,ny=(u.x-WS.x)/L*pd;if(segX([WS.x+nx,WS.y+ny],[u.x+nx,u.y+ny],[w[0],w[1]],[w[2],w[3]]))hits.push([pd,w.map(Math.round)]);}}return{c14:clearLine(WS.x,WS.y,u.x,u.y),c2:clearLine(WS.x,WS.y,u.x,u.y,2),hits:hits.slice(0,8)}},dbgU:(n)=>{const u=G.units.find(q=>q.name===n);const nc=nearClear(u.x,u.y,30).map(([q,d])=>[Math.round(q.x),Math.round(q.y),Math.round(d)]);const P=navPath(WS.x,WS.y,u.x,u.y).map(q=>[Math.round(q.x),Math.round(q.y)]);return{u:[u.x,u.y],zone:!!zoneOpen(u.x,u.y),rd:Math.round(roadD(u.x,u.y)),nc,P,ws:[Math.round(WS.x),Math.round(WS.y)],wsnc:nearClear(WS.x,WS.y,30).length}},navPath,clearLine,navStats:()=>{const G0=G;const fails=[];const from={x:WS.x,y:WS.y};for(const u of G0.units){const P=navPath(from.x,from.y,u.x,u.y);let cx=from.x,cy=from.y,bad=0;for(const q of P){if(!clearLine(cx,cy,q.x,q.y,2))bad++;cx=q.x;cy=q.y;}if(bad)fails.push(u.name);}return{walls:WALLS.length,gates:GATES.length,entr:ENTR.length,nodes:NAVN.length,fails,units:G0.units.length,wk:[Math.round(WK.x),Math.round(WK.y)]};},rinfo:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures}),reachR,hasE,shareTarget,useSkill,skillReady,isOn,cdLeft,botAbil,emHud,soloBuilds,hostBuilds,validB,openPick,buildFinal,showFinal,update,render,hud,startP5M,finishShift,trapOne,requestHelp,freeTrapped,startTask,startRescueNearest,dialTap,castVote,finishVote,resumeP5M,hostEv,applySP1,lockOf,CFG,NET,P,angD,DIALW,stats,showFinal,hostSnap,applySnap,begin,doAct,humanActs,pickTarget,hostStart,rebuildWorld,newGame,cam,setTrap,DIFFS,openMap,closeMap,hostInfo,sendInfo,infoUnitNear,createGLAssignments,getGLLine,glLineFor,GL_LINES_1,GL_LINES_2,stCol,makeInit,geo:()=>({FSA,SHA,WK,WKA,ROADS,WS,FSP,OBST,PITS,DUMP,ROMP,HRMP,POND,SUMPS,LIGHTS,UNITS,W,H}),roadD,terrainH,collide,voiceMute,slimSdp,iceServers,VOICE};
+if(/[?&]debug=1/.test(location.search))window.__FR={G:()=>G,fillDur,moverStep,SL:()=>SLIDE_SPOTS,roadD,ENTR:()=>ENTR,laneW,dbgL:(n)=>{const u=G.units.find(q=>q.name===n);const hits=[];for(const w of WALLS){for(const pd of [0,2,14,-2,-14]){const L=Math.hypot(u.x-WS.x,u.y-WS.y);const nx=-(u.y-WS.y)/L*pd,ny=(u.x-WS.x)/L*pd;if(segX([WS.x+nx,WS.y+ny],[u.x+nx,u.y+ny],[w[0],w[1]],[w[2],w[3]]))hits.push([pd,w.map(Math.round)]);}}return{c14:clearLine(WS.x,WS.y,u.x,u.y),c2:clearLine(WS.x,WS.y,u.x,u.y,2),hits:hits.slice(0,8)}},dbgU:(n)=>{const u=G.units.find(q=>q.name===n);const nc=nearClear(u.x,u.y,30).map(([q,d])=>[Math.round(q.x),Math.round(q.y),Math.round(d)]);const P=navPath(WS.x,WS.y,u.x,u.y).map(q=>[Math.round(q.x),Math.round(q.y)]);return{u:[u.x,u.y],zone:!!zoneOpen(u.x,u.y),rd:Math.round(roadD(u.x,u.y)),nc,P,ws:[Math.round(WS.x),Math.round(WS.y)],wsnc:nearClear(WS.x,WS.y,30).length}},navPath,clearLine,navStats:()=>{const G0=G;const fails=[];const from={x:WS.x,y:WS.y};for(const u of G0.units){const P=navPath(from.x,from.y,u.x,u.y);let cx=from.x,cy=from.y,bad=0;for(const q of P){if(!clearLine(cx,cy,q.x,q.y,2))bad++;cx=q.x;cy=q.y;}if(bad)fails.push(u.name);}return{walls:WALLS.length,gates:GATES.length,entr:ENTR.length,nodes:NAVN.length,fails,units:G0.units.length,wk:[Math.round(WK.x),Math.round(WK.y)]};},rinfo:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures}),reachR,hasE,shareTarget,useSkill,skillReady,isOn,cdLeft,botAbil,emHud,soloBuilds,hostBuilds,validB,openPick,buildFinal,showFinal,update,render,hud,startP5M,finishShift,trapOne,requestHelp,freeTrapped,startTask,startRescueNearest,dialTap,castVote,finishVote,resumeP5M,hostEv,applySP1,lockOf,CFG,NET,P,angD,DIALW,stats,showFinal,hostSnap,applySnap,begin,doAct,humanActs,pickTarget,hostStart,rebuildWorld,newGame,cam,setTrap,DIFFS,openMap,closeMap,hostInfo,sendInfo,infoUnitNear,createGLAssignments,getGLLine,glLineFor,GL_LINES_1,GL_LINES_2,stCol,makeInit,geo:()=>({FSA,SHA,WK,WKA,ROADS,WS,FSP,OBST,PITS,DUMP,ROMP,HRMP,POND,SUMPS,LIGHTS,UNITS,W,H}),roadD,terrainH,collide,voiceMute,slimSdp,iceServers,VOICE};
 /* ---------- ikon garis (dibuat sendiri, tanpa aset luar) ---------- */
 const ICP={adj:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 10.5h6"/>',
