@@ -486,7 +486,6 @@ body.rot .card,body.rot #ovStart,body.rot #chatLog{touch-action:none}
 /* judul & pengaturan */
 .devFoot{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.08em;color:#6f7b8f;pointer-events:none;z-index:4}
 #setBtn{font-size:18px}
-#setBtnMenu{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(8,12,22,.7);color:#eef2f7;font-size:18px;z-index:5}
 /* ===== menu pengaturan ala game ===== */
 #ovSet{z-index:60;padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:rgba(3,5,10,.72)!important}
 #ovSet .sw{position:absolute;inset:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#111827,#0a0f18);border:1px solid #2a3a58;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:swIn .32s cubic-bezier(.2,1.2,.4,1)}
@@ -1449,16 +1448,19 @@ const angD=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d<0)d+=Math.PI*2;return Math.min(d
 function dialStep(p,T,dt){
   T.th=(T.th+NEEDLE*dt)%(Math.PI*2);
   T.zT-=dt;if(T.zT<=0){T.zT=rnd(2.5,4);let z;do{z=rnd(0,Math.PI*2);}while(angD(z,T.th)<1.5);T.z=z;T.inz=false;T.tapped=false;}
-  const inz=angD(T.th,T.z)<zwOf(T)/2;
-  if(inz&&!T.inz){T.inz=true;T.tapped=false;}
-  if(!inz&&T.inz){T.inz=false;if(!T.tapped){T.stall=1;T.fx={t:.8,c:'#ff6b5e',txt:'Terlewat!'};}}
+  const inz=angD(T.th,T.z)<zwOf(T)/2;if(inz)T.lastIn=G.t;
+  if(inz&&!T.inz){T.inz=true;if(G.t-(T.tapT??-9)>.35)T.tapped=false;}
+  if(!inz&&T.inz&&!(T.tapped)&&G.t-(T.lastIn||0)<.22){}else if(!inz&&T.inz){T.inz=false;if(!T.tapped){T.stall=1;T.fx={t:.8,c:'#ff6b5e',txt:'Terlewat!'};}}
   if(T.fx){T.fx.t-=dt;if(T.fx.t<=0)T.fx=null;}
   if(T.stall>0)T.stall-=dt;else T.prog+=dt*(T.type!=='rescue'&&isOn(p,'flow')?2:1);
 }
-function dialTap(){
+function dialTap(soft){
   const p=G&&G.me;if(!p||!p.task||G.state!=='play')return false;const T=p.task;if(T.type!=='fillUnit'&&T.type!=='rescue'&&T.type!=='fillFT')return false;const u=T.ref;
-  if(angD(T.th,T.z)<zwOf(T)/2){if(!T.tapped){T.tapped=true;sfx('click');if(T.type==='fillUnit'||T.type==='fillFT')T.prog=Math.min(T.dur,T.prog+.35);T.fx={t:.6,c:'#7dffb0',txt:'PAS!'};}return true;}
-  if(T.type==='rescue'){T.stall=.6;sfx('miss');T.fx={t:.6,c:'#ff6b5e',txt:'Meleset'};return true;}
+  /* toleransi: jarum masih di hijau, atau baru saja keluar (jeda sentuhan & layar HP) */
+  const ok=angD(T.th,T.z)<zwOf(T)/2+.12||(T.inz&&G.t-(T.lastIn||0)<.22);
+  if(ok){if(!T.tapped){T.tapped=true;T.tapT=G.t;sfx('click');if(T.type==='fillUnit'||T.type==='fillFT')T.prog=Math.min(T.dur,T.prog+.35);T.fx={t:.6,c:'#7dffb0',txt:'PAS!'};}return true;}
+  if(soft)return false;
+  if(T.type==='rescue'||T.type==='fillFT'){T.stall=.6;sfx('miss');T.fx={t:.6,c:'#ff6b5e',txt:'Meleset'};return true;}
   // meledak: ulang dari awal
   if(NET.guest){flushAcc();sendEv({t:'boom',u:u.id,L:Math.round(T.L)});}else{u.fuel=T.u0;}T.prog=0;T.L=0;T.stall=.6;T.fx={t:1,c:'#ffb02e',txt:'BOOM!'};
   toast(`💥 Meledak! Pengisian ${u.name} diulang dari awal.`,'bad');boomFx(u.x,u.y);sfx('boom');
@@ -1630,7 +1632,7 @@ const joy={id:null,bx:0,by:0,x:0,y:0};
 const joyEl=$('#joy'),knob=$('#knob');
 const ptrs=new Map();let pinch0=0,dist0=0;
 dial.addEventListener('pointerdown',e=>{e.stopPropagation();dialTap();});
-cv.addEventListener('pointerdown',e=>{const q=PT(e);if(e.pointerType==='mouse'||q.x>=vw*.42)dialTap();
+cv.addEventListener('pointerdown',e=>{const q=PT(e);if(e.pointerType==='mouse'||q.x>=vw*.42)dialTap(true);
   if(e.pointerType!=='mouse'&&q.x<vw*.42&&joy.id===null){joy.id=e.pointerId;joy.bx=q.x;joy.by=q.y;joy.x=joy.y=0;joyEl.style.display='block';joyEl.style.left=(q.x-60)+'px';joyEl.style.top=(q.y-60)+'px';knob.style.transform='';$('#hint').style.display='none';return;}
   ptrs.set(e.pointerId,{x:q.x,y:q.y});
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)||1;dist0=cam.dist;}
@@ -2863,8 +2865,6 @@ const GAME_VER='v13';
   const horn=document.createElement('button');horn.id='hornBtn';horn.setAttribute('aria-label','Klakson');horn.textContent='📯';horn.addEventListener('pointerdown',e=>{e.stopPropagation();sfx('horn');horn.classList.add('on');setTimeout(()=>horn.classList.remove('on'),300);});document.getElementById('acts').parentNode.appendChild(horn);
   const gear=document.createElement('button');gear.id='setBtn';gear.setAttribute('aria-label','Pengaturan');gear.textContent='⚙️';
   document.getElementById('sideBtns').appendChild(gear);
-  const gear2=document.createElement('button');gear2.id='setBtnMenu';gear2.setAttribute('aria-label','Pengaturan');gear2.textContent='⚙️';
-  document.getElementById('ovStart').appendChild(gear2);
   const tab=t=>{for(const b of ov.querySelectorAll('.rail button'))b.classList.toggle('on',b.dataset.t===t);for(const p of ov.querySelectorAll('.pane'))p.classList.toggle('on',p.dataset.p===t);ov.querySelector('.body').scrollTop=0;};
   ov.querySelector('.rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab(b.dataset.t);sfx('click');});
   const segSet=(id,v)=>{for(const b of $(id).children)b.classList.toggle('on',b.dataset.v===String(v));};
@@ -2886,7 +2886,7 @@ const GAME_VER='v13';
     ov.style.display='flex';}tab(t||'atur');}
   window.openSettings=open;
   function close(){ov.style.display='none';if(paused&&G&&G.state==='paused')G.state='play';paused=false;}
-  gear.addEventListener('click',()=>open());gear2.addEventListener('click',()=>open());
+  gear.addEventListener('click',()=>open());
   $('#setResume').addEventListener('click',close);$('#setX').addEventListener('click',close);
   ov.addEventListener('click',e=>{if(e.target===ov)close();});
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.style.display==='flex')close();else if(G&&G.state==='play'||G&&G.state==='p5m')open();}});
